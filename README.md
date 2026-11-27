@@ -37,7 +37,7 @@ bun install
 bun run dev
 ```
 
-The default local URL is `http://127.0.0.1:5173/`. Directly opening source HTML files is unsupported. Use Bun `1.4.5` (pinned in `package.json` `packageManager`). The `engines.node` field pins Node.js 24 for the Vercel build runtime; local development only needs Bun.
+The default local URL is `http://127.0.0.1:5173/`. Directly opening source HTML files is unsupported. Use Bun `1.4.5` (pinned in `package.json` `packageManager`). The `engines.node` field pins Node.js 26 for the Vercel build runtime and CI; local development only needs Bun.
 
 Type-check both TypeScript programs without emitting files:
 
