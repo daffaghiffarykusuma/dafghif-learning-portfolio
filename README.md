@@ -87,14 +87,24 @@ Check production performance budgets after a build:
 bun run budget
 ```
 
-Run every check in one go (validation, all tests, and budgets). `test:system` builds `dist/`, so `budget` measures a fresh build. CI runs this same command on pushes and pull requests to `main`:
+Run every check in one go (validation, all tests with a coverage floor, and budgets). The system tests build `dist/`, so `budget` measures a fresh build. CI runs this same command on pushes and pull requests to `main`:
 
 ```bash
 bun run check
 ```
 
+`bun run test:coverage` fails when any loaded source file drops below the line or function coverage floor in `bunfig.toml`. Property-based tests in `test/unit/input-properties.test.mjs` use `fast-check` to generate many inputs for code that handles untrusted or hand-edited data (Artifact Preview paths, blog and portfolio source JSON, page front matter, CSP parsing); on failure they print the smallest failing input and a seed.
+
+Check a deployed copy of the site as it is actually served (pages, production probes, the not-found page, and the Hosting Header Contract headers for each kind of path):
+
+```bash
+bun run check:deployed https://daffa-ghiffary-kusuma.vercel.app
+```
+
+The `Deployed site` workflow runs this after every successful Vercel production deployment, against the production alias. Per-deployment preview URLs sit behind Vercel Authentication; add a `VERCEL_AUTOMATION_BYPASS_SECRET` repository secret to check previews too. It can also be started by hand with any URL.
+
 ## Security Notes
 
-Deployment headers live in `_headers` and `vercel.json`. `bun run validate` checks every CSP against the top-level, HTML-preview, and PDF publication contracts in both files, including missing or duplicate policies and unreviewed overrides. Top-level pages use external JavaScript so the site can run with `script-src 'self'`. Generated portfolio viewers have a narrower no-script CSP because they are generated static previews from document/spreadsheet content. Configuration validation does not verify the live host's response headers.
+Deployment headers live in `_headers` and `vercel.json`, and the Hosting Header Contract in `scripts/site/hosting-headers.ts` defines what each kind of path must receive. `bun run validate` checks every CSP against the top-level, HTML-preview, and PDF publication contracts in both files, including missing or duplicate policies and unreviewed overrides. It also resolves `vercel.json` the way Vercel does (every matching rule applies in order, and a later rule replaces an earlier rule's header) and checks the effective headers for one path per route, so keep the `/(.*)` catch-all rule first. Top-level pages use external JavaScript so the site can run with `script-src 'self'`. Generated portfolio viewers have a narrower no-script CSP because they are generated static previews from document/spreadsheet content. `bun run check:deployed` verifies the live host's response headers.
 
 When adding public assets, prefer lowercase kebab-case filenames without spaces or brackets. Keep portfolio preview paths under `assets/pdf/portfolio/` or `assets/portfolio-viewers/` so the preview modal allowlist continues to block unexpected sources. The build copy rejects editable Office files even when placed inside a public asset tree.

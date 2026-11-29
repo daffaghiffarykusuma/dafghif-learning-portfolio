@@ -1,0 +1,7 @@
+[test]
+# `bun run test:coverage` (part of `bun run check`) fails if any loaded source file
+# falls below these line or function ratios. Bun applies them per file, so they
+# are a floor for every module; the suite as a whole sits near 97%.
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["test/**"]
+coverageThreshold = { lines = 0.88, functions = 0.75 }

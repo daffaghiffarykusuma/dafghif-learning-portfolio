@@ -158,6 +158,51 @@ describe('Learning Portfolio Site Validation', () => {
           expected: ['vercel.json /assets/pdf/portfolio/*: expected exactly one Content-Security-Policy; found 0']
         },
         {
+          // Vercel lets a later matching rule replace a header, so a trailing
+          // catch-all silently replaces the viewer and PDF policies.
+          name: 'Vercel catch-all after specific rules',
+          headers,
+          vercel: { headers: [...vercel.headers.filter((rule) => rule.source !== '/(.*)'), vercel.headers.find((rule) => rule.source === '/(.*)')] },
+          expected: [
+            ...[
+              "script-src must be 'none'",
+              "connect-src must be 'none'",
+              "style-src must be 'self' 'unsafe-inline'",
+              "img-src must be 'self' data:",
+              "font-src must be 'none'",
+              "frame-src must be 'none'",
+              "base-uri must be 'none'",
+              "form-action must be 'none'",
+              'referrer-policy must be "no-referrer", found "strict-origin-when-cross-origin"'
+            ].map((failure) => `vercel.json effective headers for /assets/portfolio-viewers/sample.html: ${failure}`),
+            ...[
+              'unreviewed CSP directive connect-src',
+              'unreviewed CSP directive style-src',
+              'unreviewed CSP directive font-src',
+              'unreviewed CSP directive img-src',
+              'unreviewed CSP directive frame-src',
+              'unreviewed CSP directive upgrade-insecure-requests',
+              "default-src must be 'none'",
+              "script-src must be 'none'",
+              "base-uri must be 'none'",
+              "form-action must be 'none'",
+              'referrer-policy must be "no-referrer", found "strict-origin-when-cross-origin"'
+            ].map((failure) => `vercel.json effective headers for /assets/pdf/portfolio/sample.pdf: ${failure}`)
+          ]
+        },
+        {
+          name: 'missing immutable cache rule',
+          headers,
+          vercel: { headers: vercel.headers.filter((rule) => !rule.source.startsWith('/assets/immutable/')) },
+          expected: ['vercel.json effective headers for /assets/immutable/sample.js: missing cache-control']
+        },
+        {
+          name: 'unsupported Vercel route pattern',
+          headers,
+          vercel: { headers: [...vercel.headers, { source: '/assets/:slug*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] }] },
+          expected: ['vercel.json /assets/:slug*: unsupported route pattern; use an exact path or a trailing (.*)']
+        },
+        {
           name: 'duplicate Vercel policy',
           headers,
           vercel: { headers: [...vercel.headers, vercel.headers.find((rule) => rule.source.startsWith('/assets/portfolio-viewers/'))] },

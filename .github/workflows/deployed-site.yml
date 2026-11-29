@@ -1,0 +1,57 @@
+name: Deployed site
+
+# Checks a Vercel deployment as it is actually served: pages, production probes,
+# the not-found page, and the response headers each kind of path receives.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Deployed site URL to check
+        required: true
+        default: https://daffa-ghiffary-kusuma.vercel.app
+
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Optional: lets the check reach protected preview deployments.
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+    steps:
+      - name: Choose URL
+        id: target
+        env:
+          INPUT_URL: ${{ inputs.url }}
+          ENVIRONMENT: ${{ github.event.deployment.environment }}
+          DEPLOYMENT_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL || 'https://daffa-ghiffary-kusuma.vercel.app' }}
+        run: |
+          if [ -n "$INPUT_URL" ]; then
+            url="$INPUT_URL"
+          elif [ -n "$VERCEL_AUTOMATION_BYPASS_SECRET" ]; then
+            url="$DEPLOYMENT_URL"
+          elif [ "$ENVIRONMENT" = "Production" ]; then
+            # Per-deployment URLs sit behind Vercel Authentication; the production alias does not.
+            url="$PRODUCTION_URL"
+          else
+            echo "::notice::Skipping $ENVIRONMENT deployment: set VERCEL_AUTOMATION_BYPASS_SECRET to check protected previews."
+            url=""
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - if: steps.target.outputs.url != ''
+        uses: actions/checkout@v7
+        with:
+          # Check the deployment against the contract from the commit it was built from.
+          ref: ${{ github.event.deployment.sha || github.sha }}
+      - if: steps.target.outputs.url != ''
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - if: steps.target.outputs.url != ''
+        run: bun install --frozen-lockfile
+      - if: steps.target.outputs.url != ''
+        env:
+          DEPLOYED_SITE_URL: ${{ steps.target.outputs.url }}
+        run: bun scripts/check-deployed-site.ts

@@ -98,6 +98,8 @@ export const safeArtifactPreviewPath = (candidatePath: string | null | undefined
     try {
         const baseUrl = toBaseUrl(baseLocation);
         const normalizedPath = decodeURI(candidatePath).replace(/\\/g, '/');
+        // Double encoding (%252f) survives one decode as %2f; reject it the same way.
+        if (/%(?:2e|2f|5c)/i.test(normalizedPath)) return '';
         const url = new URL(normalizedPath, baseUrl.href);
         const cleanPath = url.pathname.replace(/^\/+/, '');
         const normalizedPrefix = policy.prefix.replace(/^\/+/, '');

@@ -66,7 +66,10 @@ const asRecord = (value: unknown): Record<string, unknown> =>
     ? value as Record<string, unknown>
     : {};
 
-export const normalizeText = (value: unknown = '') => String(value).replace(/\s+/g, ' ').trim();
+// Only text and numbers are text; anything else (null, objects) normalizes to ''
+// so validation reports the field as missing instead of as "null" or crashing.
+export const normalizeText = (value: unknown = '') =>
+  (typeof value === 'string' || typeof value === 'number' ? String(value) : '').replace(/\s+/g, ' ').trim();
 
 const normalizeProofPoint = (value: unknown): ProofPoint => {
   const entry = asRecord(value);

@@ -8,6 +8,15 @@ import {
   validateOwnedLinks
 } from './authored-page-contracts.ts';
 import { createCaseStudyPublication } from '../portfolio/case-study-publication.ts';
+import {
+  cspContracts,
+  cspFailures,
+  effectiveHeaderFailures,
+  hostingHeaderRoutes,
+  resolveVercelHeaders,
+  vercelSourceToRoute,
+  type VercelHeaderRule
+} from '../site/hosting-headers.ts';
 import { createShippedArtifactPolicy } from '../site/shipped-artifact-policy.ts';
 import {
   createSourceSiteInventory,
@@ -59,50 +68,9 @@ const splitUrl = (value: string) => {
   return { pathname, fragment };
 };
 
-type CspDirectives = Record<string, readonly string[]>;
 type CspRule = { source: string; value: string };
 
 // Publication contracts apply independently to both hosting configurations.
-// Exact source lists also prevent a new directive from overriding a restriction.
-const cspContracts: Readonly<Record<string, CspDirectives>> = {
-  '/*': {
-    'default-src': ["'self'"],
-    'script-src': ["'self'"],
-    'connect-src': ["'self'"],
-    'style-src': ["'self'"],
-    'font-src': ["'self'"],
-    'img-src': ["'self'", 'data:', 'https://cdn-images-1.medium.com', 'https://miro.medium.com'],
-    'frame-src': ["'self'"],
-    'object-src': ["'none'"],
-    'base-uri': ["'self'"],
-    'form-action': ["'self'"],
-    'frame-ancestors': ["'self'"],
-    'upgrade-insecure-requests': []
-  },
-  '/assets/portfolio-viewers/*': {
-    'default-src': ["'self'"],
-    'script-src': ["'none'"],
-    'connect-src': ["'none'"],
-    'style-src': ["'self'", "'unsafe-inline'"],
-    'img-src': ["'self'", 'data:'],
-    'font-src': ["'none'"],
-    'frame-src': ["'none'"],
-    'object-src': ["'none'"],
-    'base-uri': ["'none'"],
-    'form-action': ["'none'"],
-    'frame-ancestors': ["'self'"],
-    'upgrade-insecure-requests': []
-  },
-  '/assets/pdf/portfolio/*': {
-    'default-src': ["'none'"],
-    'script-src': ["'none'"],
-    'object-src': ["'none'"],
-    'base-uri': ["'none'"],
-    'form-action': ["'none'"],
-    'frame-ancestors': ["'self'"]
-  }
-};
-
 const validateCspRules = (file: string, rules: CspRule[]): string[] => {
   const failures: string[] = [];
   for (const source of Object.keys(cspContracts)) {
@@ -116,20 +84,7 @@ const validateCspRules = (file: string, rules: CspRule[]): string[] => {
       failures.push(`${label}: CSP route has no reviewed publication contract`);
       continue;
     }
-    const directives = new Map<string, string[]>();
-    for (const segment of value.split(';').map((part) => part.trim()).filter(Boolean)) {
-      const [rawName, ...sources] = segment.split(/\s+/);
-      const name = rawName.toLowerCase();
-      if (directives.has(name)) failures.push(`${label}: duplicate CSP directive ${name}`);
-      directives.set(name, sources);
-      if (!Object.hasOwn(contract, name)) failures.push(`${label}: unreviewed CSP directive ${name}`);
-    }
-    for (const [name, expected] of Object.entries(contract)) {
-      const actual = directives.get(name);
-      if (!actual || [...new Set(actual)].sort().join(' ') !== [...expected].sort().join(' ')) {
-        failures.push(`${label}: ${name} must be ${expected.join(' ') || 'present without values'}`);
-      }
-    }
+    failures.push(...cspFailures(label, value, contract));
   }
   return failures;
 };
@@ -159,11 +114,16 @@ const validateSecurityHeaders = async (rootDir: string): Promise<string[]> => {
       failures.push('vercel.json: headers must be an array');
     } else {
       const rules: CspRule[] = [];
+      const vercelRules: VercelHeaderRule[] = [];
       for (const rule of config.headers) {
         if (!rule || typeof rule.source !== 'string' || !Array.isArray(rule.headers)) {
           failures.push('vercel.json: each header rule must have a source and headers array');
           continue;
         }
+        if (!vercelSourceToRoute(rule.source)) {
+          failures.push(`vercel.json ${rule.source}: unsupported route pattern; use an exact path or a trailing (.*)`);
+        }
+        vercelRules.push(rule);
         for (const header of rule.headers) {
           if (typeof header?.key !== 'string' || typeof header.value !== 'string') {
             failures.push(`vercel.json ${rule.source}: header key and value must be strings`);
@@ -173,7 +133,20 @@ const validateSecurityHeaders = async (rootDir: string): Promise<string[]> => {
           }
         }
       }
-      failures.push(...validateCspRules('vercel.json', rules));
+      const ruleFailures = validateCspRules('vercel.json', rules);
+      failures.push(...ruleFailures);
+      // Each rule can be right on its own while rule order still gives a path the
+      // wrong headers, so also check what Vercel applies to one path per route.
+      if (!ruleFailures.length) {
+        for (const { samplePath } of hostingHeaderRoutes) {
+          const headers = resolveVercelHeaders(vercelRules, samplePath);
+          failures.push(...effectiveHeaderFailures(
+            `vercel.json effective headers for ${samplePath}`,
+            samplePath,
+            (name) => headers.get(name)
+          ));
+        }
+      }
     }
   } catch {
     failures.push('vercel.json: cannot read or parse security header configuration');

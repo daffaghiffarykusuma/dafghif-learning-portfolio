@@ -67,6 +67,10 @@ const requiredPortfolioItemFields = [
 // Derived through the Engagement Inquiry Journey; a source value would be ignored.
 const derivedPortfolioItemFields = ['discussUrl'];
 
+// Source values can be any JSON, and some objects cannot be turned into strings.
+const describeValue = (value: unknown) =>
+  value === undefined || value === null ? 'missing' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+
 const addDuplicateFailures = ({
   values,
   label,
@@ -180,7 +184,7 @@ export const validatePortfolioItemSource = ({
 
   if (source.schemaVersion !== PORTFOLIO_ITEM_SCHEMA_VERSION) {
     failures.push(
-      `${sourceFile}: schemaVersion must be ${PORTFOLIO_ITEM_SCHEMA_VERSION}; received ${source.schemaVersion ?? 'missing'}`
+      `${sourceFile}: schemaVersion must be ${PORTFOLIO_ITEM_SCHEMA_VERSION}; received ${describeValue(source.schemaVersion)}`
     );
   }
   if (!Array.isArray(source.portfolioItems)) {
@@ -188,7 +192,7 @@ export const validatePortfolioItemSource = ({
   }
   if (source.portfolioItemCount !== portfolioItems.length) {
     failures.push(
-      `${sourceFile}: portfolioItemCount must equal raw portfolioItems length; declared=${source.portfolioItemCount ?? 'missing'}, actual=${portfolioItems.length}`
+      `${sourceFile}: portfolioItemCount must equal raw portfolioItems length; declared=${describeValue(source.portfolioItemCount)}, actual=${portfolioItems.length}`
     );
   }
 

@@ -2,6 +2,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createCaseStudyPublication } from '../../scripts/portfolio/case-study-publication.ts';
+import { checkDeployedSite } from '../../scripts/site/deployed-site-check.ts';
+import { resolveVercelHeaders } from '../../scripts/site/hosting-headers.ts';
 import { createShippedArtifactPolicy } from '../../scripts/site/shipped-artifact-policy.ts';
 import { projectRoot } from '../helpers/dom.mjs';
 
@@ -257,5 +259,55 @@ describe('production site system checks', () => {
     expect(aiContext.caseStudyArtifactCount).toBeGreaterThan(0);
     expect(aiContext.portfolioItems.find((item) => item.id === 'case-administrative-communication-learning-program').caseStudyArtifacts)
       .toHaveLength(7);
+  });
+
+  // vite preview ignores vercel.json, so serve dist/ the way Vercel does: static
+  // files, the not-found page for missing paths, and header rules in order.
+  const serveLikeVercel = (vercelRules) => Bun.serve({
+    hostname: host,
+    port: 0,
+    async fetch(request) {
+      const pathname = decodeURIComponent(new URL(request.url).pathname);
+      const file = Bun.file(path.join(projectRoot, 'dist', pathname === '/' ? 'index.html' : pathname));
+      const found = !pathname.includes('..') && await file.exists();
+      const headers = Object.fromEntries(resolveVercelHeaders(vercelRules, pathname));
+      return found
+        ? new Response(file, { headers })
+        : new Response(Bun.file(path.join(projectRoot, 'dist/404.html')), {
+          status: 404,
+          headers: { ...headers, 'content-type': 'text/html;charset=utf-8' }
+        });
+    }
+  });
+
+  test('passes the deployed site check when the build is served with vercel.json', async () => {
+    const { headers: vercelRules } = JSON.parse(readFileSync(path.join(projectRoot, 'vercel.json'), 'utf8'));
+    const vercelLike = serveLikeVercel(vercelRules);
+    try {
+      const result = await checkDeployedSite({ baseUrl: vercelLike.url.href, rootDir: projectRoot });
+      expect(result.failures).toEqual([]);
+      expect(result.checkedPaths).toEqual(expect.arrayContaining([
+        '/',
+        '/portfolio.html',
+        '/__deployed-site-check-missing__'
+      ]));
+      expect(result.checkedPaths.some((checked) => checked.startsWith('/assets/immutable/'))).toBe(true);
+      expect(result.checkedPaths.some((checked) => checked.startsWith('/assets/portfolio-viewers/'))).toBe(true);
+
+      const reordered = serveLikeVercel([
+        ...vercelRules.filter((rule) => rule.source !== '/(.*)'),
+        ...vercelRules.filter((rule) => rule.source === '/(.*)')
+      ]);
+      try {
+        const misordered = await checkDeployedSite({ baseUrl: reordered.url.href, rootDir: projectRoot });
+        expect(misordered.failures).toEqual(expect.arrayContaining([
+          expect.stringMatching(/^\/assets\/portfolio-viewers\/.+: script-src must be 'none'$/)
+        ]));
+      } finally {
+        reordered.stop(true);
+      }
+    } finally {
+      vercelLike.stop(true);
+    }
   });
 });

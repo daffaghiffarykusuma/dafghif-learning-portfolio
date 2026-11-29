@@ -80,6 +80,10 @@ _Avoid_: Partial, fragment, hand-edited page
 The pre-publication module that verifies source pages, styles, links, fragments, external hosts, browser security policy, Publication data, Portfolio Evidence, and Shipped Artifact probes, then returns structured failures and validation counts. Command-line execution is an adapter to this module.
 _Avoid_: Validation script, lint command, static checks
 
+**Hosting Header Contract**:
+The response headers each kind of published path must receive: top-level pages, immutable build assets, **Artifact Preview** viewers, and preview PDFs. A path receives every matching route's headers, with the more specific route winning. **Learning Portfolio Site Validation** checks both hosting configurations against it before deploy, and the deployed site check verifies the live host's responses after deploy.
+_Avoid_: CSP config, security headers file, vercel headers
+
 **Portfolio Evidence Validation**:
 The pre-publication module that verifies every committed output of the **Portfolio Evidence Workflow** is fresh: identical to an in-memory regeneration from the Validated Portfolio Item Source and Site Page Sources, ignoring only the generation timestamp and line endings. Freshness replaces field-by-field correspondence checks. Outcome Evidence must preserve the corresponding Portfolio Item's direct impact Proof Points, including their source attribution. Referenced Artifacts must exist and follow the Shipped Artifact Policy. Inferred drafting fields are not treated as source facts. It returns structured failures and counts through one Learning Portfolio Site interface.
 _Avoid_: Catalog comparison, evidence lint, data consistency helper
