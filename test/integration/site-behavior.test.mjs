@@ -261,9 +261,10 @@ describe('site browser behavior', () => {
       'case-learning-organization-strategy.html',
       'case-ybb-mentoring-workbook.html',
       'case-applied-leadership-development.html',
-      'case-career-readiness-toolkit.html'
+      'case-career-readiness-toolkit.html',
+      'case-organizational-assessment.html'
     ]));
-    expect(document.querySelectorAll('.case-study-card').length).toBe(7);
+    expect(document.querySelectorAll('.case-study-card').length).toBe(8);
 
     const caseHtml = await readPage('case-ybb-mentoring-workbook.html');
     createDom(caseHtml, 'http://127.0.0.1/case-ybb-mentoring-workbook.html');

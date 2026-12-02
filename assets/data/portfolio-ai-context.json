@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "assets/data/portfolio-items.json",
-  "generatedAt": "2026-11-19T08:06:00.736Z",
+  "generatedAt": "2026-12-02T04:45:08.405Z",
   "owner": "Daffa Ghiffary Kusuma",
   "positioning": "Learning Designer and Program Manager focused on competency-based training, learning assets, evaluation systems, mentoring, and learning analytics.",
   "usage": "Use this file as AI-readable context for tailored CVs, cover letters, recruiter summaries, and portfolio item matching when the original portfolio artifacts are unavailable.",
   "evidenceNote": "Portfolio item titles, practice areas, descriptions, tags, source artifact paths, proof points, and outcome evidence are read from structured portfolio sources. Outcome evidence is limited to direct Proof Point impact entries. Role, audience, deliverables, skills, tools, AI hints, and CV bullets may include inferred fields and should be refined when exact Portfolio Item details are available.",
-  "portfolioItemCount": 76,
-  "caseStudyArtifactCount": 27,
+  "portfolioItemCount": 78,
+  "caseStudyArtifactCount": 32,
   "practiceAreaProfiles": {
     "Training Needs Analysis": {
       "defaultRole": "Diagnosed learning and performance gaps, translated findings into training priorities, and prepared design-ready recommendations.",
@@ -1095,6 +1095,158 @@
         },
         "cvBullet": "Built Score Audit Corrections as a learning analytics portfolio item, creating practical context for students and early-career talent, with supported outcome evidence: The source workbook records 1,173 correction rows across 13 Kelompok files."
       }
+    },
+    {
+      "id": "case-organizational-assessment-interview-synthesis",
+      "title": "Organizational Assessment and Interview Synthesis Case Study",
+      "practiceArea": "Assessment & Evaluation",
+      "tags": [
+        "case-study",
+        "assessment",
+        "organizational-assessment",
+        "learning-analytics",
+        "interview-synthesis",
+        "facilitation",
+        "reporting"
+      ],
+      "publicDescription": "A redacted organizational assessment delivered with IMP Consulting: a facilitated survey session, anonymous survey analysis, eleven synthesized interviews, policy proposals, and a report card template.",
+      "sourceArtifact": "case-organizational-assessment.html",
+      "aiContext": {
+        "evidenceLevel": "inferred from structured portfolio source",
+        "role": "Designed assessment and evaluation tools to measure learner understanding, behavior, quality, or decision readiness.",
+        "audience": "learners, teams, or program stakeholders",
+        "deliverables": [
+          "assessment tool",
+          "evaluation form",
+          "scoring structure"
+        ],
+        "skills": [
+          "assessment design",
+          "learning evaluation",
+          "rubric design",
+          "measurement",
+          "case study",
+          "assessment",
+          "organizational assessment",
+          "learning analytics",
+          "interview synthesis",
+          "facilitation",
+          "reporting"
+        ],
+        "tools": [],
+        "scaleSignals": [],
+        "aiHint": {
+          "evidenceLevel": "inferred non-proof drafting hint",
+          "application": "Made learning outcomes and participant experience easier to measure, compare, and improve."
+        },
+        "outcomeEvidence": [],
+        "proof": {
+          "visibleProofLine": "Connects anonymous survey analysis and eleven interviews to board-level policy proposals.",
+          "workQuality": [
+            {
+              "claim": "Links a facilitated data collection session, anonymous survey EDA, cross-functional interview synthesis, categorized policy proposals, and an individual report card template.",
+              "sourceBasis": "case-study artifact set",
+              "confidence": "direct"
+            }
+          ],
+          "impact": []
+        },
+        "cvBullet": "Designed Organizational Assessment and Interview Synthesis Case Study as a assessment & evaluation portfolio item, creating practical context for learners, teams, or program stakeholders, with a non-proof AI application hint: Made learning outcomes and participant experience easier to measure, compare, and improve."
+      },
+      "caseStudyArtifacts": [
+        {
+          "id": "artifact-org-assessment-session-guide",
+          "title": "Data Collection Session Facilitator Guide",
+          "practiceArea": "Assessment & Evaluation",
+          "tags": [
+            "assessment",
+            "facilitation",
+            "organizational-assessment"
+          ],
+          "publicDescription": "A 20-page facilitator guide for a 145-minute classical session covering room setup, materials, slide script, timing, anonymity safeguards, and difficult scenarios.",
+          "sourceArtifact": "assets/pdf/portfolio/org_assessment_session_facilitator_guide.pdf",
+          "sourceType": "pdf",
+          "parentCaseStudy": "case-organizational-assessment-interview-synthesis",
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-session-guide.webp",
+            "alt": "Session Facilitator Guide cover with a run-of-show timeline and clock"
+          }
+        },
+        {
+          "id": "artifact-org-assessment-survey-eda-report",
+          "title": "Anonymous Survey EDA Report",
+          "practiceArea": "Learning Analytics",
+          "tags": [
+            "learning-analytics",
+            "survey-analysis",
+            "organizational-assessment",
+            "reporting"
+          ],
+          "publicDescription": "A 46-page exploratory analysis of eleven anonymous survey responses covering growth, workload, decisions, leadership, compensation, and retention, with charted themes and interview hypotheses.",
+          "sourceArtifact": "assets/pdf/portfolio/org_assessment_survey_eda_report.pdf",
+          "sourceType": "pdf",
+          "parentCaseStudy": "case-organizational-assessment-interview-synthesis",
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-survey-eda-report.webp",
+            "alt": "Survey EDA Report cover with a histogram and theme bars"
+          }
+        },
+        {
+          "id": "artifact-org-assessment-combined-interview-report",
+          "title": "Combined Interview Report",
+          "practiceArea": "Assessment & Evaluation",
+          "tags": [
+            "assessment",
+            "interview-synthesis",
+            "organizational-assessment",
+            "reporting"
+          ],
+          "publicDescription": "A 25-page synthesis of eleven one-on-one interviews covering role clarity, capability and capacity, communication, workflow, SLA and RACI inputs, middle-management readiness, and a theme audit trail.",
+          "sourceArtifact": "assets/pdf/portfolio/org_assessment_combined_interview_report.pdf",
+          "sourceType": "pdf",
+          "parentCaseStudy": "case-organizational-assessment-interview-synthesis",
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-combined-interview-report.webp",
+            "alt": "Combined Interview Report cover with interview bubbles converging into a report"
+          }
+        },
+        {
+          "id": "artifact-org-assessment-findings-policy-recommendations",
+          "title": "Findings and Policy Recommendations Deck",
+          "practiceArea": "L&D Strategy",
+          "tags": [
+            "organizational-assessment",
+            "learning-strategy",
+            "presentation-design"
+          ],
+          "publicDescription": "A 16-slide board deck that groups interview findings into six categories, proposes policies with owners and monitoring signals, and sequences a 90-day pilot.",
+          "sourceArtifact": "assets/pdf/portfolio/org_assessment_findings_policy_recommendations.pdf",
+          "sourceType": "pdf",
+          "parentCaseStudy": "case-organizational-assessment-interview-synthesis",
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-findings-policy-recommendations.webp",
+            "alt": "Findings and Policy Recommendations cover with category tiles on a slide"
+          }
+        },
+        {
+          "id": "artifact-org-assessment-report-card-template",
+          "title": "Individual Report Card Template",
+          "practiceArea": "Assessment & Evaluation",
+          "tags": [
+            "assessment",
+            "reporting",
+            "competency-assessment"
+          ],
+          "publicDescription": "A two-page template that combines supervisor ratings against job expectations with a DISC profile summary to prepare one-on-one review conversations.",
+          "sourceArtifact": "assets/pdf/portfolio/org_assessment_individual_report_card_template.pdf",
+          "sourceType": "pdf",
+          "parentCaseStudy": "case-organizational-assessment-interview-synthesis",
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-report-card-template.webp",
+            "alt": "Individual Report Card Template cover with profile, score tiles, and a rating table"
+          }
+        }
+      ]
     },
     {
       "id": "case-applied-leadership-development-program",
@@ -4611,6 +4763,62 @@
           "impact": []
         },
         "cvBullet": "Structured Manager Coaching Report as a mentoring & coaching portfolio item, creating practical context for managers and team leaders, with a non-proof AI application hint: Made learning outcomes and participant experience easier to measure, compare, and improve."
+      }
+    },
+    {
+      "id": "project-cx-committee-individual-assessment-report",
+      "title": "CX Committee Individual Assessment Report",
+      "practiceArea": "Assessment & Evaluation",
+      "tags": [
+        "assessment",
+        "competency-assessment",
+        "reporting",
+        "customer-experience"
+      ],
+      "publicDescription": "A 14-page redacted CX Committee assessment report for ASDP Indonesia Ferry that turns case study, roleplay, interview, and psychological test evidence into competency gaps, strengths, development areas, and a readiness recommendation.",
+      "sourceArtifact": "assets/pdf/portfolio/asdp_cx_committee_individual_assessment_report_redacted.pdf",
+      "aiContext": {
+        "evidenceLevel": "inferred from structured portfolio source",
+        "role": "Designed assessment and evaluation tools to measure learner understanding, behavior, quality, or decision readiness.",
+        "audience": "learners, teams, or program stakeholders",
+        "deliverables": [
+          "assessment tool",
+          "evaluation form",
+          "scoring structure"
+        ],
+        "skills": [
+          "assessment design",
+          "learning evaluation",
+          "rubric design",
+          "measurement",
+          "assessment",
+          "competency assessment",
+          "reporting",
+          "customer experience"
+        ],
+        "tools": [
+          "PDF learning artifact"
+        ],
+        "scaleSignals": [
+          "14"
+        ],
+        "aiHint": {
+          "evidenceLevel": "inferred non-proof drafting hint",
+          "application": "Clarified the real performance gap before investing in training design or delivery."
+        },
+        "outcomeEvidence": [],
+        "proof": {
+          "visibleProofLine": "Turns multi-method assessment evidence into competency gaps and a readiness recommendation.",
+          "workQuality": [
+            {
+              "claim": "Rates eight CX competencies against a target level with assessor commentary, cognitive and leadership-style profiles, strengths, development areas, and readiness criteria.",
+              "sourceBasis": "asdp_cx_committee_individual_assessment_report_redacted.pdf, pages 2-14",
+              "confidence": "direct"
+            }
+          ],
+          "impact": []
+        },
+        "cvBullet": "Designed CX Committee Individual Assessment Report as a assessment & evaluation portfolio item, creating practical context for learners, teams, or program stakeholders, with a non-proof AI application hint: Clarified the real performance gap before investing in training design or delivery."
       }
     }
   ]

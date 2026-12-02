@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "sourceOfTruth": "Portfolio Item source data for the Learning Portfolio Site.",
-  "portfolioItemCount": 74,
+  "portfolioItemCount": 75,
   "featuredPortfolioItemIds": [
     "case-employee-assessment-bootcamp",
     "case-administrative-communication-learning-program",
@@ -108,6 +108,151 @@
           "image": {
             "src": "assets/images/portfolio/employee-assessment-individual-report.webp",
             "alt": "Employee Assessment Individual Report thumbnail"
+          }
+        }
+      ]
+    },
+    {
+      "id": "case-organizational-assessment-interview-synthesis",
+      "documentTitle": "Organizational Assessment Case Study",
+      "title": "Organizational Assessment: Survey, Interviews, and Policy Recommendations",
+      "portfolioItemTitle": "Organizational Assessment and Interview Synthesis Case Study",
+      "practiceArea": "Assessment & Evaluation",
+      "accentColor": "#0f766e",
+      "tags": [
+        "assessment",
+        "organizational-assessment",
+        "learning-analytics",
+        "interview-synthesis",
+        "facilitation",
+        "reporting"
+      ],
+      "description": "A redacted organizational assessment delivered with IMP Consulting: a facilitated survey session, anonymous survey analysis, eleven synthesized interviews, policy proposals, and a report card template.",
+      "summary": "A team diagnostic that moves from an anonymous survey and eleven interviews to findings, policy proposals, and individual review tools. Explore five redacted work samples.",
+      "image": {
+        "src": "assets/images/portfolio/organizational-assessment-case-study.webp",
+        "alt": "Organizational assessment case study cover with survey bars, interview bubbles, and an org chart"
+      },
+      "pagePath": "case-organizational-assessment.html",
+      "portfolioItemUrl": "case-organizational-assessment.html",
+      "reviewerContext": [
+        {
+          "label": "Use case",
+          "value": "Review how a small-team organizational diagnostic was designed, analyzed, and turned into decision-ready findings and individual review tools."
+        },
+        {
+          "label": "Scope",
+          "value": "Data collection session design, anonymous survey analysis, eleven one-on-one interviews, cross-functional synthesis, policy proposals, and an individual report card template."
+        },
+        {
+          "label": "Evidence limit",
+          "value": "The client and every participant are anonymized. The artifacts show diagnostic design, analysis, and reporting quality; the recommendations were proposals for the client's board and do not document implementation or measured organizational change."
+        }
+      ],
+      "caseFlow": [
+        {
+          "label": "Collect honest baseline data",
+          "value": "Run one facilitated session where the whole team completes an anonymous questionnaire and a role worksheet under protected conditions."
+        },
+        {
+          "label": "Read the survey patterns",
+          "value": "Analyze eleven anonymous responses into descriptive findings and interview hypotheses without over-claiming from a small sample."
+        },
+        {
+          "label": "Test patterns in interviews",
+          "value": "Hold eleven one-on-one interviews and synthesize role clarity, workflow, capacity, communication, and management themes across functions."
+        },
+        {
+          "label": "Translate findings into decisions",
+          "value": "Group problems into six categories with policy proposals, owners, and a phased pilot, then carry them into an individual report card format."
+        }
+      ],
+      "artifacts": [
+        {
+          "title": "Data Collection Session Facilitator Guide",
+          "description": "A 20-page facilitator guide for a 145-minute classical session covering room setup, materials, slide script, timing, anonymity safeguards, and difficult scenarios.",
+          "href": "assets/pdf/portfolio/org_assessment_session_facilitator_guide.pdf",
+          "id": "artifact-org-assessment-session-guide",
+          "sourceType": "pdf",
+          "practiceArea": "Assessment & Evaluation",
+          "tags": [
+            "assessment",
+            "facilitation",
+            "organizational-assessment"
+          ],
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-session-guide.webp",
+            "alt": "Session Facilitator Guide cover with a run-of-show timeline and clock"
+          }
+        },
+        {
+          "title": "Anonymous Survey EDA Report",
+          "description": "A 46-page exploratory analysis of eleven anonymous survey responses covering growth, workload, decisions, leadership, compensation, and retention, with charted themes and interview hypotheses.",
+          "href": "assets/pdf/portfolio/org_assessment_survey_eda_report.pdf",
+          "id": "artifact-org-assessment-survey-eda-report",
+          "sourceType": "pdf",
+          "practiceArea": "Learning Analytics",
+          "tags": [
+            "learning-analytics",
+            "survey-analysis",
+            "organizational-assessment",
+            "reporting"
+          ],
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-survey-eda-report.webp",
+            "alt": "Survey EDA Report cover with a histogram and theme bars"
+          }
+        },
+        {
+          "title": "Combined Interview Report",
+          "description": "A 25-page synthesis of eleven one-on-one interviews covering role clarity, capability and capacity, communication, workflow, SLA and RACI inputs, middle-management readiness, and a theme audit trail.",
+          "href": "assets/pdf/portfolio/org_assessment_combined_interview_report.pdf",
+          "id": "artifact-org-assessment-combined-interview-report",
+          "sourceType": "pdf",
+          "practiceArea": "Assessment & Evaluation",
+          "tags": [
+            "assessment",
+            "interview-synthesis",
+            "organizational-assessment",
+            "reporting"
+          ],
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-combined-interview-report.webp",
+            "alt": "Combined Interview Report cover with interview bubbles converging into a report"
+          }
+        },
+        {
+          "title": "Findings and Policy Recommendations Deck",
+          "description": "A 16-slide board deck that groups interview findings into six categories, proposes policies with owners and monitoring signals, and sequences a 90-day pilot.",
+          "href": "assets/pdf/portfolio/org_assessment_findings_policy_recommendations.pdf",
+          "id": "artifact-org-assessment-findings-policy-recommendations",
+          "sourceType": "pdf",
+          "practiceArea": "L&D Strategy",
+          "tags": [
+            "organizational-assessment",
+            "learning-strategy",
+            "presentation-design"
+          ],
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-findings-policy-recommendations.webp",
+            "alt": "Findings and Policy Recommendations cover with category tiles on a slide"
+          }
+        },
+        {
+          "title": "Individual Report Card Template",
+          "description": "A two-page template that combines supervisor ratings against job expectations with a DISC profile summary to prepare one-on-one review conversations.",
+          "href": "assets/pdf/portfolio/org_assessment_individual_report_card_template.pdf",
+          "id": "artifact-org-assessment-report-card-template",
+          "sourceType": "pdf",
+          "practiceArea": "Assessment & Evaluation",
+          "tags": [
+            "assessment",
+            "reporting",
+            "competency-assessment"
+          ],
+          "image": {
+            "src": "assets/images/portfolio/org-assessment-report-card-template.webp",
+            "alt": "Individual Report Card Template cover with profile, score tiles, and a rating table"
           }
         }
       ]
@@ -2092,6 +2237,26 @@
       "sourceArtifact": "assets/pdf/portfolio/coaching-report.pdf",
       "sourceType": "pdf",
       "portfolioItemUrl": "portfolio.html#project-manager-coaching-report"
+    },
+    {
+      "id": "project-cx-committee-individual-assessment-report",
+      "title": "CX Committee Individual Assessment Report",
+      "practiceArea": "Assessment & Evaluation",
+      "tags": [
+        "assessment",
+        "competency-assessment",
+        "reporting",
+        "customer-experience"
+      ],
+      "description": "A 14-page redacted CX Committee assessment report for ASDP Indonesia Ferry that turns case study, roleplay, interview, and psychological test evidence into competency gaps, strengths, development areas, and a readiness recommendation.",
+      "image": {
+        "src": "assets/images/portfolio/asdp-cx-committee-individual-report.webp",
+        "alt": "CX Committee Individual Report cover with a competency level grid"
+      },
+      "sourceArtifact": "assets/pdf/portfolio/asdp_cx_committee_individual_assessment_report_redacted.pdf",
+      "sourceType": "pdf",
+      "portfolioItemUrl": "portfolio.html#project-cx-committee-individual-assessment-report",
+      "audience": "CX Committee candidates"
     }
   ]
 }

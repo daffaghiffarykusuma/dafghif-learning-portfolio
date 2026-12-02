@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "assets/data/portfolio-source.json",
-  "generatedAt": "2026-11-19T08:06:00.736Z",
-  "portfolioItemCount": 76,
+  "generatedAt": "2026-12-02T04:45:08.405Z",
+  "portfolioItemCount": 78,
   "portfolioItems": [
     {
       "id": "case-employee-assessment-bootcamp",
@@ -308,6 +308,40 @@
             "confidence": "direct"
           }
         ]
+      }
+    },
+    {
+      "id": "case-organizational-assessment-interview-synthesis",
+      "title": "Organizational Assessment and Interview Synthesis Case Study",
+      "practiceArea": "Assessment & Evaluation",
+      "tags": [
+        "case-study",
+        "assessment",
+        "organizational-assessment",
+        "learning-analytics",
+        "interview-synthesis",
+        "facilitation",
+        "reporting"
+      ],
+      "description": "A redacted organizational assessment delivered with IMP Consulting: a facilitated survey session, anonymous survey analysis, eleven synthesized interviews, policy proposals, and a report card template.",
+      "image": {
+        "src": "assets/images/portfolio/organizational-assessment-case-study.webp",
+        "alt": "Organizational assessment case study cover with survey bars, interview bubbles, and an org chart"
+      },
+      "sourceArtifact": "case-organizational-assessment.html",
+      "sourceType": "case-study-page",
+      "portfolioItemUrl": "case-organizational-assessment.html",
+      "discussUrl": "contact.html?portfolioItem=Organizational+Assessment+and+Interview+Synthesis+Case+Study",
+      "proof": {
+        "visibleProofLine": "Connects anonymous survey analysis and eleven interviews to board-level policy proposals.",
+        "workQuality": [
+          {
+            "claim": "Links a facilitated data collection session, anonymous survey EDA, cross-functional interview synthesis, categorized policy proposals, and an individual report card template.",
+            "sourceBasis": "case-study artifact set",
+            "confidence": "direct"
+          }
+        ],
+        "impact": []
       }
     },
     {
@@ -2269,6 +2303,38 @@
           {
             "claim": "Includes role-play assessment and a SMART action plan, while explicitly limiting interpretation to individual learning experiences.",
             "sourceBasis": "coaching-report.pdf, pages 2 and 9-10",
+            "confidence": "direct"
+          }
+        ],
+        "impact": []
+      }
+    },
+    {
+      "id": "project-cx-committee-individual-assessment-report",
+      "title": "CX Committee Individual Assessment Report",
+      "practiceArea": "Assessment & Evaluation",
+      "tags": [
+        "assessment",
+        "competency-assessment",
+        "reporting",
+        "customer-experience"
+      ],
+      "description": "A 14-page redacted CX Committee assessment report for ASDP Indonesia Ferry that turns case study, roleplay, interview, and psychological test evidence into competency gaps, strengths, development areas, and a readiness recommendation.",
+      "audience": "CX Committee candidates",
+      "image": {
+        "src": "assets/images/portfolio/asdp-cx-committee-individual-report.webp",
+        "alt": "CX Committee Individual Report cover with a competency level grid"
+      },
+      "sourceArtifact": "assets/pdf/portfolio/asdp_cx_committee_individual_assessment_report_redacted.pdf",
+      "sourceType": "pdf",
+      "portfolioItemUrl": "portfolio.html#project-cx-committee-individual-assessment-report",
+      "discussUrl": "contact.html?portfolioItem=CX+Committee+Individual+Assessment+Report",
+      "proof": {
+        "visibleProofLine": "Turns multi-method assessment evidence into competency gaps and a readiness recommendation.",
+        "workQuality": [
+          {
+            "claim": "Rates eight CX competencies against a target level with assessor commentary, cognitive and leadership-style profiles, strengths, development areas, and readiness criteria.",
+            "sourceBasis": "asdp_cx_committee_individual_assessment_report_redacted.pdf, pages 2-14",
             "confidence": "direct"
           }
         ],

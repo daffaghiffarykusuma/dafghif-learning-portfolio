@@ -283,6 +283,26 @@
           "confidence": "direct"
         }
       ]
+    },
+    "case-organizational-assessment-interview-synthesis": {
+      "visibleProofLine": "Connects anonymous survey analysis and eleven interviews to board-level policy proposals.",
+      "workQuality": [
+        {
+          "claim": "Links a facilitated data collection session, anonymous survey EDA, cross-functional interview synthesis, categorized policy proposals, and an individual report card template.",
+          "sourceBasis": "case-study artifact set",
+          "confidence": "direct"
+        }
+      ]
+    },
+    "project-cx-committee-individual-assessment-report": {
+      "visibleProofLine": "Turns multi-method assessment evidence into competency gaps and a readiness recommendation.",
+      "workQuality": [
+        {
+          "claim": "Rates eight CX competencies against a target level with assessor commentary, cognitive and leadership-style profiles, strengths, development areas, and readiness criteria.",
+          "sourceBasis": "asdp_cx_committee_individual_assessment_report_redacted.pdf, pages 2-14",
+          "confidence": "direct"
+        }
+      ]
     }
   }
 }
