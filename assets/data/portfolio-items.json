@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "assets/data/portfolio-source.json",
-  "generatedAt": "2026-12-02T04:45:08.405Z",
-  "portfolioItemCount": 78,
+  "generatedAt": "2026-12-02T05:40:44.133Z",
+  "portfolioItemCount": 79,
   "portfolioItems": [
     {
       "id": "case-employee-assessment-bootcamp",
@@ -2335,6 +2335,38 @@
           {
             "claim": "Rates eight CX competencies against a target level with assessor commentary, cognitive and leadership-style profiles, strengths, development areas, and readiness criteria.",
             "sourceBasis": "asdp_cx_committee_individual_assessment_report_redacted.pdf, pages 2-14",
+            "confidence": "direct"
+          }
+        ],
+        "impact": []
+      }
+    },
+    {
+      "id": "project-integrated-talent-management-program-proposal",
+      "title": "Integrated Talent Management Program Proposal",
+      "practiceArea": "Training Proposal",
+      "tags": [
+        "training-proposal",
+        "assessment",
+        "talent-management",
+        "leadership-development"
+      ],
+      "description": "A 26-slide business proposal that links a psychometric battery, 360-degree feedback, and competency-based interviews to a 9-Box talent review, succession planning, IDPs and PIPs, and career paths in a 13-week program.",
+      "audience": "HR and leadership teams",
+      "image": {
+        "src": "assets/images/portfolio/talent-management-program-proposal.webp",
+        "alt": "Integrated Talent Management proposal cover with a 9-Box grid and a talent pipeline"
+      },
+      "sourceArtifact": "assets/pdf/portfolio/talent_management_program_proposal.pdf",
+      "sourceType": "pdf",
+      "portfolioItemUrl": "portfolio.html#project-integrated-talent-management-program-proposal",
+      "discussUrl": "contact.html?portfolioItem=Integrated+Talent+Management+Program+Proposal",
+      "proof": {
+        "visibleProofLine": "Connects potential and performance evidence to 9-Box, succession, and development decisions.",
+        "workQuality": [
+          {
+            "claim": "Defines a weighted Potential Index and Performance Index, a six-phase 13-week journey, workshop syllabus, deliverables, and tiered per-participant pricing structure.",
+            "sourceBasis": "talent_management_program_proposal.pdf, slides 6-20",
             "confidence": "direct"
           }
         ],

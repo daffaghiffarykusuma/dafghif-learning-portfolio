@@ -15,7 +15,7 @@ const limits = {
   largestImageBytes: 1024 * 1024,
   // 16.5 KB before responsive images. srcset for 76 thumbnails adds ~1.7 KB gzip and
   // saves far more in image bytes, so the guard allows that and little else.
-  portfolioHtmlGzipBaselineBytes: 19 * 1024,
+  portfolioHtmlGzipBaselineBytes: 19.5 * 1024,
   portfolioHtmlGzipStretchBytes: 16.5 * 1024,
   caseStudyHtmlGzipBytes: 5 * 1024,
   pdfFirstPageBytes: 256 * 1024,

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "generatedFrom": "assets/data/portfolio-items.json",
-  "generatedAt": "2026-12-02T04:45:08.405Z",
+  "generatedAt": "2026-12-02T05:40:44.133Z",
   "owner": "Daffa Ghiffary Kusuma",
   "positioning": "Learning Designer and Program Manager focused on competency-based training, learning assets, evaluation systems, mentoring, and learning analytics.",
   "usage": "Use this file as AI-readable context for tailored CVs, cover letters, recruiter summaries, and portfolio item matching when the original portfolio artifacts are unavailable.",
   "evidenceNote": "Portfolio item titles, practice areas, descriptions, tags, source artifact paths, proof points, and outcome evidence are read from structured portfolio sources. Outcome evidence is limited to direct Proof Point impact entries. Role, audience, deliverables, skills, tools, AI hints, and CV bullets may include inferred fields and should be refined when exact Portfolio Item details are available.",
-  "portfolioItemCount": 78,
+  "portfolioItemCount": 79,
   "caseStudyArtifactCount": 32,
   "practiceAreaProfiles": {
     "Training Needs Analysis": {
@@ -4819,6 +4819,65 @@
           "impact": []
         },
         "cvBullet": "Designed CX Committee Individual Assessment Report as a assessment & evaluation portfolio item, creating practical context for learners, teams, or program stakeholders, with a non-proof AI application hint: Clarified the real performance gap before investing in training design or delivery."
+      }
+    },
+    {
+      "id": "project-integrated-talent-management-program-proposal",
+      "title": "Integrated Talent Management Program Proposal",
+      "practiceArea": "Training Proposal",
+      "tags": [
+        "training-proposal",
+        "assessment",
+        "talent-management",
+        "leadership-development"
+      ],
+      "publicDescription": "A 26-slide business proposal that links a psychometric battery, 360-degree feedback, and competency-based interviews to a 9-Box talent review, succession planning, IDPs and PIPs, and career paths in a 13-week program.",
+      "sourceArtifact": "assets/pdf/portfolio/talent_management_program_proposal.pdf",
+      "aiContext": {
+        "evidenceLevel": "inferred from structured portfolio source",
+        "role": "Converted learning needs into a structured proposal with objectives, program logic, delivery plan, and expected outcomes.",
+        "audience": "entrepreneurs and startup founders",
+        "deliverables": [
+          "training proposal",
+          "program objectives",
+          "delivery plan"
+        ],
+        "skills": [
+          "proposal development",
+          "instructional design",
+          "curriculum planning",
+          "stakeholder communication",
+          "training proposal",
+          "assessment",
+          "talent management",
+          "leadership development"
+        ],
+        "tools": [
+          "PDF learning artifact"
+        ],
+        "scaleSignals": [
+          "26",
+          "360",
+          "9",
+          "13"
+        ],
+        "aiHint": {
+          "evidenceLevel": "inferred non-proof drafting hint",
+          "application": "Made learning outcomes and participant experience easier to measure, compare, and improve."
+        },
+        "outcomeEvidence": [],
+        "proof": {
+          "visibleProofLine": "Connects potential and performance evidence to 9-Box, succession, and development decisions.",
+          "workQuality": [
+            {
+              "claim": "Defines a weighted Potential Index and Performance Index, a six-phase 13-week journey, workshop syllabus, deliverables, and tiered per-participant pricing structure.",
+              "sourceBasis": "talent_management_program_proposal.pdf, slides 6-20",
+              "confidence": "direct"
+            }
+          ],
+          "impact": []
+        },
+        "cvBullet": "Developed Integrated Talent Management Program Proposal as a training proposal portfolio item, creating practical context for entrepreneurs and startup founders, with a non-proof AI application hint: Made learning outcomes and participant experience easier to measure, compare, and improve."
       }
     }
   ]

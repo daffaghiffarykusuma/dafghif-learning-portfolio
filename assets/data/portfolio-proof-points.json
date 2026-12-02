@@ -303,6 +303,16 @@
           "confidence": "direct"
         }
       ]
+    },
+    "project-integrated-talent-management-program-proposal": {
+      "visibleProofLine": "Connects potential and performance evidence to 9-Box, succession, and development decisions.",
+      "workQuality": [
+        {
+          "claim": "Defines a weighted Potential Index and Performance Index, a six-phase 13-week journey, workshop syllabus, deliverables, and tiered per-participant pricing structure.",
+          "sourceBasis": "talent_management_program_proposal.pdf, slides 6-20",
+          "confidence": "direct"
+        }
+      ]
     }
   }
 }
