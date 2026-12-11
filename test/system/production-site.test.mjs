@@ -1,23 +1,37 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { createCaseStudyPublication } from '../../scripts/portfolio/case-study-publication.ts';
+import {
+  ARTIFACT_PREVIEW_ELEMENT_IDS,
+  ARTIFACT_PREVIEW_SOURCE_ATTRIBUTES
+} from '../../src/site/artifact-preview-policy.ts';
+import { validatePortfolioItemSource } from '../../scripts/portfolio/portfolio-item-source-validator.ts';
 import { checkDeployedSite } from '../../scripts/site/deployed-site-check.ts';
 import { resolveVercelHeaders } from '../../scripts/site/hosting-headers.ts';
 import { createShippedArtifactPolicy } from '../../scripts/site/shipped-artifact-policy.ts';
+import { verifyProductionBuild } from '../../scripts/validation/production-build-verification.ts';
 import { projectRoot } from '../helpers/dom.mjs';
 
 const host = '127.0.0.1';
 const port = 4178;
 const baseUrl = `http://${host}:${port}`;
-const shippedArtifacts = createShippedArtifactPolicy({ rootDir: projectRoot });
+const portfolioSource = JSON.parse(readFileSync(path.join(projectRoot, 'assets/data/portfolio-source.json'), 'utf8'));
+const proofSource = JSON.parse(readFileSync(path.join(projectRoot, 'assets/data/portfolio-proof-points.json'), 'utf8'));
+const validatedSource = validatePortfolioItemSource({ portfolioSource, proofSource });
+const expectedPortfolioItemCount = validatedSource.portfolioItems.length;
+const expectedAdminCaseArtifactCount = validatedSource.caseStudyPublication.artifactMetadataByCaseStudyId
+  .get('case-administrative-communication-learning-program').length;
+const shippedArtifacts = createShippedArtifactPolicy({
+  rootDir: projectRoot,
+  routableCaseStudyPages: validatedSource.caseStudyPublication.pageIdentities.map((identity) => identity.pagePath)
+});
 // Routable Case Study pages include hand-written ones; these checks cover the generated ones.
-const generatedCaseStudyPages = createCaseStudyPublication(
-  JSON.parse(readFileSync(path.join(projectRoot, 'assets/data/portfolio-source.json'), 'utf8'))
-).pages
+const generatedCaseStudyPages = validatedSource.caseStudyPublication.pages
   .map((page) => `/${page.outputPath}`)
   .filter((pagePath) => pagePath !== '/case-studies.html');
 const routableCaseStudyPages = shippedArtifacts.shippingManifest.routablePages.map((pagePath) => `/${pagePath}`);
+const previewSourcePattern = new RegExp(`\\b(?:${ARTIFACT_PREVIEW_SOURCE_ATTRIBUTES.join('|')})="([^"]+)"`, 'g');
+const previewIframeTagPattern = new RegExp(`<iframe\\b[^>]*\\bid="${ARTIFACT_PREVIEW_ELEMENT_IDS.frame}"[^>]*>`);
 let server;
 
 const run = async (command, args) => {
@@ -132,17 +146,13 @@ describe('production site system checks', () => {
     }
   });
 
-  test('does not ship editable Office source files in the production build', async () => {
-    const distFiles = await Array.fromAsync(new Bun.Glob('**/*').scan({
-      cwd: path.join(projectRoot, 'dist'),
-      absolute: true,
-      onlyFiles: true
-    }));
-    const distRelativePaths = distFiles
-      .map((filePath) => path.relative(path.join(projectRoot, 'dist'), filePath).split(path.sep).join('/'));
-    const editableOfficeFiles = distRelativePaths.filter(shippedArtifacts.isDeniedPath);
-
-    expect(editableOfficeFiles).toEqual([]);
+  test('passes Production Build Verification on the built dist output', async () => {
+    const result = await verifyProductionBuild({
+      rootDir: projectRoot,
+      shippedArtifactPolicy: shippedArtifacts
+    });
+    expect(result.failures).toEqual([]);
+    expect(result.metrics.deniedShippedFiles).toEqual([]);
   });
 
   test('delivers production blog data that matches the rendered blog page contract', async () => {
@@ -181,7 +191,7 @@ describe('production site system checks', () => {
     }
 
     const previewPaths = bodies.flatMap((body) =>
-      Array.from(body.matchAll(/\b(?:data-pdf|data-viewer)="([^"]+)"/g), (match) => `/${match[1]}`)
+      Array.from(body.matchAll(previewSourcePattern), (match) => `/${match[1]}`)
     );
     expect(previewPaths.length).toBeGreaterThan(0);
 
@@ -198,9 +208,9 @@ describe('production site system checks', () => {
     const portfolioItemCount = [...body.matchAll(/<[^>]+\bclass="([^"]*\bcard\b[^"]*\bportfolio-item\b[^"]*)"[^>]*>/g)]
       .filter((match) => !match[1].includes('portfolio-item-placeholder')).length;
     const firstImage = body.match(/<img\b[^>]*>/)?.[0] || '';
-    const previewIframe = body.match(/<iframe\b[^>]*\bid="pdf-iframe"[^>]*>/)?.[0] || '';
+    const previewIframe = body.match(previewIframeTagPattern)?.[0] || '';
 
-    expect(portfolioItemCount).toBe(79);
+    expect(portfolioItemCount).toBe(expectedPortfolioItemCount);
     expect(firstImage).toContain('loading="eager"');
     expect(firstImage).toContain('fetchpriority="high"');
     expect(firstImage).toContain('width="660"');
@@ -221,7 +231,7 @@ describe('production site system checks', () => {
 
       const artifactSection = body.slice(body.indexOf('generated-case-artifacts'));
       const firstArtifactImage = artifactSection.match(/<img\b[^>]*>/)?.[0] || '';
-      const previewIframe = body.match(/<iframe\b[^>]*\bid="pdf-iframe"[^>]*>/)?.[0] || '';
+      const previewIframe = body.match(previewIframeTagPattern)?.[0] || '';
 
       expect(body, page).toContain('case-artifact-card');
       expect(firstArtifactImage, page).toContain('loading="eager"');
@@ -255,10 +265,10 @@ describe('production site system checks', () => {
     const { response, body } = await request(metadataPath);
     expect(response.status).toBe(200);
     const aiContext = JSON.parse(body);
-    expect(aiContext.portfolioItemCount).toBe(79);
+    expect(aiContext.portfolioItemCount).toBe(expectedPortfolioItemCount);
     expect(aiContext.caseStudyArtifactCount).toBeGreaterThan(0);
     expect(aiContext.portfolioItems.find((item) => item.id === 'case-administrative-communication-learning-program').caseStudyArtifacts)
-      .toHaveLength(7);
+      .toHaveLength(expectedAdminCaseArtifactCount);
   });
 
   // vite preview ignores vercel.json, so serve dist/ the way Vercel does: static

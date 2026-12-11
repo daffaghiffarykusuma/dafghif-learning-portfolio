@@ -1,4 +1,9 @@
-const allowedImageHosts = new Set(['cdn-images-1.medium.com', 'miro.medium.com']);
+export const ALLOWED_PUBLICATION_IMAGE_HOSTS: readonly string[] = Object.freeze([
+    'cdn-images-1.medium.com',
+    'miro.medium.com'
+]);
+export const BLOG_SHOW_ALL_ATTRIBUTE = 'data-blog-show-all';
+const allowedImageHosts = new Set(ALLOWED_PUBLICATION_IMAGE_HOSTS);
 
 // Blog topics in page order. Learning and workplace writing leads because it
 // supports the portfolio; posts without a topic join the last group.

@@ -29,7 +29,8 @@ describe('Portfolio generation command', () => {
     await writeFile(path.join(tempRoot, 'assets', 'data', 'portfolio-proof-points.json'), JSON.stringify({
       practiceAreaDefaults: {
         'Learning Materials': {
-          visibleProofLine: 'Converts concepts into facilitator-ready learning material.'
+          visibleProofLine: 'Converts concepts into facilitator-ready learning material.',
+          workQuality: [{ claim: 'Turns concepts into structured activities.', sourceBasis: 'practice-area default', confidence: 'inferred' }]
         }
       }
     }), 'utf8');
@@ -107,7 +108,8 @@ describe('Portfolio generation command', () => {
     await writeFile(path.join(tempRoot, 'assets', 'data', 'portfolio-proof-points.json'), JSON.stringify({
       practiceAreaDefaults: {
         'Learning Materials': {
-          visibleProofLine: 'Converts concepts into facilitator-ready learning material.'
+          visibleProofLine: 'Converts concepts into facilitator-ready learning material.',
+          workQuality: [{ claim: 'Turns concepts into structured activities.', sourceBasis: 'practice-area default', confidence: 'inferred' }]
         }
       }
     }), 'utf8');

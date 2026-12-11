@@ -1,22 +1,16 @@
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { createPublicationSourceFacts } from '../../src/site/publication-source-facts.ts';
+import {
+  ALLOWED_PUBLICATION_IMAGE_HOSTS,
+  createPublicationSourceFacts
+} from '../../src/site/publication-source-facts.ts';
 import { validatePortfolioEvidence } from './portfolio-evidence-validator.ts';
 import {
   validateContactChannels,
   validateHomeSelectedWork,
   validateOwnedLinks
 } from './authored-page-contracts.ts';
-import { createCaseStudyPublication } from '../portfolio/case-study-publication.ts';
-import {
-  cspContracts,
-  cspFailures,
-  effectiveHeaderFailures,
-  hostingHeaderRoutes,
-  resolveVercelHeaders,
-  vercelSourceToRoute,
-  type VercelHeaderRule
-} from '../site/hosting-headers.ts';
+import { validateHostingHeaderConfig } from '../site/hosting-headers.ts';
 import { createShippedArtifactPolicy } from '../site/shipped-artifact-policy.ts';
 import {
   createSourceSiteInventory,
@@ -42,8 +36,7 @@ type ValidateLearningPortfolioSiteOptions = {
 };
 
 const defaultAllowedExternalHosts = new Set([
-  'cdn-images-1.medium.com',
-  'miro.medium.com',
+  ...ALLOWED_PUBLICATION_IMAGE_HOSTS,
   'medium.com',
   'www.linkedin.com',
   'rumahsiapkerja.com',
@@ -68,86 +61,15 @@ const splitUrl = (value: string) => {
   return { pathname, fragment };
 };
 
-type CspRule = { source: string; value: string };
-
-// Publication contracts apply independently to both hosting configurations.
-const validateCspRules = (file: string, rules: CspRule[]): string[] => {
-  const failures: string[] = [];
-  for (const source of Object.keys(cspContracts)) {
-    const count = rules.filter((rule) => rule.source === source).length;
-    if (count !== 1) failures.push(`${file} ${source}: expected exactly one Content-Security-Policy; found ${count}`);
-  }
-  for (const { source, value } of rules) {
-    const label = `${file} ${source}`;
-    const contract = Object.hasOwn(cspContracts, source) ? cspContracts[source] : undefined;
-    if (!contract) {
-      failures.push(`${label}: CSP route has no reviewed publication contract`);
-      continue;
-    }
-    failures.push(...cspFailures(label, value, contract));
-  }
-  return failures;
-};
-
 const validateSecurityHeaders = async (rootDir: string): Promise<string[]> => {
   const failures: string[] = [];
   try {
-    const rules: CspRule[] = [];
-    let source = '';
-    for (const line of (await readFile(path.join(rootDir, '_headers'), 'utf8')).split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith('#')) continue;
-      if (!/^\s/.test(line)) {
-        source = trimmed;
-        continue;
-      }
-      const csp = trimmed.match(/^Content-Security-Policy\s*:\s*(.*)$/i);
-      if (csp) rules.push({ source, value: csp[1] });
-    }
-    failures.push(...validateCspRules('_headers', rules));
+    failures.push(...validateHostingHeaderConfig('headers', await readFile(path.join(rootDir, '_headers'), 'utf8')));
   } catch {
     failures.push('_headers: cannot read security header configuration');
   }
   try {
-    const config: unknown = JSON.parse(await readFile(path.join(rootDir, 'vercel.json'), 'utf8'));
-    if (!config || typeof config !== 'object' || !('headers' in config) || !Array.isArray(config.headers)) {
-      failures.push('vercel.json: headers must be an array');
-    } else {
-      const rules: CspRule[] = [];
-      const vercelRules: VercelHeaderRule[] = [];
-      for (const rule of config.headers) {
-        if (!rule || typeof rule.source !== 'string' || !Array.isArray(rule.headers)) {
-          failures.push('vercel.json: each header rule must have a source and headers array');
-          continue;
-        }
-        if (!vercelSourceToRoute(rule.source)) {
-          failures.push(`vercel.json ${rule.source}: unsupported route pattern; use an exact path or a trailing (.*)`);
-        }
-        vercelRules.push(rule);
-        for (const header of rule.headers) {
-          if (typeof header?.key !== 'string' || typeof header.value !== 'string') {
-            failures.push(`vercel.json ${rule.source}: header key and value must be strings`);
-          } else if (header.key.toLowerCase() === 'content-security-policy') {
-            // These are the configured Vercel patterns, not a general route matcher.
-            rules.push({ source: rule.source.replace(/\(\.\*\)$/, '*'), value: header.value });
-          }
-        }
-      }
-      const ruleFailures = validateCspRules('vercel.json', rules);
-      failures.push(...ruleFailures);
-      // Each rule can be right on its own while rule order still gives a path the
-      // wrong headers, so also check what Vercel applies to one path per route.
-      if (!ruleFailures.length) {
-        for (const { samplePath } of hostingHeaderRoutes) {
-          const headers = resolveVercelHeaders(vercelRules, samplePath);
-          failures.push(...effectiveHeaderFailures(
-            `vercel.json effective headers for ${samplePath}`,
-            samplePath,
-            (name) => headers.get(name)
-          ));
-        }
-      }
-    }
+    failures.push(...validateHostingHeaderConfig('vercel', await readFile(path.join(rootDir, 'vercel.json'), 'utf8')));
   } catch {
     failures.push('vercel.json: cannot read or parse security header configuration');
   }
@@ -317,16 +239,6 @@ export const validateLearningPortfolioSite = async ({
   const rootPage = (relPath: string) => sourceInventory.htmlPages.find((page) => page.relPath === relPath);
   const contactPage = rootPage('contact.html');
   if (contactPage) failures.push(...validateContactChannels(contactPage.source));
-  const homePage = rootPage('index.html');
-  if (homePage) {
-    const portfolioSource: unknown = JSON.parse(
-      await readFile(path.join(rootDir, 'assets/data/portfolio-source.json'), 'utf8')
-    );
-    failures.push(...validateHomeSelectedWork(
-      homePage.source,
-      createCaseStudyPublication(portfolioSource).featuredPagePaths
-    ));
-  }
 
   failures.push(...await validateSecurityHeaders(rootDir));
 
@@ -343,8 +255,19 @@ export const validateLearningPortfolioSite = async ({
   });
   failures.push(...portfolioEvidence.failures);
 
-  const productionProbeFacts = createShippedArtifactPolicy({ rootDir })
-    .productionProbeFacts();
+  const { caseStudyPublication } = portfolioEvidence.validatedSource;
+  const homePage = rootPage('index.html');
+  if (homePage) {
+    failures.push(...validateHomeSelectedWork(
+      homePage.source,
+      caseStudyPublication.featuredPagePaths
+    ));
+  }
+
+  const productionProbeFacts = createShippedArtifactPolicy({
+    rootDir,
+    routableCaseStudyPages: caseStudyPublication.pageIdentities.map((identity) => identity.pagePath)
+  }).productionProbeFacts();
   for (const probe of productionProbeFacts) {
     if (!probe.existsInSource) {
       failures.push(

@@ -3,7 +3,7 @@ import fc from 'fast-check';
 import { safeArtifactPreviewPath } from '../../src/site/artifact-preview-policy.ts';
 import { createPublicationSourceFacts } from '../../src/site/publication-source-facts.ts';
 import { validatePortfolioItemSource } from '../../scripts/portfolio/portfolio-item-source-validator.ts';
-import { cspContracts, cspFailures } from '../../scripts/site/hosting-headers.ts';
+import { effectiveHeaderFailures, expectedHostingHeaders } from '../../scripts/site/hosting-headers.ts';
 import { escapeHtml, parseSitePageSource } from '../../scripts/site/site-page-shell.ts';
 
 // Property-based checks for code that turns untrusted or hand-edited input into
@@ -170,9 +170,16 @@ describe('Site page shell properties', () => {
 });
 
 describe('Hosting Header Contract properties', () => {
+  const cspSamplePaths = [
+    '/index.html',
+    '/assets/portfolio-viewers/sample.html',
+    '/assets/pdf/portfolio/sample.pdf'
+  ];
+
   test('accepts each contract CSP whatever the directive order, source order, or spacing', () => {
-    for (const [source, contract] of Object.entries(cspContracts)) {
-      const directives = Object.entries(contract);
+    for (const samplePath of cspSamplePaths) {
+      const expected = expectedHostingHeaders(samplePath);
+      const directives = Object.entries(expected.csp);
       fc.assert(fc.property(
         fc.shuffledSubarray(directives, { minLength: directives.length, maxLength: directives.length }),
         fc.constantFrom(' ', '  ', '\t'),
@@ -181,21 +188,27 @@ describe('Hosting Header Contract properties', () => {
           const value = shuffled
             .map(([name, sources]) => [name, ...[...sources].reverse()].join(gap))
             .join(`;${gap}`) + (trailingSemicolon ? ';' : '');
-          expect(cspFailures(source, value, contract)).toEqual([]);
+          const responseHeaders = new Map(expected.headers);
+          responseHeaders.set('content-security-policy', value);
+          expect(effectiveHeaderFailures(samplePath, samplePath, (name) => responseHeaders.get(name))).toEqual([]);
         }
       ));
     }
   });
 
   test('rejects any contract CSP with one directive removed', () => {
-    for (const [source, contract] of Object.entries(cspContracts)) {
-      const names = Object.keys(contract);
+    for (const samplePath of cspSamplePaths) {
+      const expected = expectedHostingHeaders(samplePath);
+      const names = Object.keys(expected.csp);
       fc.assert(fc.property(fc.constantFrom(...names), (removed) => {
         const value = names
           .filter((name) => name !== removed)
-          .map((name) => [name, ...contract[name]].join(' '))
+          .map((name) => [name, ...expected.csp[name]].join(' '))
           .join('; ');
-        expect(cspFailures(source, value, contract)).toContainEqual(expect.stringContaining(`${removed} must be`));
+        const responseHeaders = new Map(expected.headers);
+        responseHeaders.set('content-security-policy', value);
+        expect(effectiveHeaderFailures(samplePath, samplePath, (name) => responseHeaders.get(name)))
+          .toContainEqual(expect.stringContaining(`${removed} must be`));
       }));
     }
   });

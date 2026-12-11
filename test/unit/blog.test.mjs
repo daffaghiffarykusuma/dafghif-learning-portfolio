@@ -1,28 +1,46 @@
 import { afterEach, describe, expect, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import blogData from '../../assets/blog.json';
-import { renderBlogCards } from '../../src/site/blog-cards.ts';
-import { createPublicationSourceFacts } from '../../src/site/publication-source-facts.ts';
-import { createDom, fireDOMContentLoaded, importFresh, resetDom } from '../helpers/dom.mjs';
+import { createPortfolioEvidenceWorkflow } from '../../scripts/portfolio/portfolio-evidence-workflow.ts';
+import { createDom, importFresh, projectRoot, resetDom } from '../helpers/dom.mjs';
 
-// Generation renders the cards into blog.html; this mirrors that, then runs the page script.
-// happy-dom never loads images, so covers report as already failed unless they are
-// marked as still loading, which is what a browser shows while the script starts.
-const createBlogPage = async ({ coversStillLoading = true } = {}) => {
-  createDom('<main><section id="blog-cards"></section></main>', 'http://127.0.0.1/blog.html');
-  const { publications } = createPublicationSourceFacts(blogData);
-  document.getElementById('blog-cards').append(renderBlogCards(document, publications));
+const blogPageSource = readFileSync(path.join(projectRoot, 'page-sources/blog.html'), 'utf8');
+const portfolioPageSource = readFileSync(path.join(projectRoot, 'page-sources/portfolio.html'), 'utf8');
+const portfolioSource = JSON.parse(readFileSync(path.join(projectRoot, 'assets/data/portfolio-source.json'), 'utf8'));
+const proofSource = JSON.parse(readFileSync(path.join(projectRoot, 'assets/data/portfolio-proof-points.json'), 'utf8'));
+
+const renderGeneratedBlogHtml = (publicationSource = blogData) => {
+  const workflow = createPortfolioEvidenceWorkflow({
+    portfolioPageSource,
+    sitePageSources: [{ pagePath: 'blog.html', source: blogPageSource }],
+    portfolioSource,
+    proofSource,
+    publicationSource,
+    generatedFrom: 'assets/data/portfolio-source.json'
+  });
+  return workflow.outputs.find((output) => output.outputPath === 'blog.html').contents;
+};
+
+// happy-dom never loads images, so covers report as already failed unless marked
+// as still loading, which matches what a browser shows while the script starts.
+const createBlogPage = async ({ coversStillLoading = true, publicationSource = blogData } = {}) => {
+  createDom(renderGeneratedBlogHtml(publicationSource), 'http://127.0.0.1/blog.html');
+  globalThis.console = window.console;
   Object.defineProperty(window.HTMLImageElement.prototype, 'complete', { configurable: true, get: () => !coversStillLoading });
-  await importFresh('../../src/blog.ts');
-  fireDOMContentLoaded();
+  const { initCurrentPage } = await importFresh('../../src/site/pages/page-router.ts');
+  initCurrentPage();
 };
 
 afterEach(() => {
   resetDom();
 });
 
-describe('blog card rendering', () => {
-  test('renders Medium posts with safe outbound links and images', async () => {
+describe('blog card rendering and Site Page Identity routing', () => {
+  test('renders Medium posts with safe outbound links, images, and a single shared entry script', async () => {
     await createBlogPage();
+
+    expect([...document.querySelectorAll('script')].map((script) => script.getAttribute('src'))).toEqual(['src/script.ts']);
 
     const cards = document.querySelectorAll('.blog-card');
     expect(cards.length).toBeGreaterThan(0);
@@ -99,16 +117,15 @@ describe('blog card rendering', () => {
     expect(media.every((item) => item.classList.contains('blog-card-media-empty') && !item.querySelector('img'))).toBe(true);
   });
 
-  test('renders an empty state when there are no publications', () => {
-    createDom('<main><section id="blog-cards"></section></main>', 'http://127.0.0.1/blog.html');
-    document.getElementById('blog-cards').append(renderBlogCards(document, []));
+  test('renders an empty state when there are no publications', async () => {
+    await createBlogPage({ publicationSource: [] });
     expect(document.getElementById('blog-cards').textContent).toBe('No publications found.');
   });
 
-  test('does nothing when the blog page has no cards', async () => {
-    createDom('<main></main>', 'http://127.0.0.1/blog.html');
-
-    await expect(importFresh('../../src/blog.ts')).resolves.toBeDefined();
-    expect(() => fireDOMContentLoaded()).not.toThrow();
+  test('does nothing when a blog page has no cards', async () => {
+    createDom('<body data-page-kind="blog" data-page-path="blog.html"><main></main></body>', 'http://127.0.0.1/blog.html');
+    globalThis.console = window.console;
+    const { initCurrentPage } = await importFresh('../../src/site/pages/page-router.ts');
+    expect(() => initCurrentPage()).not.toThrow();
   });
 });

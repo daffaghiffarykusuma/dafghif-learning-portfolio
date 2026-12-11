@@ -24,8 +24,7 @@ describe('Site Page Shell', () => {
       content: '<main id="main-content"><h1>Sample</h1></main>',
       skipLinks: [{ href: '#work', label: 'Skip to work' }],
       closingInvitation: { heading: 'Talk roles or projects', body: 'Get in touch.', label: 'Get in touch' },
-      artifactPreview: true,
-      scripts: ['src/extra.ts']
+      artifactPreview: true
     }));
 
     expect(document.title).toBe('Sample <Case>');
@@ -37,7 +36,7 @@ describe('Site Page Shell', () => {
     expect(document.querySelector('footer .footer-cta a').getAttribute('href')).toBe('contact.html');
     expect(document.querySelector('footer .footer-meta').textContent).toContain('All Rights Reserved.');
     expect(document.getElementById('pdf-modal')).toBeTruthy();
-    expect([...document.querySelectorAll('script')].map((script) => script.getAttribute('src'))).toEqual(['src/script.ts', 'src/extra.ts']);
+    expect([...document.querySelectorAll('script')].map((script) => script.getAttribute('src'))).toEqual(['src/script.ts']);
   });
 
   test('ends a page without an invitation or modal at the copyright line', () => {

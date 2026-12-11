@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  ARTIFACT_PREVIEW_ELEMENT_IDS,
   createArtifactPreviewContract,
+  renderArtifactPreviewModal,
   resolveArtifactPreview,
   safeArtifactPreviewPath
 } from '../../src/site/artifact-preview-policy.ts';
@@ -16,12 +18,15 @@ describe('artifact preview policy', () => {
   test('creates one Artifact Preview contract for renderers and runtime resolution', () => {
     expect(createArtifactPreviewContract({
       sourceArtifact: 'assets/pdf/portfolio/sample.pdf',
-      sourceType: 'pdf'
+      sourceType: 'pdf',
+      title: 'Sample Workbook'
     }, baseUrl)).toMatchObject({
       type: 'pdf',
       url: 'http://127.0.0.1/assets/pdf/portfolio/sample.pdf',
       linkPolicy: outsidePreviewLinkPolicy,
       triggerAttributes: {
+        'aria-haspopup': 'dialog',
+        'data-artifact-title': 'Sample Workbook',
         'data-pdf': 'assets/pdf/portfolio/sample.pdf'
       },
       frameAttributes: {},
@@ -36,6 +41,7 @@ describe('artifact preview policy', () => {
       url: 'http://127.0.0.1/assets/portfolio-viewers/sample.html',
       linkPolicy: outsidePreviewLinkPolicy,
       triggerAttributes: {
+        'aria-haspopup': 'dialog',
         'data-viewer': 'assets/portfolio-viewers/sample.html'
       },
       frameAttributes: {
@@ -43,6 +49,11 @@ describe('artifact preview policy', () => {
       },
       src: 'http://127.0.0.1/assets/portfolio-viewers/sample.html'
     });
+
+    const modalHtml = renderArtifactPreviewModal();
+    for (const id of Object.values(ARTIFACT_PREVIEW_ELEMENT_IDS)) {
+      expect(modalHtml).toContain(`id="${id}"`);
+    }
   });
 
   test('rejects cross-origin, wrong-prefix, wrong-extension, and control-character paths', () => {

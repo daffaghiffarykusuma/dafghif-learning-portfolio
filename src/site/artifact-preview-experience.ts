@@ -1,13 +1,16 @@
-import { applyArtifactPreviewFramePolicy, resolveArtifactPreview } from './artifact-preview-policy.ts';
 import {
+    ARTIFACT_PREVIEW_CARD_TRIGGER_CLASS,
     ARTIFACT_PREVIEW_CLOSE_CLASS,
     ARTIFACT_PREVIEW_ELEMENT_IDS as ids,
-    ARTIFACT_PREVIEW_TRIGGER_CLASS
-} from './artifact-preview-markup.ts';
+    ARTIFACT_PREVIEW_TRIGGER_CLASS,
+    applyArtifactPreviewFramePolicy,
+    resolveArtifactPreview
+} from './artifact-preview-policy.ts';
 import { createEngagementInquiryHref } from './engagement-inquiry-journey.ts';
 import { createPdfPagePreview } from './pdf-page-preview.ts';
 
 const triggerSelector = `.${ARTIFACT_PREVIEW_TRIGGER_CLASS}`;
+const cardTriggerSelector = `.${ARTIFACT_PREVIEW_CARD_TRIGGER_CLASS}`;
 const closeSelector = `.${ARTIFACT_PREVIEW_CLOSE_CLASS}`;
 
 type PreviewOptions = { trigger?: HTMLElement; updateHash?: boolean };
@@ -195,8 +198,8 @@ export function createArtifactPreviewExperience({
 
     const handlePreviewClick = (event: MouseEvent) => {
         const eventTarget = isElement(event.target) ? event.target : null;
-        const control = eventTarget?.closest<HTMLElement>(`${triggerSelector}, .portfolio-preview-trigger`) || null;
-        const button = control?.matches('.portfolio-preview-trigger')
+        const control = eventTarget?.closest<HTMLElement>(`${triggerSelector}, ${cardTriggerSelector}`) || null;
+        const button = control?.matches(cardTriggerSelector)
             ? control.closest('.portfolio-item')?.querySelector<HTMLElement>(triggerSelector) || null
             : control;
         if (button && isPreviewTrigger(button)) {

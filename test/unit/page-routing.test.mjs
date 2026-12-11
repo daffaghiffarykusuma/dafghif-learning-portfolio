@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test';
-import { renderArtifactPreviewModal } from '../../src/site/artifact-preview-markup.ts';
+import { renderArtifactPreviewModal } from '../../src/site/artifact-preview-policy.ts';
 import { createDom, importFresh, resetDom } from '../helpers/dom.mjs';
 
 const page = (kind, content) =>

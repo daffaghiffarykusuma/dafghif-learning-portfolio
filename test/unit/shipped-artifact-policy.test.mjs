@@ -6,11 +6,11 @@ describe('Shipped Artifact Policy', () => {
     const policy = createShippedArtifactPolicy();
 
     expect(Object.keys(policy).sort()).toEqual([
+      'copyStaticArtifacts',
       'isDeniedPath',
       'isExcludedPath',
       'isPublicPath',
       'productionProbeFacts',
-      'rootShippedFiles',
       'shippingManifest'
     ]);
     expect(policy.isPublicPath('assets/pdf/portfolio/example.pdf')).toBe(true);

@@ -1,25 +1,36 @@
 import { Window } from 'happy-dom';
 import { DEFAULT_VISIBLE_COUNT, createPortfolioItemDiscoveryFacts, portfolioDiscoveryFilters } from '../../src/portfolio-discovery.ts';
-import { createArtifactPreviewContract } from '../../src/site/artifact-preview-policy.ts';
-import { ARTIFACT_PREVIEW_TRIGGER_CLASS } from '../../src/site/artifact-preview-markup.ts';
-import { SITE_PAGE_KINDS } from '../../src/site/site-page-identity.ts';
-import { renderBlogCards } from '../../src/site/blog-cards.ts';
-import { createPublicationSourceFacts } from '../../src/site/publication-source-facts.ts';
 import {
+  ARTIFACT_PREVIEW_CARD_TRIGGER_CLASS,
+  ARTIFACT_PREVIEW_TRIGGER_CLASS,
+  createArtifactPreviewContract
+} from '../../src/site/artifact-preview-policy.ts';
+import { SITE_PAGE_KINDS } from '../../src/site/site-page-identity.ts';
+import {
+  BLOG_SHOW_ALL_ATTRIBUTE,
+  PUBLICATION_LANGUAGES,
+  PUBLICATION_TOPICS,
+  createPublicationSourceFacts,
+  sizeMediumImage,
+  type Publication
+} from '../../src/site/publication-source-facts.ts';
+import {
+  escapeHtml,
   parseSitePageSource,
   renderSitePage,
   renderSitePageSource,
   type SitePageSource
 } from '../site/site-page-shell.ts';
-import { IMAGE_SLOT_SIZES } from '../site/image-slots.ts';
+import { IMAGE_SLOT_SIZES } from '../site/responsive-images.ts';
 import {
   PORTFOLIO_ITEM_SCHEMA_VERSION,
-  createPortfolioCatalogData
-} from './portfolio-item-catalog.ts';
+  assertValidPortfolioItemSource,
+  createPortfolioCatalogData,
+  type PortfolioItem,
+  type ValidatedPortfolioItemSource
+} from './portfolio-item-source-validator.ts';
 import { createAiContextPortfolioItem, practiceAreaProfiles } from './portfolio-context-inference.ts';
-import { assertValidPortfolioItemSource } from './portfolio-item-source-validator.ts';
 import type { CaseStudyArtifactMetadata } from './case-study-publication.ts';
-import type { PortfolioItem } from './portfolio-item-catalog.ts';
 
 type WorkflowPathKey = 'portfolioHtml' | 'catalogOutput' | 'aiContextOutput';
 type PortfolioEvidenceOutputType =
@@ -54,6 +65,8 @@ export type PortfolioEvidenceWorkflowInput = {
   sitePageSources?: readonly SitePageSource[];
   portfolioSource: unknown;
   proofSource: unknown;
+  /** Optional already-validated source so callers avoid re-validating on freshness checks. */
+  validatedSource?: ValidatedPortfolioItemSource;
   /** Blog publications (`assets/blog.json`), rendered into the blog page's `#blog-cards`. */
   publicationSource?: unknown;
   generatedFrom: string;
@@ -75,19 +88,87 @@ const createPortfolioDocument = (content: string) => {
   return window.document;
 };
 
+// Each blog topic opens with two rows; the rest wait behind a "Show all" control.
+const INITIAL_POSTS_PER_GROUP = 6;
+const BLOG_CARD_IMAGE_WIDTHS = [400, 800];
+const BLOG_CARDS_CONTAINER = /<([a-z][a-z0-9-]*)([^>]*\bid=["']blog-cards["'][^>]*)>([\s\S]*?)<\/\1>/i;
+
+const renderMediumLink = (href: string, text: string, { className = '', lang = '', arrow = false } = {}) => {
+  const attrs = [
+    `href="${escapeHtml(href)}"`,
+    'target="_blank"',
+    'rel="noopener noreferrer"',
+    className ? `class="${escapeHtml(className)}"` : '',
+    lang ? `lang="${escapeHtml(lang)}"` : ''
+  ].filter(Boolean).join(' ');
+  const icon = arrow ? '<span class="blog-card-cta-icon" aria-hidden="true">↗</span>' : '';
+  return `<a ${attrs}>${escapeHtml(text)}${icon}<span class="sr-only"> (opens Medium in a new tab)</span></a>`;
+};
+
+const renderPublicationCardHtml = (post: Publication, eager: boolean, hidden: boolean) => {
+  const { title, url, image, description, language } = post;
+  const media = image
+    ? `<div class="blog-card-media"><img src="${escapeHtml(image)}" srcset="${escapeHtml(BLOG_CARD_IMAGE_WIDTHS.map((width) => `${sizeMediumImage(image, width)} ${width}w`).join(', '))}" sizes="${escapeHtml(IMAGE_SLOT_SIZES.threeColumnCard)}" alt="${escapeHtml(title)}" loading="${eager ? 'eager' : 'lazy'}"${eager ? ' fetchpriority="high"' : ''} decoding="async" referrerpolicy="no-referrer" width="800" height="450"></div>`
+    : '';
+  const languageLabel = language
+    ? `<p class="blog-card-language" lang="en">${escapeHtml(PUBLICATION_LANGUAGES[language])}</p>`
+    : '';
+  const desc = description ? `<p class="blog-card-desc">${escapeHtml(description)}</p>` : '';
+  const attrs = [
+    'class="blog-card"',
+    language ? `lang="${escapeHtml(language)}"` : '',
+    hidden ? 'hidden' : ''
+  ].filter(Boolean).join(' ');
+
+  return `<article ${attrs}>${media}<div class="blog-card-body">${languageLabel}<h3 class="blog-card-title">${renderMediumLink(url, title)}</h3>${desc}</div><div class="blog-card-footer">${renderMediumLink(url, 'Read on Medium', { className: 'blog-card-cta', lang: 'en', arrow: true })}</div></article>`;
+};
+
+const renderPublicationCardsHtml = (posts: readonly Publication[]): string => {
+  if (!posts.length) return '<p>No publications found.</p>';
+
+  // Group posts by topic, in topic order, so learning writing leads.
+  const groups = PUBLICATION_TOPICS
+    .map((topic) => ({ ...topic, posts: posts.filter((post) => post.topic === topic.value) }))
+    .filter((group) => group.posts.length);
+
+  const jumpLinks = groups.length > 1
+    ? `<nav class="blog-topic-links" aria-label="Blog topics">${groups.map(({ value, label, posts: groupPosts }) => `<a href="#blog-topic-${escapeHtml(value)}">${escapeHtml(`${label} (${groupPosts.length})`)}</a>`).join('')}</nav>`
+    : '';
+
+  // Only the first cover image is fetched eagerly: it is the page's largest first-viewport element.
+  let eagerImageUsed = false;
+  const sections = groups.map(({ value, label, posts: groupPosts }) => {
+    const headingId = `blog-topic-${value}-heading`;
+    const gridId = `blog-topic-${value}-posts`;
+    const cards = groupPosts.map((post, index) => {
+      const eager = !eagerImageUsed && Boolean(post.image);
+      if (eager) eagerImageUsed = true;
+      return renderPublicationCardHtml(post, eager, index >= INITIAL_POSTS_PER_GROUP);
+    }).join('');
+    const showMore = groupPosts.length > INITIAL_POSTS_PER_GROUP
+      ? `<div class="blog-show-more"><button type="button" class="secondary-cta" aria-controls="${escapeHtml(gridId)}" ${BLOG_SHOW_ALL_ATTRIBUTE}>Show all ${groupPosts.length} posts</button></div>`
+      : '';
+    return `<section class="blog-group" id="blog-topic-${escapeHtml(value)}" aria-labelledby="${escapeHtml(headingId)}"><h2 class="blog-group-title" id="${escapeHtml(headingId)}">${escapeHtml(label)}</h2><div class="grid blog-card-grid" id="${escapeHtml(gridId)}">${cards}</div>${showMore}</section>`;
+  }).join('');
+
+  return `${jumpLinks}${sections}`;
+};
+
 // The blog page ships its cards in the HTML so the first cover image is found by
 // the browser's preload scanner instead of after a script runs.
 const renderBlogPage = (pageSource: SitePageSource, publicationSource: unknown) => {
   const page = parseSitePageSource(pageSource);
   const { publications, failures } = createPublicationSourceFacts(publicationSource, { sourceName: 'assets/blog.json' });
   if (failures.length) throw new Error(failures.join('\n'));
-  const document = createPortfolioDocument(page.content);
-  const container = document.querySelector('#blog-cards');
-  if (!container) throw new Error(`${pageSource.pagePath}: blog Site Page Source has no #blog-cards container`);
-  if (container.children.length) throw new Error(`${pageSource.pagePath}: the #blog-cards template must be empty; cards are generated`);
-  // happy-dom implements the DOM the builder targets; only the type packages differ.
-  container.append(renderBlogCards(document as unknown as Document, publications) as unknown as Parameters<typeof container.append>[0]);
-  return renderSitePage({ ...page, content: document.body.innerHTML });
+  const match = page.content.match(BLOG_CARDS_CONTAINER);
+  if (!match) throw new Error(`${pageSource.pagePath}: blog Site Page Source has no #blog-cards container`);
+  if (match[3].trim()) throw new Error(`${pageSource.pagePath}: the #blog-cards template must be empty; cards are generated`);
+  const cardsHtml = renderPublicationCardsHtml(publications);
+  const content = page.content.replace(
+    BLOG_CARDS_CONTAINER,
+    (_, tag: string, attrs: string) => `<${tag}${attrs}>${cardsHtml}</${tag}>`
+  );
+  return renderSitePage({ ...page, content });
 };
 
 const renderPortfolioDiscoveryControls = (document: ReturnType<typeof createPortfolioDocument>) => {
@@ -135,7 +216,7 @@ const renderPortfolioItemCard = (
     }
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = `${className} portfolio-preview-trigger`;
+    button.className = `${className} ${ARTIFACT_PREVIEW_CARD_TRIGGER_CLASS}`;
     button.setAttribute('aria-haspopup', 'dialog');
     return button;
   };
@@ -207,12 +288,11 @@ const renderPortfolioItemCard = (
     const detailsButton = document.createElement('button');
     detailsButton.className = `${ARTIFACT_PREVIEW_TRIGGER_CLASS} portfolio-review-action`;
     detailsButton.type = 'button';
-    detailsButton.setAttribute('aria-haspopup', 'dialog');
     detailsButton.textContent = item.sourceType === 'pdf'
       ? 'Preview PDF'
       : 'Open interactive preview';
     for (const [attribute, value] of Object.entries(previewContract?.triggerAttributes || {})) {
-      detailsButton.setAttribute(attribute, value);
+      if (value) detailsButton.setAttribute(attribute, value);
     }
     actions.append(detailsButton, discussLink);
   }
@@ -282,12 +362,13 @@ export const createPortfolioEvidenceWorkflow = ({
   sitePageSources = [],
   portfolioSource,
   proofSource,
+  validatedSource: prevalidatedSource,
   publicationSource = { posts: [] },
   generatedFrom,
   catalogGeneratedFrom = 'assets/data/portfolio-items.json',
   generatedAt = new Date().toISOString()
 }: PortfolioEvidenceWorkflowInput): PortfolioEvidenceWorkflowResult => {
-  const validatedSource = assertValidPortfolioItemSource({
+  const validatedSource = prevalidatedSource ?? assertValidPortfolioItemSource({
     portfolioSource,
     proofSource
   });

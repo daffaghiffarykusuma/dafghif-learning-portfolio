@@ -3,6 +3,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createPortfolioEvidenceWorkflow } from './portfolio/portfolio-evidence-workflow.ts';
 import type { PortfolioEvidenceWorkflowSummary } from './portfolio/portfolio-evidence-workflow.ts';
+import type { ValidatedPortfolioItemSource } from './portfolio/portfolio-item-source-validator.ts';
 
 type PortfolioEvidencePaths = {
   /** Output path of the generated portfolio page. */
@@ -21,6 +22,7 @@ type PortfolioEvidenceOptions = {
   rootDir?: string;
   paths?: Partial<PortfolioEvidencePaths>;
   generatedAt?: string;
+  validatedSource?: ValidatedPortfolioItemSource;
   [key: string]: unknown;
 };
 
@@ -55,6 +57,7 @@ const resolveOptions = (options: PortfolioEvidenceOptions) => {
     rootDir = process.cwd(),
     paths = {},
     generatedAt = new Date().toISOString(),
+    validatedSource,
     ...unsupportedOptions
   } = options;
   const unsupportedOptionNames = Object.keys(unsupportedOptions);
@@ -63,7 +66,7 @@ const resolveOptions = (options: PortfolioEvidenceOptions) => {
       `Unsupported Portfolio Evidence Workflow option(s): ${unsupportedOptionNames.join(', ')}. Generation always writes the complete output set.`
     );
   }
-  return { rootDir, paths: { ...defaultPaths, ...paths }, generatedAt };
+  return { rootDir, paths: { ...defaultPaths, ...paths }, generatedAt, validatedSource };
 };
 
 const readSitePageSources = async (rootDir: string, sourceDir: string) => {
@@ -83,7 +86,7 @@ const readSitePageSources = async (rootDir: string, sourceDir: string) => {
 export const createPortfolioEvidenceOutputSet = async (
   options: PortfolioEvidenceOptions = {}
 ): Promise<PortfolioEvidenceOutputSet> => {
-  const { rootDir, paths, generatedAt } = resolveOptions(options);
+  const { rootDir, paths, generatedAt, validatedSource } = resolveOptions(options);
   const pageSources = await readSitePageSources(rootDir, paths.sitePageSources);
   const portfolioPage = pageSources.find((page) => page.pagePath === path.basename(paths.portfolioHtml));
   if (!portfolioPage) throw new Error(`${paths.sitePageSources}: missing the ${path.basename(paths.portfolioHtml)} Site Page Source`);
@@ -91,8 +94,9 @@ export const createPortfolioEvidenceOutputSet = async (
   const workflow = createPortfolioEvidenceWorkflow({
     portfolioPageSource: portfolioPage.source,
     sitePageSources: pageSources.filter((page) => page !== portfolioPage),
-    portfolioSource: await readJson(rootDir, paths.portfolioSource),
-    proofSource: await readJson(rootDir, paths.proofPoints),
+    portfolioSource: validatedSource ? undefined : await readJson(rootDir, paths.portfolioSource),
+    proofSource: validatedSource ? undefined : await readJson(rootDir, paths.proofPoints),
+    validatedSource,
     // A root without blog data renders an empty blog; site validation requires the file separately.
     publicationSource: await readJson(rootDir, paths.publicationSource).catch((error: NodeJS.ErrnoException) => {
       if (error?.code === 'ENOENT') return { posts: [] };

@@ -1,4 +1,4 @@
-import { renderArtifactPreviewModal } from '../../src/site/artifact-preview-markup.ts';
+import { renderArtifactPreviewModal } from '../../src/site/artifact-preview-policy.ts';
 import { ENGAGEMENT_INQUIRY_PAGE } from '../../src/site/engagement-inquiry-journey.ts';
 import {
   createSitePageIdentity,
@@ -32,8 +32,6 @@ export type SitePage = {
   artifactPreview?: boolean;
   /** Footer call to action; omitted pages end with the copyright line only. */
   closingInvitation?: ClosingInvitation;
-  /** Additional module scripts loaded after the shared site entry. */
-  scripts?: readonly string[];
   /**
    * Resolves relative links from the site root. The not-found page needs it
    * because hosts serve it at whatever missing path was requested.
@@ -147,7 +145,6 @@ const renderFooter = (invitation: ClosingInvitation | undefined) => `<footer>
 export const renderSitePage = (page: SitePage) => {
   const { identity } = page;
   const skipLinks = [{ href: '#main-content', label: 'Skip to main content' }, ...(page.skipLinks || [])];
-  const scripts = ['src/script.ts', ...(page.scripts || [])];
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -163,7 +160,7 @@ export const renderSitePage = (page: SitePage) => {
   ${renderHeader(identity.navigationPage)}
   ${page.content.trim()}
   ${page.artifactPreview ? `${renderArtifactPreviewModal()}\n  ` : ''}${renderFooter(page.closingInvitation)}
-  ${scripts.map((src) => `<script type="module" src="${escapeHtml(src)}"></script>`).join('\n  ')}
+  <script type="module" src="src/script.ts"></script>
 </body>
 </html>
 `;
@@ -178,7 +175,7 @@ export type SitePageSource = { pagePath: string; source: string };
 const FRONT_MATTER = /^\s*<!--site-page\s*([\s\S]*?)-->\s*/;
 const allowedFrontMatterKeys = new Set([
   'kind', 'navigationPage', 'title', 'description', 'keywords', 'bodyClass',
-  'preloadImages', 'preconnectOrigins', 'metadataLinks', 'skipLinks', 'artifactPreview', 'closingInvitation', 'scripts',
+  'preloadImages', 'preconnectOrigins', 'metadataLinks', 'skipLinks', 'artifactPreview', 'closingInvitation',
   'rootRelative', 'noindex'
 ]);
 

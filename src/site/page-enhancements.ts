@@ -32,7 +32,3 @@ export function initCopyButtons(root: Document = document) {
         button.hidden = false;
     });
 }
-
-export function initPageEnhancements() {
-    initCopyButtons();
-}

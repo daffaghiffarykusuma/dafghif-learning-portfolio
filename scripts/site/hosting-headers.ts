@@ -1,8 +1,11 @@
+import { ALLOWED_PUBLICATION_IMAGE_HOSTS } from '../../src/site/publication-source-facts.ts';
+
 // Hosting Header Contract: the response headers each kind of published path must
 // receive. Both hosting configurations (_headers and vercel.json) are checked
 // against it before deploy, and the deployed site is checked against it after.
 
 export type CspDirectives = Readonly<Record<string, readonly string[]>>;
+export type HostingConfigFormat = 'headers' | 'vercel';
 
 type HostingHeaderRoute = Readonly<{
   // Route pattern in _headers form: an exact path, or a prefix ending in "/*".
@@ -14,9 +17,11 @@ type HostingHeaderRoute = Readonly<{
   headers: Readonly<Record<string, string>>;
 }>;
 
+const publicationImageOrigins = ALLOWED_PUBLICATION_IMAGE_HOSTS.map((host) => `https://${host}`);
+
 // Ordered general to specific. A path receives every matching route's headers,
 // and a later route replaces an earlier route's value for the same header.
-export const hostingHeaderRoutes: readonly HostingHeaderRoute[] = Object.freeze<HostingHeaderRoute[]>([
+const hostingHeaderRoutes: readonly HostingHeaderRoute[] = Object.freeze<HostingHeaderRoute[]>([
   {
     source: '/*',
     samplePath: '/index.html',
@@ -26,7 +31,7 @@ export const hostingHeaderRoutes: readonly HostingHeaderRoute[] = Object.freeze<
       'connect-src': ["'self'"],
       'style-src': ["'self'"],
       'font-src': ["'self'"],
-      'img-src': ["'self'", 'data:', 'https://cdn-images-1.medium.com', 'https://miro.medium.com'],
+      'img-src': ["'self'", 'data:', ...publicationImageOrigins],
       'frame-src': ["'self'"],
       'object-src': ["'none'"],
       'base-uri': ["'self'"],
@@ -90,9 +95,12 @@ export const hostingHeaderRoutes: readonly HostingHeaderRoute[] = Object.freeze<
 ]);
 
 // Exact source lists also prevent a new directive from overriding a restriction.
-export const cspContracts: Readonly<Record<string, CspDirectives>> = Object.freeze(Object.fromEntries(
+const cspContracts: Readonly<Record<string, CspDirectives>> = Object.freeze(Object.fromEntries(
   hostingHeaderRoutes.flatMap((route) => route.csp ? [[route.source, route.csp]] : [])
 ));
+
+const isSupportedRoute = (route: string) =>
+  /^\/[\w./-]*\*?$/.test(route) && !route.slice(0, -1).includes('*');
 
 const routeCovers = (source: string, pathname: string) =>
   source.endsWith('/*') ? pathname.startsWith(source.slice(0, -1)) : pathname === source;
@@ -109,7 +117,7 @@ export const expectedHostingHeaders = (pathname: string): ExpectedHeaders => {
   return expected;
 };
 
-export const cspFailures = (label: string, value: string, contract: CspDirectives): string[] => {
+const cspFailures = (label: string, value: string, contract: CspDirectives): string[] => {
   const failures: string[] = [];
   const directives = new Map<string, string[]>();
   for (const segment of value.split(';').map((part) => part.trim()).filter(Boolean)) {
@@ -151,22 +159,162 @@ export const effectiveHeaderFailures = (
 };
 
 export type VercelHeaderRule = { source: string; headers: { key: string; value: string }[] };
+type NormalizedHeaderRule = { route: string; headers: { key: string; value: string }[] };
+type CspRule = { source: string; value: string };
 
 // Vercel route sources use path-to-regexp. This config only needs exact paths and
 // a trailing "(.*)" wildcard, so anything else is reported rather than guessed at.
-export const vercelSourceToRoute = (source: string): string | null => {
+const vercelSourceToRoute = (source: string): string | null => {
   const route = source.replace(/\(\.\*\)$/, '*');
-  return /^\/[\w./-]*\*?$/.test(route) && !route.slice(0, -1).includes('*') ? route : null;
+  return isSupportedRoute(route) ? route : null;
+};
+
+const resolveRouteHeaders = (rules: readonly NormalizedHeaderRule[], pathname: string) => {
+  const headers = new Map<string, string>();
+  for (const rule of rules) {
+    if (!routeCovers(rule.route, pathname)) continue;
+    for (const { key, value } of rule.headers) headers.set(key.toLowerCase(), value);
+  }
+  return headers;
 };
 
 // Vercel applies every matching rule in order; a later rule's header replaces an
 // earlier rule's header with the same name.
 export const resolveVercelHeaders = (rules: readonly VercelHeaderRule[], pathname: string) => {
-  const headers = new Map<string, string>();
+  const normalized: NormalizedHeaderRule[] = [];
   for (const rule of rules) {
     const route = vercelSourceToRoute(rule.source);
-    if (!route || !routeCovers(route, pathname)) continue;
-    for (const { key, value } of rule.headers) headers.set(key.toLowerCase(), value);
+    if (route) normalized.push({ route, headers: rule.headers });
   }
-  return headers;
+  return resolveRouteHeaders(normalized, pathname);
+};
+
+// Publication contracts apply independently to both hosting configurations.
+const validateNormalizedRules = (file: string, rules: readonly NormalizedHeaderRule[]): string[] => {
+  const cspRules: CspRule[] = [];
+  for (const rule of rules) {
+    for (const header of rule.headers) {
+      if (header.key.toLowerCase() === 'content-security-policy') {
+        cspRules.push({ source: rule.route, value: header.value });
+      }
+    }
+  }
+
+  const ruleFailures: string[] = [];
+  for (const source of Object.keys(cspContracts)) {
+    const count = cspRules.filter((rule) => rule.source === source).length;
+    if (count !== 1) ruleFailures.push(`${file} ${source}: expected exactly one Content-Security-Policy; found ${count}`);
+  }
+  for (const { source, value } of cspRules) {
+    const label = `${file} ${source}`;
+    const contract = Object.hasOwn(cspContracts, source) ? cspContracts[source] : undefined;
+    if (!contract) {
+      ruleFailures.push(`${label}: CSP route has no reviewed publication contract`);
+      continue;
+    }
+    ruleFailures.push(...cspFailures(label, value, contract));
+  }
+
+  // Each rule can be right on its own while rule order still gives a path the
+  // wrong headers, so also check what the host applies to one path per route.
+  if (ruleFailures.length) return ruleFailures;
+
+  const effectiveFailures: string[] = [];
+  for (const { samplePath } of hostingHeaderRoutes) {
+    const headers = resolveRouteHeaders(rules, samplePath);
+    effectiveFailures.push(...effectiveHeaderFailures(
+      `${file} effective headers for ${samplePath}`,
+      samplePath,
+      (name) => headers.get(name)
+    ));
+  }
+  return effectiveFailures;
+};
+
+const parseHeadersFile = (file: string, source: string) => {
+  const failures: string[] = [];
+  const rules: NormalizedHeaderRule[] = [];
+  let current: NormalizedHeaderRule | null = null;
+
+  for (const line of source.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    if (!/^\s/.test(line)) {
+      if (!isSupportedRoute(trimmed)) {
+        failures.push(`${file} ${trimmed}: unsupported route pattern; use an exact path or a trailing /*`);
+      }
+      current = { route: trimmed, headers: [] };
+      rules.push(current);
+      continue;
+    }
+    if (!current) {
+      failures.push(`${file}: header line appears before any route pattern`);
+      continue;
+    }
+    const separator = trimmed.indexOf(':');
+    if (separator <= 0) {
+      failures.push(`${file} ${current.route}: malformed header line "${trimmed}"`);
+      continue;
+    }
+    current.headers.push({
+      key: trimmed.slice(0, separator).trim(),
+      value: trimmed.slice(separator + 1).trim()
+    });
+  }
+
+  return { failures, rules };
+};
+
+const parseVercelConfig = (file: string, source: string) => {
+  let config: unknown;
+  try {
+    config = JSON.parse(source);
+  } catch {
+    return {
+      failures: [`${file}: cannot read or parse security header configuration`],
+      rules: [] as NormalizedHeaderRule[]
+    };
+  }
+  if (!config || typeof config !== 'object' || !('headers' in config) || !Array.isArray(config.headers)) {
+    return {
+      failures: [`${file}: headers must be an array`],
+      rules: [] as NormalizedHeaderRule[]
+    };
+  }
+
+  const failures: string[] = [];
+  const rules: NormalizedHeaderRule[] = [];
+  for (const rule of config.headers) {
+    if (!rule || typeof rule.source !== 'string' || !Array.isArray(rule.headers)) {
+      failures.push(`${file}: each header rule must have a source and headers array`);
+      continue;
+    }
+    const route = vercelSourceToRoute(rule.source);
+    if (!route) {
+      failures.push(`${file} ${rule.source}: unsupported route pattern; use an exact path or a trailing (.*)`);
+    }
+    const validHeaders: { key: string; value: string }[] = [];
+    for (const header of rule.headers) {
+      if (typeof header?.key !== 'string' || typeof header.value !== 'string') {
+        failures.push(`${file} ${rule.source}: header key and value must be strings`);
+      } else {
+        validHeaders.push({ key: header.key, value: header.value });
+      }
+    }
+    if (route) rules.push({ route, headers: validHeaders });
+  }
+
+  return { failures, rules };
+};
+
+export const validateHostingHeaderConfig = (
+  format: HostingConfigFormat,
+  source: string,
+  file = format === 'headers' ? '_headers' : 'vercel.json'
+): string[] => {
+  const parsed = format === 'headers'
+    ? parseHeadersFile(file, source)
+    : parseVercelConfig(file, source);
+  if (parsed.rules.length === 0 && parsed.failures.length > 0) return parsed.failures;
+  return [...parsed.failures, ...validateNormalizedRules(file, parsed.rules)];
 };

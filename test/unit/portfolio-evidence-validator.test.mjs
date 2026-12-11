@@ -120,7 +120,7 @@ const staleFailure = (relPath) => `${relPath} is stale; run bun run generate:por
 describe('Portfolio Evidence Validation', () => {
   test('accepts freshly generated outputs, including Windows line endings', async () => {
     const root = await writePortfolioEvidenceSite({ caseStudies: [caseStudy] });
-    expect(await validatePortfolioEvidence({ root })).toEqual({
+    expect(await validatePortfolioEvidence({ root })).toMatchObject({
       failures: [], portfolioItemCount: 2, portfolioSourceItemCount: 2
     });
 
@@ -157,81 +157,46 @@ describe('Portfolio Evidence Validation', () => {
     ]);
   });
 
-  test('keeps asset and Proof Point coverage failures local to the module', async () => {
+  test('keeps asset root-confinement and existence failures local to the module', async () => {
     const root = await writePortfolioEvidenceSite({ existingAssets: [] });
     await editJson(root, catalogPath, (data) => {
       data.portfolioItems = [{
         id: 'other-item',
         title: 'Other Item',
         practiceArea: 'Learning Materials',
-        description: 'Missing evidence fields.',
+        description: 'Missing on-disk files.',
         sourceArtifact: 'assets/pdf/portfolio/missing.pdf',
-        image: { src: '../outside.webp' },
-        proof: {
-          impact: [
-            { claim: 'Unsupported broad result.', confidence: 'inferred' },
-            { confidence: 'direct' }
-          ]
-        }
+        image: { src: '../outside.webp' }
       }];
     });
 
     expect((await validatePortfolioEvidence({ root })).failures).toEqual([
       'assets/data/portfolio-items.json: portfolio item 1 references asset outside the project root: ../outside.webp',
       'assets/data/portfolio-items.json: portfolio item 1 references missing asset: assets/pdf/portfolio/missing.pdf',
-      'assets/data/portfolio-items.json: portfolio item 1 is missing proof.visibleProofLine',
-      'assets/data/portfolio-items.json: portfolio item 1 is missing proof.workQuality evidence',
-      'assets/data/portfolio-items.json: portfolio item 1 impact proof 1 must be a direct, explicitly supported claim',
-      'assets/data/portfolio-items.json: portfolio item 1 impact proof 2 must be a direct, explicitly supported claim',
       staleFailure(catalogPath)
     ]);
   });
 
-  test('reports empty source and catalog inputs with existing validation wording', async () => {
-    const root = await writePortfolioEvidenceSite({ sourceItems: [], existingAssets: [] });
+  test('reports empty source and catalog inputs without requiring prior generation', async () => {
+    tempRoot = await mkdtemp(path.join(os.tmpdir(), 'portfolio-evidence-empty-'));
+    await mkdir(path.join(tempRoot, 'assets', 'data'), { recursive: true });
+    await Promise.all([
+      writeFile(path.join(tempRoot, 'assets/data/portfolio-source.json'), JSON.stringify(createPortfolioSource([]))),
+      writeFile(path.join(tempRoot, 'assets/data/portfolio-proof-points.json'), JSON.stringify({ practiceAreaDefaults: {}, itemOverrides: {} })),
+      writeFile(path.join(tempRoot, 'assets/data/portfolio-items.json'), JSON.stringify({ portfolioItems: [] }))
+    ]);
 
-    expect((await validatePortfolioEvidence({ root })).failures).toEqual([
+    expect((await validatePortfolioEvidence({ root: tempRoot })).failures).toEqual([
       'assets/data/portfolio-source.json: expected at least one Portfolio Item source record',
       'assets/data/portfolio-items.json: expected at least one portfolio item'
     ]);
   });
 
-  test('keeps sourceArtifact validation tied to the Shipped Artifact Policy', async () => {
+  test('refuses denied shipped Artifact source types before generation writes outputs', async () => {
     const sourceArtifact = 'assets/spreadsheets/portfolio/source-workbook.xlsx';
-    const root = await writePortfolioEvidenceSite({
+    await expect(writePortfolioEvidenceSite({
       sourceItems: [{ ...validSourceItem, sourceArtifact, sourceType: 'xlsx' }],
       existingAssets: [validSourceItem.image.src, sourceArtifact]
-    });
-
-    expect((await validatePortfolioEvidence({ root })).failures).toEqual([
-      'assets/data/portfolio-items.json: portfolio item 1 references a denied shipped Artifact source type: assets/spreadsheets/portfolio/source-workbook.xlsx'
-    ]);
-  });
-
-  test('keeps AI-context Outcome Evidence directness local to the module', async () => {
-    const root = await writePortfolioEvidenceSite();
-    await editJson(root, aiContextPath, (data) => {
-      data.portfolioItems = [
-        {
-          id: validSourceItem.id,
-          aiContext: {
-            aiHint: { evidenceLevel: 'inferred outcome' },
-            outcomeEvidence: [
-              { claim: 'Direct result.', confidence: 'direct' },
-              { claim: 'Inferred result.', confidence: 'inferred' },
-              { confidence: 'direct' }
-            ]
-          }
-        },
-        { id: 'extra-context-item', aiContext: {} }
-      ];
-    });
-
-    const { failures } = await validatePortfolioEvidence({ root });
-    expect(failures).toContain('assets/data/portfolio-ai-context.json: portfolio item 1 Outcome Evidence 2 must be a direct Proof Point impact entry');
-    expect(failures).toContain('assets/data/portfolio-ai-context.json: portfolio item 1 Outcome Evidence 3 must be a direct Proof Point impact entry');
-    expect(failures).toContain('assets/data/portfolio-ai-context.json: portfolio item 1 aiHint must be labeled as an inferred non-proof drafting hint');
-    expect(failures).toContain('assets/data/portfolio-ai-context.json: portfolio item 2 is missing aiContext.outcomeEvidence array');
-    expect(failures).toContain(staleFailure(aiContextPath));
+    })).rejects.toThrow('references a denied shipped Artifact source type: assets/spreadsheets/portfolio/source-workbook.xlsx');
   });
 });

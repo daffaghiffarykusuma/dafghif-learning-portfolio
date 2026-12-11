@@ -1,7 +1,11 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import sharp from 'sharp';
+
+// Load the native sharp addon only when Vite builds responsive renditions, so
+// generation and validation modules that share IMAGE_SLOT_SIZES stay pure JS.
+let sharpLoader: Promise<typeof import('sharp')> | undefined;
+const loadSharp = async () => (await (sharpLoader ??= import('sharp'))).default;
 
 // Responsive Images: a build step over the generated HTML. Source pages keep one
 // plain `src` per image; an <img> that declares its layout slot with `sizes`
@@ -10,6 +14,19 @@ import sharp from 'sharp';
 // largest candidate, so nothing renders softer than before. Every local raster
 // <img> without dimensions also gets its intrinsic width/height, so the browser
 // can reserve space before the file arrives.
+
+/**
+ * Image slot `sizes` values matching the grid breakpoints in `src/styles/site.css`.
+ * Declaring a slot on an `<img>` opts it into responsive WebP renditions below.
+ */
+export const IMAGE_SLOT_SIZES = Object.freeze({
+  /** `.grid-cols-3` / `.artifact-list` / `.blog-card-grid`: 3 columns, 2 below 1100px, 1 below 768px. */
+  threeColumnCard: '(max-width: 767px) 92vw, (max-width: 1100px) 46vw, 400px',
+  /** `.case-study-card-grid`: 2 columns, 1 below 768px. */
+  twoColumnCard: '(max-width: 767px) 92vw, (max-width: 1340px) 45vw, 600px',
+  /** Home `.selected-work-card`: image takes 5/11 of the row, full width below 861px. */
+  selectedWork: '(max-width: 860px) 92vw, (max-width: 1340px) 40vw, 520px'
+});
 
 /** Rendition widths. Covers ~400px cards at 1x, phones at ~2x, and wide slots at 2x+. */
 export const RESPONSIVE_IMAGE_WIDTHS = Object.freeze([480, 800, 1200]);
@@ -85,6 +102,7 @@ export const responsiveImages = ({ rootDir, cacheDir = path.join(rootDir, 'node_
     try {
       return await readFile(cached);
     } catch {
+      const sharp = await loadSharp();
       const rendered = await sharp(source).resize({ width }).webp(WEBP_OPTIONS).toBuffer();
       await mkdir(cacheDir, { recursive: true });
       await writeFile(cached, rendered);
@@ -106,6 +124,7 @@ export const responsiveImages = ({ rootDir, cacheDir = path.join(rootDir, 'node_
           if (!renditionsByAsset.has(key)) {
             renditionsByAsset.set(key, (async () => {
               const source = Buffer.from(typeof asset.source === 'string' ? Buffer.from(asset.source) : asset.source);
+              const sharp = await loadSharp();
               const { width, height } = await sharp(source).metadata();
               if (!width || !height) return null;
               const renditions = wantsRenditions

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { createCaseStudyPublication } from '../portfolio/case-study-publication.ts';
 import type { PortfolioItemSourceInput } from '../portfolio/portfolio-item-source-validator.ts';
@@ -29,6 +29,7 @@ type ProductionProbeFact = {
 type PortfolioSourceOptions = {
   rootDir?: string;
   portfolioSource?: PortfolioItemSourceInput;
+  routableCaseStudyPages?: readonly string[];
 };
 
 type CreatePolicyOptions = PortfolioSourceOptions & {
@@ -110,8 +111,18 @@ const createShippingManifest = ({
   rootDir,
   policy,
   portfolioSource,
-}: Required<CreatePolicyOptions>): ShippingManifest => {
-  const routablePages = Object.freeze(getRoutableCaseStudyPagePaths({ rootDir, portfolioSource }));
+  routableCaseStudyPages,
+}: {
+  rootDir: string;
+  policy: ShippedArtifactPolicy;
+  portfolioSource?: PortfolioItemSourceInput;
+  routableCaseStudyPages?: readonly string[];
+}): ShippingManifest => {
+  const routablePages = Object.freeze(
+    routableCaseStudyPages
+      ? [...routableCaseStudyPages]
+      : getRoutableCaseStudyPagePaths({ rootDir, portfolioSource })
+  );
 
   return Object.freeze({
     directoryTrees: policy.shippedDirectoryTrees,
@@ -123,8 +134,8 @@ const createShippingManifest = ({
 
 export type CreatedShippedArtifactPolicy = {
   shippingManifest: ShippingManifest;
-  rootShippedFiles: () => string[];
   productionProbeFacts: () => ProductionProbeFact[];
+  copyStaticArtifacts: (options: { outDir: string }) => void;
   isDeniedPath: (relativePath: string) => boolean;
   isExcludedPath: (relativePath: string) => boolean;
   isPublicPath: (relativePath: string) => boolean;
@@ -133,9 +144,10 @@ export type CreatedShippedArtifactPolicy = {
 export function createShippedArtifactPolicy({
   rootDir = process.cwd(),
   policy = shippedArtifactPolicy,
-  portfolioSource = readPortfolioSource(rootDir)
+  portfolioSource,
+  routableCaseStudyPages
 }: CreatePolicyOptions = {}): CreatedShippedArtifactPolicy {
-  const manifest = createShippingManifest({ rootDir, policy, portfolioSource });
+  const manifest = createShippingManifest({ rootDir, policy, portfolioSource, routableCaseStudyPages });
   const productionProbePaths = [...new Set([
     ...policy.productionProbes,
     ...manifest.routablePages
@@ -171,11 +183,48 @@ export function createShippedArtifactPolicy({
     requestPath: toRequestPath(relativePath),
     existsInSource: existsSync(path.resolve(rootDir, relativePath)),
   }));
+  const copyStaticArtifacts = ({ outDir }: { outDir: string }) => {
+    mkdirSync(outDir, { recursive: true });
+
+    for (const directory of manifest.directoryTrees) {
+      const source = path.resolve(rootDir, directory);
+      if (existsSync(source)) {
+        cpSync(source, path.resolve(outDir, directory), {
+          recursive: true,
+          force: true,
+          filter: (sourcePath) => {
+            const relativePath = path.relative(rootDir, sourcePath);
+            return !isDeniedPath(relativePath) && !isExcludedPath(relativePath);
+          },
+        });
+      }
+    }
+
+    for (const file of manifest.files) {
+      const source = path.resolve(rootDir, file);
+      if (existsSync(source)) {
+        const target = path.resolve(outDir, file);
+        mkdirSync(path.dirname(target), { recursive: true });
+        copyFileSync(source, target);
+      }
+    }
+
+    for (const file of rootShippedFiles()) {
+      copyFileSync(path.resolve(rootDir, file), path.resolve(outDir, file));
+    }
+
+    for (const file of manifest.platformFiles) {
+      const source = path.resolve(rootDir, file);
+      if (existsSync(source)) {
+        copyFileSync(source, path.resolve(outDir, file));
+      }
+    }
+  };
 
   return {
     shippingManifest: manifest,
-    rootShippedFiles,
     productionProbeFacts,
+    copyStaticArtifacts,
     isDeniedPath,
     isExcludedPath,
     isPublicPath,

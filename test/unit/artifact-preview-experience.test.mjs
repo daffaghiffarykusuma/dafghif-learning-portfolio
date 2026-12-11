@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test';
+import { renderArtifactPreviewModal } from '../../src/site/artifact-preview-policy.ts';
 import { createDom, importFresh, resetDom } from '../helpers/dom.mjs';
 
 const previewFixture = (url = 'http://127.0.0.1/portfolio.html') => {
@@ -12,14 +13,7 @@ const previewFixture = (url = 'http://127.0.0.1/portfolio.html') => {
         <button class="view-details-button" data-pdf="assets/pdf/portfolio/sample.pdf">View</button>
       </div>
     </article>
-    <dialog id="pdf-modal">
-      <button class="close-modal">Close</button>
-      <h2 id="pdf-modal-title"></h2>
-      <p id="pdf-modal-meta"></p>
-      <a id="pdf-open-full"></a>
-      <a id="pdf-discuss"></a>
-      <iframe id="pdf-iframe"></iframe>
-    </dialog>
+    ${renderArtifactPreviewModal()}
   `, url);
   globalThis.console = window.console;
 };
@@ -136,6 +130,6 @@ describe('Artifact Preview Experience', () => {
     document.querySelector('.close-modal').click();
     document.getElementById('pdf-modal').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
     expect(document.getElementById('pdf-modal').open).toBe(false);
-    expect(document.getElementById('pdf-iframe').getAttribute('src')).toBeNull();
+    expect(document.getElementById('pdf-iframe').getAttribute('src')).toBe('');
   });
 });

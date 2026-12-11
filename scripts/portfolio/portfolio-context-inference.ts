@@ -1,4 +1,4 @@
-import type { PortfolioItem, ProofPoint } from './portfolio-item-catalog.ts';
+import type { PortfolioItem, ProofPoint } from './portfolio-item-source-validator.ts';
 
 type PracticeAreaProfile = {
   defaultRole: string;

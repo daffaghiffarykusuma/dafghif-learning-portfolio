@@ -45,10 +45,12 @@ const validCaseStudy = {
 const validProofSource = {
   practiceAreaDefaults: {
     'Learning Materials': {
-      visibleProofLine: 'Converts concepts into facilitator-ready learning material.'
+      visibleProofLine: 'Converts concepts into facilitator-ready learning material.',
+      workQuality: [{ claim: 'Turns concepts into structured activities.', sourceBasis: 'practice-area default', confidence: 'inferred' }]
     },
     'Instructional Design': {
-      visibleProofLine: 'Connects objectives, activities, and evidence.'
+      visibleProofLine: 'Connects objectives, activities, and evidence.',
+      workQuality: [{ claim: 'Connects objectives, activities, and evidence.', sourceBasis: 'practice-area default', confidence: 'inferred' }]
     }
   },
   itemOverrides: {
@@ -204,6 +206,50 @@ describe('Portfolio Item Source validation', () => {
       sourceArtifact: 'case-sample-program.html',
       sourceType: 'case-study-page'
     });
+  });
+
+  test('rejects empty sources, denied shipped Artifacts, and incomplete or inferred Proof Points before generation', () => {
+    const empty = validatePortfolioItemSource({
+      portfolioSource: {
+        schemaVersion: 1,
+        portfolioItemCount: 0,
+        featuredPortfolioItemIds: [],
+        portfolioItems: [],
+        caseStudies: []
+      },
+      proofSource: validProofSource
+    });
+    expect(empty.failures).toContain('assets/data/portfolio-source.json: expected at least one Portfolio Item source record');
+
+    const deniedSource = createValidSource();
+    deniedSource.portfolioItems[0].sourceArtifact = 'assets/spreadsheets/portfolio/source-workbook.xlsx';
+    deniedSource.caseStudies[0].artifacts[0].href = 'assets/private/unshipped.pdf';
+    const denied = validatePortfolioItemSource({
+      portfolioSource: deniedSource,
+      proofSource: {
+        practiceAreaDefaults: {
+          'Learning Materials': { visibleProofLine: '', workQuality: [] },
+          'Instructional Design': validProofSource.practiceAreaDefaults['Instructional Design']
+        },
+        itemOverrides: {
+          'sample-deck': {
+            impact: [
+              { claim: 'Unsupported broad result.', confidence: 'inferred' },
+              { confidence: 'direct' }
+            ]
+          }
+        }
+      }
+    });
+
+    expect(denied.failures).toEqual(expect.arrayContaining([
+      'assets/data/portfolio-source.json: Portfolio Item "sample-deck" references a denied shipped Artifact source type: assets/spreadsheets/portfolio/source-workbook.xlsx',
+      'assets/data/portfolio-source.json: Case Study "case-sample-program" Artifact "artifact-sample-plan" sourceArtifact is outside the Shipped Artifact Policy: assets/private/unshipped.pdf',
+      'assets/data/portfolio-proof-points.json: Portfolio Item "sample-deck" is missing proof.visibleProofLine',
+      'assets/data/portfolio-proof-points.json: Portfolio Item "sample-deck" is missing proof.workQuality evidence',
+      'assets/data/portfolio-proof-points.json: Portfolio Item "sample-deck" impact proof 1 must be a direct, explicitly supported claim',
+      'assets/data/portfolio-proof-points.json: Portfolio Item "sample-deck" impact proof 2 must be a direct, explicitly supported claim'
+    ]));
   });
 
   test('throws one generation-facing error with all validation failures', () => {

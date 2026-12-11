@@ -17,7 +17,7 @@ The structured source data used to render visible **Portfolio Item** listings an
 _Avoid_: Scraped HTML, generated catalog, card markup
 
 **Portfolio Item Source Validation**:
-The pre-generation module that verifies the **Portfolio Item Source** schema and declared count, identity and page-path uniqueness, known **Practice Areas**, required **Case Study** and **Artifact** fields, replacement references, and **Proof Point** references, then applies normalized **Proof Points** before generated files can be written.
+The pre-generation module that verifies the **Portfolio Item Source** schema and declared count, identity and page-path uniqueness, known **Practice Areas**, required **Case Study** and **Artifact** fields, replacement references, **Shipped Artifact Policy** compliance, and **Proof Point** completeness and direct impact rules, then normalizes and orders **Portfolio Items** with applied **Proof Points** before generated files can be written.
 _Avoid_: JSON check, source lint, generator guard
 
 **Portfolio Item Discovery**:
@@ -49,7 +49,7 @@ The browser module that opens **Artifact Preview** content for **Portfolio Item*
 _Avoid_: PDF modal helper, click handler, preview utility
 
 **Shipped Artifact Policy**:
-The validation and build policy module that defines which **Artifacts**, data files, routed pages, platform files, and root assets are allowed to ship in the production **Learning Portfolio Site**, including deny rules for editable Office sources and production probe requirements.
+The validation and build policy module that defines which **Artifacts**, data files, routed pages, platform files, and root assets are allowed to ship in the production **Learning Portfolio Site**, copies allowed static files into the production build while excluding denied editable Office sources, and declares production probe requirements.
 _Avoid_: Shipping helper, manifest utility, file list
 
 **Case Study**:
@@ -57,7 +57,7 @@ A narrative page or section that explains a selected **Portfolio Item** in conte
 _Avoid_: Project page, story, article, detailed card
 
 **Case Study Publication**:
-The generation module that turns **Case Study** source data into expanded **Portfolio Items**, **Case Study Page Identities**, the featured lead order, generated index and detail pages, and nested **Artifact** metadata through one interface. It owns and reports the Case Study part of the **Portfolio Item Source** schema, including hand-written Case Study listings (`authoredCaseStudies`) and lead order (`featuredCaseStudyIds`). **Portfolio Item Source Validation**, the **Portfolio Evidence Workflow**, and the **Shipped Artifact Policy** consume these publication facts instead of rebuilding Case Study rules.
+The generation module that turns **Case Study** source data into **Case Study Page Identities**, the featured lead order, lazily rendered index and detail pages, and nested **Artifact** metadata through one interface, including hand-written Case Study listings (`authoredCaseStudies`) and lead order (`featuredCaseStudyIds`). **Portfolio Item Source Validation**, the **Portfolio Evidence Workflow**, and the **Shipped Artifact Policy** consume these publication facts instead of rebuilding Case Study rules.
 _Avoid_: Case Study Model, Case Study renderer, case helper, grouped project logic
 
 **Site Page Identity**:
@@ -69,7 +69,7 @@ The **Site Page Identity** of a generated or authored **Case Study** page. **Cas
 _Avoid_: Filename list, route flag, page-type helper
 
 **Site Page Shell**:
-The generation module that renders every **Learning Portfolio Site** page from a **Site Page Identity** and page content: head links, header navigation with the current page marked, skip links, closing invitation, footer, **Artifact Preview** modal, and browser entry scripts. A shell change is made once and reaches every page on regeneration.
+The generation module that renders every **Learning Portfolio Site** page from a **Site Page Identity** and page content: head links, header navigation with the current page marked, skip links, closing invitation, footer, **Artifact Preview** modal, and the single shared browser entry script. A shell change is made once and reaches every page on regeneration.
 _Avoid_: Layout, template, header/footer partial
 
 **Site Page Source**:
@@ -81,16 +81,16 @@ The pre-publication module that verifies source pages, styles, links, fragments,
 _Avoid_: Validation script, lint command, static checks
 
 **Hosting Header Contract**:
-The response headers each kind of published path must receive: top-level pages, immutable build assets, **Artifact Preview** viewers, and preview PDFs. A path receives every matching route's headers, with the more specific route winning. **Learning Portfolio Site Validation** checks both hosting configurations against it before deploy, and the deployed site check verifies the live host's responses after deploy.
+The module that defines the response headers each kind of published path must receive: top-level pages, immutable build assets, **Artifact Preview** viewers, and preview PDFs, deriving allowed **Publication** image hosts from **Publication Source Facts**. A path receives every matching route's headers, with the more specific route winning. It validates both hosting configurations symmetrically before deploy, and the deployed site check verifies live host responses against it after deploy.
 _Avoid_: CSP config, security headers file, vercel headers
 
 **Portfolio Evidence Validation**:
 The pre-publication module that verifies every committed output of the **Portfolio Evidence Workflow** is fresh: identical to an in-memory regeneration from the Validated Portfolio Item Source and Site Page Sources, ignoring only the generation timestamp and line endings. Freshness replaces field-by-field correspondence checks. Outcome Evidence must preserve the corresponding Portfolio Item's direct impact Proof Points, including their source attribution. Referenced Artifacts must exist and follow the Shipped Artifact Policy. Inferred drafting fields are not treated as source facts. It returns structured failures and counts through one Learning Portfolio Site interface.
 _Avoid_: Catalog comparison, evidence lint, data consistency helper
 
-**Production Site Inventory Facts**:
-The post-build module facts for shipped paths, sizes, extensions, compressed HTML/JavaScript/CSS size, and initial **Artifact Preview** iframe sources. Performance-budget checks consume these facts without repeating production file reads or HTML parsing.
-_Avoid_: Dist walker, build file list, budget file helper
+**Production Build Verification**:
+The post-build module that inspects the built **Learning Portfolio Site** in one pass and verifies compressed HTML, JavaScript, and CSS budgets, PDF first-page linearization, empty initial **Artifact Preview** iframe sources, absence of denied editable Office files, and **Shipped Artifact Policy** production probes, returning structured failures and metrics. Command-line execution is an adapter to this module.
+_Avoid_: Dist walker, build file list, budget script, budget file helper
 
 **Reviewer**:
 A recruiter, hiring manager, potential client, collaborator, or evaluator who visits the **Learning Portfolio Site** to judge credibility, capability, and fit from visible evidence.
@@ -121,7 +121,7 @@ A written external or on-site article linked from the **Learning Portfolio Site*
 _Avoid_: Blog post, article, writing sample, content
 
 **Publication Source Facts**:
-The module that normalizes structured **Publication** data and owns trusted Medium URL and publication-image host rules. Browser rendering and **Learning Portfolio Site Validation** consume the same facts through separate adapters.
+The module that normalizes structured **Publication** data and owns trusted Medium URL and publication-image host rules. The **Portfolio Evidence Workflow**, **Hosting Header Contract**, and **Learning Portfolio Site Validation** consume the same facts through separate adapters.
 _Avoid_: Blog URL helper, Medium allowlist, post sanitizer
 
 **Learning Program**:
