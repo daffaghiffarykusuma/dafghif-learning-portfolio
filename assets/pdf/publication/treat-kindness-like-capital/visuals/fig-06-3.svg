@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C62828"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E7D32"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="30" font-size="13" fill="#555555">Figure 6.3 | Psychosocial Causal Loop &amp; Interventions | [Empirical: Ozcelik &amp; Barsade 2018; WHO &amp; ILO 2022]</text>
+  <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">Four structural circuit-breakers interrupt the self-reinforcing spiral</text>
+  <text x="40" y="78" font-size="18" font-weight="700" fill="#111111">of always-on overwork, workplace loneliness, and rising anxiety</text>
+  <line x1="40" y1="92" x2="920" y2="92" stroke="#202020" stroke-width="1.5"/>
+
+  <text x="130" y="122" font-size="12" font-weight="700" fill="#2E7D32" text-anchor="middle">STRUCTURAL CIRCUIT-BREAKERS</text>
+  <text x="480" y="122" font-size="12" font-weight="700" fill="#C62828" text-anchor="middle">REINFORCING HARM SPIRAL (STATUS QUO)</text>
+  <text x="830" y="122" font-size="12" font-weight="700" fill="#2E7D32" text-anchor="middle">STRUCTURAL CIRCUIT-BREAKERS</text>
+
+  <rect x="260" y="140" width="185" height="84" rx="4" fill="#FFFFFF" stroke="#C62828" stroke-width="2"/>
+  <rect x="260" y="140" width="185" height="22" rx="3" fill="#C62828"/>
+  <text x="352.5" y="155" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1. ALWAYS-ON NORMS</text>
+  <text x="352.5" y="179" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Unclear Priorities &amp;</text>
+  <text x="352.5" y="196" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Algorithmic Pressure</text>
+  <text x="352.5" y="213" font-size="10.5" fill="#666666" text-anchor="middle">24/7 chat, instant-reply alerts</text>
+
+  <rect x="515" y="140" width="185" height="84" rx="4" fill="#FFFFFF" stroke="#C62828" stroke-width="2"/>
+  <rect x="515" y="140" width="185" height="22" rx="3" fill="#C62828"/>
+  <text x="607.5" y="155" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2. CHRONIC OVERTIME</text>
+  <text x="607.5" y="179" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Cognitive Fatigue &amp;</text>
+  <text x="607.5" y="196" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Recovery Deficit</text>
+  <text x="607.5" y="213" font-size="10.5" fill="#666666" text-anchor="middle">Sustained demands &gt; resources</text>
+
+  <rect x="515" y="340" width="185" height="84" rx="4" fill="#FFFFFF" stroke="#C62828" stroke-width="2"/>
+  <rect x="515" y="340" width="185" height="22" rx="3" fill="#C62828"/>
+  <text x="607.5" y="355" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3. SOCIAL WITHDRAWAL</text>
+  <text x="607.5" y="379" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Workplace Loneliness</text>
+  <text x="607.5" y="396" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">&amp; Isolation</text>
+  <text x="607.5" y="413" font-size="10.5" fill="#666666" text-anchor="middle">Lower approachability [E4.3]</text>
+
+  <rect x="260" y="340" width="185" height="84" rx="4" fill="#FFFFFF" stroke="#C62828" stroke-width="2"/>
+  <rect x="260" y="340" width="185" height="22" rx="3" fill="#C62828"/>
+  <text x="352.5" y="355" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4. SILENT ANXIETY</text>
+  <text x="352.5" y="379" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Hesitation to Seek Help</text>
+  <text x="352.5" y="396" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">&amp; Visibility Overwork</text>
+  <text x="352.5" y="413" font-size="10.5" fill="#666666" text-anchor="middle">Lower affective commitment</text>
+
+  <line x1="445" y1="182" x2="508" y2="182" stroke="#C62828" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <line x1="607.5" y1="224" x2="607.5" y2="333" stroke="#C62828" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <line x1="515" y1="382" x2="452" y2="382" stroke="#C62828" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <line x1="352.5" y1="340" x2="352.5" y2="231" stroke="#C62828" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+
+  <rect x="382" y="254" width="196" height="56" rx="4" fill="#F5F5F5" stroke="#C62828" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="480" y="276" font-size="12" font-weight="700" fill="#C62828" text-anchor="middle">Reinforcing Loop (R)</text>
+  <text x="480" y="293" font-size="11" fill="#444444" text-anchor="middle">Erodes wellbeing &amp; supervisor-</text>
+  <text x="480" y="306" font-size="11" fill="#444444" text-anchor="middle">rated job performance [E4.3]</text>
+
+  <rect x="40" y="140" width="180" height="84" rx="4" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="40" y="140" width="180" height="22" rx="3" fill="#2E7D32"/>
+  <text x="130" y="155" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">BREAKER 1</text>
+  <text x="130" y="179" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Right-to-Disconnect</text>
+  <text x="130" y="196" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">&amp; Priority WIP Caps</text>
+  <text x="130" y="213" font-size="10.5" fill="#555555" text-anchor="middle">Quiet hours; explicit SLAs</text>
+  <line x1="220" y1="182" x2="253" y2="182" stroke="#2E7D32" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen)"/>
+
+  <rect x="740" y="140" width="180" height="84" rx="4" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="740" y="140" width="180" height="22" rx="3" fill="#2E7D32"/>
+  <text x="830" y="155" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">BREAKER 2</text>
+  <text x="830" y="179" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Quarterly JD-R</text>
+  <text x="830" y="196" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Workload Rebalancing</text>
+  <text x="830" y="213" font-size="10.5" fill="#555555" text-anchor="middle">Cut bottlenecks; humane KPIs</text>
+  <line x1="740" y1="182" x2="707" y2="182" stroke="#2E7D32" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen)"/>
+
+  <rect x="740" y="340" width="180" height="84" rx="4" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="740" y="340" width="180" height="22" rx="3" fill="#2E7D32"/>
+  <text x="830" y="355" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">BREAKER 3</text>
+  <text x="830" y="379" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Structured Peer Rituals</text>
+  <text x="830" y="396" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">&amp; Workflow Cadence</text>
+  <text x="830" y="413" font-size="10.5" fill="#555555" text-anchor="middle">Co-working &amp; buddy onboarding</text>
+  <line x1="740" y1="382" x2="707" y2="382" stroke="#2E7D32" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen)"/>
+
+  <rect x="40" y="340" width="180" height="84" rx="4" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="40" y="340" width="180" height="22" rx="3" fill="#2E7D32"/>
+  <text x="130" y="355" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">BREAKER 4</text>
+  <text x="130" y="379" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Psychologically Safe</text>
+  <text x="130" y="396" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">1-on-1 Load Check-ins</text>
+  <text x="130" y="413" font-size="10.5" fill="#555555" text-anchor="middle">Reward early capacity flags</text>
+  <line x1="220" y1="382" x2="253" y2="382" stroke="#2E7D32" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowGreen)"/>
+
+  <rect x="40" y="446" width="880" height="72" fill="#F5F5F5" stroke="#D8D8D8" stroke-width="1"/>
+  <rect x="40" y="446" width="5" height="72" fill="#1565C0"/>
+  <text x="58" y="466" font-size="11.5" font-weight="700" fill="#1565C0">EMPIRICAL ANCHOR: OZCELIK &amp; BARSADE (2018) [E4.3]</text>
+  <text x="58" y="486" font-size="11.5" fill="#202020">In a field study of 672 employees and 114 supervisors across 100+ job types, workplace loneliness significantly</text>
+  <text x="58" y="504" font-size="11.5" fill="#202020">reduced employee approachability, affective organizational commitment, and supervisor-rated job performance.</text>
+
+  <text x="40" y="544" font-size="10.5" fill="#666666">Sources: Ozcelik &amp; Barsade (2018), Academy of Management Journal [E4.3]; WHO &amp; ILO (2022) [E4.2]; Edmondson (1999) [E3.3].</text>
+</svg>

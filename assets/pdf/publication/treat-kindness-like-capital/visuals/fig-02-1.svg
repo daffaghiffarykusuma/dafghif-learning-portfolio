@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="fig021-title fig021-desc">
+  <title id="fig021-title">Figure 2.1: High-wellbeing firms deliver +3.5% annual equity alpha and higher unit profitability</title>
+  <desc id="fig021-desc">Two-panel visual comparing organizational people investment philosophies in a 2x2 matrix alongside verified empirical returns from Edmans (2011) and Krekel, Ward, and De Neve (2019).</desc>
+
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">Figure 2.1 | Strategic Positioning &amp; Empirical Performance Benchmarks | [Empirical: E2.1, E2.2]</text>
+  <text x="40" y="56" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">High-wellbeing firms earn +3.5% annual equity alpha and higher unit profitability</text>
+  <text x="40" y="77" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#444444">Uniting human flourishing commitment with analytical rigor converts workplace care into undervalued intangible capital</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#202020" stroke-width="1.5"/>
+
+  <text x="40" y="116" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">A. Organizational People Philosophy (Care vs. Rigor)</text>
+
+  <text x="58" y="294" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020" text-anchor="middle" transform="rotate(-90 58 294)">Human Flourishing Commitment</text>
+  <text x="86" y="148" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555" text-anchor="end">High</text>
+  <text x="86" y="446" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555" text-anchor="end">Low</text>
+
+  <rect x="96" y="132" width="198" height="158" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+  <rect x="96" y="132" width="5" height="158" fill="#C62828"/>
+  <text x="112" y="158" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#C62828">Performative Kindness</text>
+  <text x="112" y="178" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">High intent, low rigor</text>
+  <text x="112" y="200" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">Visible perks &amp; warm glow</text>
+  <text x="112" y="218" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">Intuition-driven budgets</text>
+  <text x="112" y="236" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">No verified wellbeing lift</text>
+  <text x="112" y="266" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#C62828">Outcome: Waste &amp; cynicism</text>
+
+  <rect x="298" y="132" width="198" height="158" fill="#F5F5F5" stroke="#2E7D32" stroke-width="2"/>
+  <rect x="308" y="142" width="106" height="18" rx="2" fill="#2E7D32"/>
+  <text x="361" y="155" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">TARGET QUADRANT</text>
+  <text x="310" y="180" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2E7D32">Evidence-Based Kindness</text>
+  <text x="310" y="202" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202020">Kindness treated like capital</text>
+  <text x="310" y="220" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202020">Systemic fixes + evidence tiers</text>
+  <text x="310" y="238" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#202020">Counterfactual proof &amp; ROTI</text>
+  <text x="310" y="266" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2E7D32">Outcome: Intangible capital</text>
+
+  <rect x="96" y="294" width="198" height="158" fill="#F5F5F5" stroke="#D0D0D0" stroke-width="1"/>
+  <text x="112" y="320" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#555555">Neglect &amp; Drift</text>
+  <text x="112" y="340" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">Low intent, low rigor</text>
+  <text x="112" y="362" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Ad-hoc HR administration</text>
+  <text x="112" y="380" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Reactive crisis firefighting</text>
+  <text x="112" y="398" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Unmeasured morale erosion</text>
+  <text x="112" y="428" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#666666">Outcome: Chronic attrition</text>
+
+  <rect x="298" y="294" width="198" height="158" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+  <rect x="298" y="294" width="5" height="158" fill="#202020"/>
+  <text x="314" y="320" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">Cold Extraction</text>
+  <text x="314" y="340" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">Low intent, high rigor</text>
+  <text x="314" y="362" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">Strict short-term output KPIs</text>
+  <text x="314" y="380" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">Human stamina left unpriced</text>
+  <text x="314" y="398" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">High-pressure turnover loops</text>
+  <text x="314" y="428" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#202020">Outcome: Fragile short-termism</text>
+
+  <text x="104" y="470" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">Low</text>
+  <text x="488" y="470" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555" text-anchor="end">High</text>
+  <text x="296" y="490" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Analytical &amp; Evidence Rigor</text>
+
+  <text x="536" y="116" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">B. Verified Tier-1 Empirical Proof</text>
+
+  <text x="536" y="142" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">Long-Run Equity Outperformance (1984 to 2009)</text>
+  <text x="536" y="159" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Fortune "100 Best Companies to Work For" portfolio (Edmans, 2011)</text>
+
+  <line x1="616" y1="176" x2="616" y2="274" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="686" y1="176" x2="686" y2="274" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="756" y1="176" x2="756" y2="274" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="826" y1="176" x2="826" y2="274" stroke="#E8E8E8" stroke-width="1"/>
+
+  <text x="554" y="186" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#202020">Annual four-factor risk-adjusted alpha</text>
+  <rect x="546" y="192" width="245" height="24" fill="#2E7D32"/>
+  <text x="799" y="209" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#2E7D32">+3.5% / yr</text>
+
+  <text x="554" y="236" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#202020">Annual return above industry benchmarks</text>
+  <rect x="546" y="242" width="147" height="24" fill="#202020"/>
+  <text x="701" y="259" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">+2.1% / yr</text>
+
+  <line x1="546" y1="174" x2="546" y2="276" stroke="#202020" stroke-width="1.5"/>
+  <line x1="546" y1="276" x2="826" y2="276" stroke="#888888" stroke-width="1"/>
+  <text x="546" y="292" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">0.0%</text>
+  <text x="616" y="292" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">1.0%</text>
+  <text x="686" y="292" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">2.0%</text>
+  <text x="756" y="292" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">3.0%</text>
+  <text x="826" y="292" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">4.0%</text>
+
+  <text x="536" y="314" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#1565C0">Higher future earnings surprises refute the "managerial waste" myth.</text>
+
+  <line x1="536" y1="330" x2="920" y2="330" stroke="#D8D8D8" stroke-width="1"/>
+
+  <text x="536" y="352" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">Global Business-Unit Meta-Analysis (Krekel et al., 2019)</text>
+  <text x="536" y="369" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">University of Oxford &amp; Gallup synthesis across 230 organizations</text>
+
+  <rect x="536" y="382" width="120" height="54" fill="#F5F5F5" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="596" y="406" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#202020" text-anchor="middle">339</text>
+  <text x="596" y="425" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">Independent studies</text>
+
+  <rect x="668" y="382" width="120" height="54" fill="#F5F5F5" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="728" y="406" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#202020" text-anchor="middle">1.88M</text>
+  <text x="728" y="425" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">Workers (82,248 units)</text>
+
+  <rect x="800" y="382" width="120" height="54" fill="#F5F5F5" stroke="#DCDCDC" stroke-width="1"/>
+  <text x="860" y="406" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#202020" text-anchor="middle">49</text>
+  <text x="860" y="425" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">Global industries</text>
+
+  <rect x="536" y="446" width="384" height="52" fill="#FFFFFF" stroke="#DCDCDC" stroke-width="1"/>
+  <rect x="536" y="446" width="4" height="52" fill="#2E7D32"/>
+  <text x="550" y="466" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#202020"><tspan font-weight="700" fill="#2E7D32">Positive association: </tspan>Productivity, loyalty, profitability</text>
+  <text x="550" y="486" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#202020"><tspan font-weight="700" fill="#2E7D32">Protective effect: </tspan>Consistently lower staff turnover</text>
+
+  <line x1="40" y1="550" x2="920" y2="550" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="40" y="576" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#666666">Sources: Edmans (2011), J. Financial Economics [E2.1]; Krekel, Ward, &amp; De Neve (2019), Oxford WP 2019-04 [E2.2]; Fleming (2024) [E1.1].</text>
+</svg>

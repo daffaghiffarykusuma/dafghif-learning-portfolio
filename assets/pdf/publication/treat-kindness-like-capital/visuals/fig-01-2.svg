@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="fig01-2-title fig01-2-desc">
+  <title id="fig01-2-title">Figure 1.2: Warm-glow and scope neglect push corporate spend into the Kindness Theater</title>
+  <desc id="fig01-2-desc">2x2 quadrant matrix mapping corporate people initiatives by Visibility versus Verifiable Harm Reduction, paired with an empirical inset of Desvousges et al. (1993) showing scope neglect across 2,000, 20,000, and 200,000 birds.</desc>
+
+  <!-- Clean White Canvas -->
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <!-- Header Block -->
+    <text x="40" y="30" font-size="13" fill="#555555">Figure 1.2 | Visibility vs. Verifiable Impact | [Conceptual: E1.2, E1.3]</text>
+    <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">Warm-glow and scope neglect push corporate spend into the Kindness Theater</text>
+    <line x1="40" y1="74" x2="920" y2="74" stroke="#202020" stroke-width="1.5"/>
+
+    <!-- 2x2 Quadrant Matrix Backgrounds & Borders -->
+    <!-- Top-Left: Kindness Theater (Semantic Red Highlight) -->
+    <rect x="88" y="104" width="280" height="200" fill="#F5F5F5" stroke="#C62828" stroke-width="2"/>
+    <!-- Top-Right: Flagship Impact (Semantic Green Border) -->
+    <rect x="368" y="104" width="280" height="200" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+    <!-- Bottom-Left: Deadweight Admin (Neutral Gray Border) -->
+    <rect x="88" y="304" width="280" height="200" fill="#FFFFFF" stroke="#CCCCCC" stroke-width="1"/>
+    <!-- Bottom-Right: Quiet Leverage (Semantic Green Border) -->
+    <rect x="368" y="304" width="280" height="200" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+
+    <!-- Quadrant Titles & Items -->
+    <!-- Top-Left: KINDNESS THEATER -->
+    <text x="104" y="128" font-size="13" font-weight="700" fill="#C62828">KINDNESS THEATER</text>
+    <text x="104" y="144" font-size="11" fill="#C62828">High visibility, unverified harm reduction</text>
+
+    <circle cx="122" cy="178" r="5.5" fill="#C62828"/>
+    <text x="136" y="182" font-size="12.5" fill="#202020">Motivational town halls</text>
+
+    <circle cx="122" cy="212" r="5.5" fill="#C62828"/>
+    <text x="136" y="216" font-size="12.5" fill="#202020">Standalone wellness apps</text>
+
+    <circle cx="122" cy="246" r="5.5" fill="#C62828"/>
+    <text x="136" y="250" font-size="12.5" fill="#202020">Branded swag &amp; pizza days</text>
+
+    <circle cx="122" cy="280" r="5.5" fill="#C62828"/>
+    <text x="136" y="284" font-size="12.5" fill="#202020">Vanity workplace awards</text>
+
+    <!-- Top-Right: FLAGSHIP IMPACT -->
+    <text x="384" y="128" font-size="13" font-weight="700" fill="#2E7D32">FLAGSHIP IMPACT</text>
+    <text x="384" y="144" font-size="11" fill="#2E7D32">Visible and empirically effective</text>
+
+    <circle cx="402" cy="184" r="5.5" fill="#2E7D32"/>
+    <text x="416" y="188" font-size="12.5" fill="#202020">Transparent pay bands</text>
+
+    <circle cx="402" cy="224" r="5.5" fill="#2E7D32"/>
+    <text x="416" y="228" font-size="12.5" fill="#202020">Structured onboarding</text>
+
+    <circle cx="402" cy="264" r="5.5" fill="#2E7D32"/>
+    <text x="416" y="268" font-size="12.5" fill="#202020">Trained manager 1-on-1s</text>
+
+    <!-- Bottom-Left: DEADWEIGHT ADMIN -->
+    <text x="104" y="328" font-size="13" font-weight="700" fill="#666666">DEADWEIGHT ADMIN</text>
+    <text x="104" y="344" font-size="11" fill="#777777">Low visibility, low real impact</text>
+
+    <circle cx="122" cy="390" r="5.5" fill="#B8B8B8"/>
+    <text x="136" y="394" font-size="12.5" fill="#444444">Unused perk portals</text>
+
+    <circle cx="122" cy="432" r="5.5" fill="#B8B8B8"/>
+    <text x="136" y="436" font-size="12.5" fill="#444444">Checkbox compliance slides</text>
+
+    <!-- Bottom-Right: QUIET LEVERAGE -->
+    <text x="384" y="328" font-size="13" font-weight="700" fill="#2E7D32">QUIET LEVERAGE</text>
+    <text x="384" y="344" font-size="11" fill="#2E7D32">Low visibility, high structural impact</text>
+
+    <circle cx="402" cy="386" r="5.5" fill="#2E7D32"/>
+    <text x="416" y="390" font-size="12.5" fill="#202020">Bias-proof hiring rubrics</text>
+
+    <circle cx="402" cy="426" r="5.5" fill="#2E7D32"/>
+    <text x="416" y="430" font-size="12.5" fill="#202020">Workload &amp; meeting caps</text>
+
+    <circle cx="402" cy="466" r="5.5" fill="#2E7D32"/>
+    <text x="416" y="470" font-size="12.5" fill="#202020">After-hours messaging norms</text>
+
+    <!-- Axis Labels -->
+    <text x="52" y="304" font-size="12" font-weight="700" fill="#202020" text-anchor="middle" transform="rotate(-90 52 304)">External &amp; Internal Visibility (Warm-Glow Appeal)</text>
+    <text x="80" y="118" font-size="11" fill="#555555" text-anchor="end">High</text>
+    <text x="80" y="498" font-size="11" fill="#555555" text-anchor="end">Low</text>
+
+    <text x="90" y="522" font-size="11" fill="#555555" text-anchor="start">Low</text>
+    <text x="646" y="522" font-size="11" fill="#555555" text-anchor="end">High</text>
+    <text x="368" y="544" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Verifiable Harm Reduction &amp; Systemic Impact</text>
+
+    <!-- Right-Hand Panel: Three Cognitive Traps + Desvousges Empirical Inset -->
+    <rect x="674" y="104" width="246" height="400" fill="#F5F5F5"/>
+    <rect x="674" y="104" width="4" height="400" fill="#1565C0"/>
+
+    <text x="692" y="130" font-size="13" font-weight="700" fill="#111111">Why Budgets Drift Top-Left</text>
+
+    <!-- Trap 1 -->
+    <text x="692" y="156" font-size="12" font-weight="700" fill="#C62828">1. Warm-Glow Giving</text>
+    <text x="692" y="173" font-size="11.5" fill="#333333">Sponsors gain private utility</text>
+    <text x="692" y="188" font-size="11.5" fill="#333333">from launching perks, even if</text>
+    <text x="692" y="203" font-size="11.5" fill="#333333">outcomes stall (Andreoni, 1990).</text>
+
+    <line x1="692" y1="217" x2="904" y2="217" stroke="#DCDCDC" stroke-width="1"/>
+
+    <!-- Trap 2 + Empirical Bar Inset -->
+    <text x="692" y="236" font-size="12" font-weight="700" fill="#1565C0">2. Scope Neglect [Empirical]</text>
+    <text x="692" y="252" font-size="11" fill="#333333">Mean WTP to save birds in</text>
+    <text x="692" y="266" font-size="11" fill="#333333">oil ponds (Desvousges et al., 1993):</text>
+
+    <!-- Mini Zero-Based Horizontal Bar Chart (Scale: $0 at x=772, 1.15px per $) -->
+    <line x1="772" y1="278" x2="772" y2="354" stroke="#202020" stroke-width="1.5"/>
+
+    <text x="766" y="294" font-size="11" fill="#202020" text-anchor="end">2,000 birds</text>
+    <rect x="772" y="283" width="92" height="14" fill="#B8B8B8"/>
+    <text x="870" y="294" font-size="11" font-weight="700" fill="#202020">$80</text>
+
+    <text x="766" y="320" font-size="11" fill="#202020" text-anchor="end">20,000 birds</text>
+    <rect x="772" y="309" width="89.7" height="14" fill="#B8B8B8"/>
+    <text x="868" y="320" font-size="11" font-weight="700" fill="#202020">$78</text>
+
+    <text x="766" y="346" font-size="11" fill="#202020" text-anchor="end">200,000 birds</text>
+    <rect x="772" y="335" width="101.2" height="14" fill="#202020"/>
+    <text x="879" y="346" font-size="11" font-weight="700" fill="#111111">$88</text>
+
+    <text x="692" y="373" font-size="11" font-weight="700" fill="#1565C0">100x more birds saved: +10% WTP</text>
+
+    <line x1="692" y1="388" x2="904" y2="388" stroke="#DCDCDC" stroke-width="1"/>
+
+    <!-- Trap 3 -->
+    <text x="692" y="408" font-size="12" font-weight="700" fill="#202020">3. Visibility Bias</text>
+    <text x="692" y="425" font-size="11.5" fill="#333333">Photographable events win fast</text>
+    <text x="692" y="440" font-size="11.5" fill="#333333">approval while quiet systemic</text>
+    <text x="692" y="455" font-size="11.5" fill="#333333">fixes (workload caps, rubrics)</text>
+    <text x="692" y="470" font-size="11.5" fill="#333333">stall in executive review.</text>
+
+    <!-- Footer Source Line -->
+    <text x="40" y="580" font-size="11" fill="#666666">Source: Conceptual matrix grounded in Andreoni (1990), The Economic Journal, and Desvousges et al. (1993) [Empirical inset: contingent valuation WTP].</text>
+  </g>
+</svg>

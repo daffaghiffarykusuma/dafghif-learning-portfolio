@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="fig022-title fig022-desc">
+  <title id="fig022-title">Figure 2.2: Worked Model showing $100K budget reallocation expands 90-day employee reach 4.8x</title>
+  <desc id="fig022-desc">Side-by-side horizontal bar chart comparing Portfolio A (Status Quo Perks) and Portfolio B (Effective Altruism Reallocation) for a 250-person company on an identical $100,000 budget.</desc>
+
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">Figure 2.2 | Annual People Budget Allocation ($100,000, 250-Person Firm) | [Worked Model: E1.1, E2.3, E6.3]</text>
+  <text x="40" y="56" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">Worked Model: Reallocating $100K from perks to systemic fixes multiplies 90-day reach 4.8x</text>
+  <text x="40" y="77" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#444444">Identical $100,000 spend compared by budget allocation (left) and modeled 90-day sustained impact per $10K spent (right)</text>
+  <line x1="40" y1="90" x2="920" y2="90" stroke="#202020" stroke-width="1.5"/>
+
+  <text x="40" y="114" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020">Initiative &amp; Evidence Basis</text>
+  <text x="300" y="114" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020">Annual Spend ($K)</text>
+  <text x="610" y="114" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020">Modeled 90-Day Reach (Employees per $10K)</text>
+
+  <line x1="346" y1="126" x2="346" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="392" y1="126" x2="392" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="438" y1="126" x2="438" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="484" y1="126" x2="484" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="530" y1="126" x2="530" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+
+  <line x1="660" y1="126" x2="660" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="710" y1="126" x2="710" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="760" y1="126" x2="760" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="810" y1="126" x2="810" y2="486" stroke="#EEEEEE" stroke-width="1"/>
+
+  <rect x="40" y="124" width="880" height="24" fill="#F5F5F5"/>
+  <rect x="40" y="124" width="4" height="24" fill="#C62828"/>
+  <text x="52" y="140" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#C62828">PORTFOLIO A: STATUS QUO PERKS (BASELINE = $100,000)</text>
+  <text x="910" y="140" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#C62828" text-anchor="end">Total Modeled Reach: 50 (5.0 / $10K)</text>
+
+  <text x="40" y="168" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Annual motivational offsite</text>
+  <text x="40" y="182" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#666666">Unverified warm glow</text>
+  <rect x="300" y="159" width="207" height="20" fill="#B8B8B8"/>
+  <text x="514" y="173" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#444444">$45K</text>
+  <rect x="610" y="159" width="17" height="20" fill="#C62828"/>
+  <text x="634" y="173" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C62828">3.3 (15 emp.)</text>
+
+  <text x="40" y="205" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Generic wellness app license</text>
+  <text x="40" y="219" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#666666">Null avg. lift (Fleming, 2024)</text>
+  <rect x="300" y="196" width="92" height="20" fill="#B8B8B8"/>
+  <text x="399" y="210" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#444444">$20K</text>
+  <rect x="610" y="196" width="50" height="20" fill="#C62828"/>
+  <text x="667" y="210" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C62828">10.0 (20 emp.)</text>
+
+  <text x="40" y="242" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Holiday swag &amp; hampers</text>
+  <text x="40" y="256" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#666666">Zero workflow relief</text>
+  <rect x="300" y="233" width="69" height="20" fill="#B8B8B8"/>
+  <text x="376" y="247" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#444444">$15K</text>
+  <rect x="610" y="233" width="3" height="20" fill="#C62828"/>
+  <text x="620" y="247" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C62828">0.0 (0 emp.)</text>
+
+  <text x="40" y="279" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Ad-hoc inspirational seminars</text>
+  <text x="40" y="293" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#666666">No transfer reinforcement</text>
+  <rect x="300" y="270" width="92" height="20" fill="#B8B8B8"/>
+  <text x="399" y="284" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#444444">$20K</text>
+  <rect x="610" y="270" width="38" height="20" fill="#C62828"/>
+  <text x="655" y="284" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C62828">7.5 (15 emp.)</text>
+
+  <rect x="40" y="308" width="880" height="24" fill="#F5F5F5"/>
+  <rect x="40" y="308" width="4" height="24" fill="#2E7D32"/>
+  <text x="52" y="324" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D32">PORTFOLIO B: EFFECTIVE ALTRUISM REALLOCATION (SAME $100,000)</text>
+  <text x="910" y="324" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D32" text-anchor="end">Total Modeled Reach: 240 (24.0 / $10K)</text>
+
+  <text x="40" y="352" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Diagnostic &amp; workload audit</text>
+  <text x="40" y="366" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#2E7D32">Primary system (LaMontagne et al.)</text>
+  <rect x="300" y="343" width="69" height="20" fill="#202020"/>
+  <text x="376" y="357" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#202020">$15K</text>
+  <rect x="610" y="343" width="200" height="20" fill="#2E7D32"/>
+  <text x="817" y="357" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D32">40.0 (60 emp.)</text>
+
+  <text x="40" y="389" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Manager coaching &amp; 1-on-1s</text>
+  <text x="40" y="403" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#2E7D32">Primary system multiplier</text>
+  <rect x="300" y="380" width="161" height="20" fill="#202020"/>
+  <text x="468" y="394" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#202020">$35K</text>
+  <rect x="610" y="380" width="143" height="20" fill="#2E7D32"/>
+  <text x="760" y="394" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D32">28.6 (100 emp.)</text>
+
+  <text x="40" y="426" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Bias-proof hiring rubrics</text>
+  <text x="40" y="440" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#2E7D32">Validated structured selection</text>
+  <rect x="300" y="417" width="92" height="20" fill="#202020"/>
+  <text x="399" y="431" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#202020">$20K</text>
+  <rect x="610" y="417" width="125" height="20" fill="#2E7D32"/>
+  <text x="742" y="431" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D32">25.0 (50 emp.)</text>
+
+  <text x="40" y="463" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Competency OJT &amp; workbooks</text>
+  <text x="40" y="477" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#2E7D32">Verified transfer reinforcement</text>
+  <rect x="300" y="454" width="138" height="20" fill="#202020"/>
+  <text x="445" y="468" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#202020">$30K</text>
+  <rect x="610" y="454" width="50" height="20" fill="#2E7D32"/>
+  <text x="667" y="468" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D32">10.0 (30 emp.)</text>
+
+  <line x1="300" y1="150" x2="300" y2="486" stroke="#202020" stroke-width="1.5"/>
+  <line x1="300" y1="486" x2="530" y2="486" stroke="#888888" stroke-width="1"/>
+  <text x="300" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">$0K</text>
+  <text x="346" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">$10K</text>
+  <text x="392" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">$20K</text>
+  <text x="438" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">$30K</text>
+  <text x="484" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">$40K</text>
+  <text x="530" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">$50K</text>
+
+  <line x1="610" y1="150" x2="610" y2="486" stroke="#202020" stroke-width="1.5"/>
+  <line x1="610" y1="486" x2="810" y2="486" stroke="#888888" stroke-width="1"/>
+  <text x="610" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">0</text>
+  <text x="660" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">10</text>
+  <text x="710" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">20</text>
+  <text x="760" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">30</text>
+  <text x="810" y="502" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#555555" text-anchor="middle">40</text>
+
+  <rect x="40" y="518" width="880" height="34" fill="#F5F5F5" stroke="#DCDCDC" stroke-width="1"/>
+  <rect x="40" y="518" width="5" height="34" fill="#2E7D32"/>
+  <text x="56" y="539" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#2E7D32">NET REALLOCATION LIFT:</text>
+  <text x="218" y="539" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">+190 modeled sustained 90-day employee improvements (+380% / 4.8x Portfolio A) at $0 added budget</text>
+
+  <text x="40" y="576" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#666666">Worked Model (250-person firm, parameterized assumptions). Evidence anchors: Fleming (2024) [E1.1], MacAskill (2015) [E2.3], LaMontagne et al. (2007) [E6.3].</text>
+</svg>

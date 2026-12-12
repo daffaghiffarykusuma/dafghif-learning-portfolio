@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <pattern id="fcHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#FFFFFF"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#202020" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="13" fill="#555555">Figure 4.4 | Two-Horizon Roadmap &amp; Cumulative Net Savings ($K, Q1-Q4) | [Worked Model]</text>
+  <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">Sequencing 90-day tractable wins builds the credibility and savings</text>
+  <text x="40" y="78" font-size="18" font-weight="700" fill="#111111">required to fund deeper structural system redesign</text>
+  <line x1="40" y1="92" x2="920" y2="92" stroke="#202020" stroke-width="1.5"/>
+
+  <text x="322" y="114" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Q1 (Days 1-90)</text>
+  <text x="487" y="114" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Q2 (Days 91-180)</text>
+  <text x="652" y="114" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Q3 (Days 181-270)</text>
+  <text x="817" y="114" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Q4 (Days 271-365)</text>
+
+  <line x1="240" y1="122" x2="240" y2="480" stroke="#202020" stroke-width="1.2"/>
+  <line x1="405" y1="122" x2="405" y2="480" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="570" y1="122" x2="570" y2="480" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="735" y1="122" x2="735" y2="480" stroke="#E0E0E0" stroke-width="1"/>
+  <line x1="900" y1="122" x2="900" y2="480" stroke="#E0E0E0" stroke-width="1"/>
+
+  <rect x="360" y="124" width="90" height="19" fill="#1565C0" rx="2"/>
+  <text x="405" y="137" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">GATE 1: DAY 90</text>
+  <rect x="522" y="124" width="96" height="19" fill="#1565C0" rx="2"/>
+  <text x="570" y="137" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">GATE 2: DAY 180</text>
+
+  <text x="40" y="156" font-size="11.5" font-weight="700" fill="#2E7D32">HORIZON 1: FAST TRACTABLE WINS</text>
+
+  <text x="40" y="182" font-size="12" fill="#202020">1. Meeting &amp; After-Hours Norms</text>
+  <rect x="240" y="168" width="120" height="18" fill="#2E7D32"/>
+  <text x="296" y="181" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Day 65 verified</text>
+  <polygon points="360,171 366,177 360,183 354,177" fill="#202020"/>
+
+  <text x="40" y="212" font-size="12" fill="#202020">2. Structured Hiring Scorecards</text>
+  <rect x="255" y="198" width="150" height="18" fill="#2E7D32"/>
+  <polygon points="405,201 411,207 405,213 399,207" fill="#202020"/>
+
+  <text x="40" y="242" font-size="12" fill="#202020">3. First-90-Day Onboarding Kit</text>
+  <rect x="270" y="228" width="135" height="18" fill="#2E7D32"/>
+  <polygon points="405,231 411,237 405,243 399,237" fill="#202020"/>
+  <text x="417" y="241" font-size="11" fill="#1565C0" font-weight="600">Proof unlocks Q2 budget</text>
+
+  <line x1="40" y1="258" x2="920" y2="258" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="40" y="278" font-size="11.5" font-weight="700" fill="#202020">HORIZON 2: STRUCTURAL SYSTEM REDESIGN</text>
+
+  <text x="40" y="304" font-size="12" fill="#202020">4. Workload &amp; Manager Cohorts</text>
+  <rect x="405" y="290" width="165" height="18" fill="#202020"/>
+  <rect x="570" y="290" width="165" height="18" fill="url(#fcHatch)" stroke="#202020" stroke-width="1.2"/>
+  <polygon points="570,293 576,299 570,305 564,299" fill="#202020"/>
+  <text x="745" y="303" font-size="11" fill="#555555">Scale cohort (FC)</text>
+
+  <text x="40" y="334" font-size="12" fill="#202020">5. Contingent Dignity &amp; Calibration</text>
+  <rect x="570" y="320" width="330" height="18" fill="url(#fcHatch)" stroke="#202020" stroke-width="1.2"/>
+  <polygon points="900,323 906,329 900,335 894,329" fill="#FFFFFF" stroke="#202020" stroke-width="1.5"/>
+
+  <line x1="40" y1="354" x2="920" y2="354" stroke="#202020" stroke-width="1.2"/>
+
+  <text x="40" y="382" font-size="12" font-weight="700" fill="#202020">Cumulative Net</text>
+  <text x="40" y="398" font-size="12" font-weight="700" fill="#202020">Operational Savings</text>
+  <text x="40" y="414" font-size="11" fill="#555555">($K, Worked Model)</text>
+
+  <rect x="40" y="432" width="14" height="10" fill="#202020"/>
+  <text x="60" y="441" font-size="11" fill="#202020">Verified / Actual (AC)</text>
+  <rect x="40" y="450" width="14" height="10" fill="url(#fcHatch)" stroke="#202020" stroke-width="1"/>
+  <text x="60" y="459" font-size="11" fill="#202020">Projected Forecast (FC)</text>
+
+  <line x1="240" y1="380" x2="900" y2="380" stroke="#EFEFEF" stroke-width="1"/>
+  <line x1="240" y1="420" x2="900" y2="420" stroke="#EFEFEF" stroke-width="1"/>
+  <line x1="240" y1="460" x2="900" y2="460" stroke="#202020" stroke-width="1.2"/>
+
+  <text x="232" y="384" font-size="11" fill="#555555" text-anchor="end">+$120K</text>
+  <text x="232" y="424" font-size="11" fill="#555555" text-anchor="end">+$60K</text>
+  <text x="232" y="464" font-size="11" fill="#202020" font-weight="600" text-anchor="end">$0</text>
+
+  <polyline points="240,470 405,450 570,428" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
+  <polyline points="570,428 735,404 900,381" fill="none" stroke="#202020" stroke-width="2.2" stroke-dasharray="6,4"/>
+
+  <circle cx="240" cy="470" r="4" fill="#C62828"/>
+  <text x="248" y="486" font-size="11" fill="#C62828">-$15K setup</text>
+
+  <circle cx="405" cy="450" r="4.5" fill="#2E7D32"/>
+  <text x="414" y="446" font-size="11.5" font-weight="700" fill="#2E7D32">+$15K (Break-even)</text>
+
+  <circle cx="570" cy="428" r="4.5" fill="#2E7D32"/>
+  <text x="578" y="424" font-size="11.5" font-weight="700" fill="#202020">+$48K</text>
+
+  <circle cx="735" cy="404" r="4.5" fill="#FFFFFF" stroke="#202020" stroke-width="2"/>
+  <text x="735" y="392" font-size="11.5" fill="#202020" text-anchor="middle">+$84K (FC)</text>
+
+  <circle cx="900" cy="381" r="4.5" fill="#FFFFFF" stroke="#202020" stroke-width="2"/>
+  <text x="896" y="370" font-size="11.5" font-weight="700" fill="#202020" text-anchor="end">+$118K (FC)</text>
+
+  <text x="40" y="522" font-size="11" fill="#666666">Source: [Worked Model] (450-person firm). Net savings = avoided attrition, lower rework, and reclaimed hours minus outlays.</text>
+</svg>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="32" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">Figure 8.4 | Team Mean Performance Ratings (6 Managers; 0.0 to 4.0 Scale) | [Worked Model]</text>
+  <text x="40" y="58" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">Cross-manager calibration collapses rater-identity skew without imposing</text>
+  <text x="40" y="80" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">arbitrary zero-sum forced distribution quotas</text>
+  <line x1="40" y1="96" x2="920" y2="96" stroke="#202020" stroke-width="1.5"/>
+
+  <!-- Legend -->
+  <rect x="40" y="110" width="13" height="11" fill="#C62828"/>
+  <text x="58" y="120" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">Skewed Outlier (&gt; +/-0.5 from PL)</text>
+  <rect x="268" y="110" width="13" height="11" fill="#B8B8B8"/>
+  <text x="286" y="120" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">Pre-Check Baseline</text>
+  <rect x="424" y="110" width="13" height="11" fill="#202020"/>
+  <text x="442" y="120" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">Post-Calibration Actual (AC)</text>
+  <line x1="630" y1="115" x2="652" y2="115" stroke="#202020" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="660" y="120" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#202020">PL 3.0 Proficient Benchmark</text>
+
+  <!-- Panel Titles -->
+  <text x="190" y="148" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#C62828">A. Pre-Calibration (Manager Lottery)</text>
+  <text x="580" y="148" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2E7D32">B. Post-Calibration (Evidence-Aligned)</text>
+
+  <!-- Panel A Grid (0.0 = 190, 4.0 = 510; 80px per 1.0) -->
+  <line x1="190" y1="160" x2="190" y2="424" stroke="#202020" stroke-width="1.5"/>
+  <line x1="270" y1="160" x2="270" y2="424" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="350" y1="160" x2="350" y2="424" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="510" y1="160" x2="510" y2="424" stroke="#EEEEEE" stroke-width="1"/>
+
+  <!-- Panel B Grid (0.0 = 580, 4.0 = 900; 80px per 1.0) -->
+  <line x1="580" y1="160" x2="580" y2="424" stroke="#202020" stroke-width="1.5"/>
+  <line x1="660" y1="160" x2="660" y2="424" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="740" y1="160" x2="740" y2="424" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="900" y1="160" x2="900" y2="424" stroke="#EEEEEE" stroke-width="1"/>
+
+  <!-- Manager A: Product (Pre 2.2 harsh -> Post 2.9) -->
+  <text x="40" y="182" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">Mgr A: Product</text>
+  <text x="40" y="196" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#C62828">Severe rater</text>
+  <rect x="190" y="170" width="176" height="24" fill="#C62828"/>
+  <text x="373" y="187" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#C62828">2.2 (-0.8)</text>
+  <rect x="580" y="170" width="232" height="24" fill="#202020"/>
+  <rect x="824" y="172" width="66" height="20" fill="#FFFFFF"/>
+  <text x="828" y="187" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#2E7D32">2.9 (+0.7)</text>
+
+  <!-- Manager B: Operations (Pre 3.0 -> Post 3.0) -->
+  <text x="40" y="226" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">Mgr B: Operations</text>
+  <text x="40" y="240" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Aligned rater</text>
+  <rect x="190" y="214" width="240" height="24" fill="#B8B8B8"/>
+  <text x="437" y="231" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#444444">3.0</text>
+  <rect x="580" y="214" width="240" height="24" fill="#202020"/>
+  <text x="826" y="231" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#444444">3.0 (0.0)</text>
+
+  <!-- Manager C: Analytics (Pre 3.8 lenient -> Post 3.1) -->
+  <text x="40" y="270" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">Mgr C: Analytics</text>
+  <text x="40" y="284" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#C62828">Lenient rater</text>
+  <rect x="190" y="258" width="304" height="24" fill="#C62828"/>
+  <text x="486" y="275" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3.8 (+0.8)</text>
+  <rect x="580" y="258" width="248" height="24" fill="#202020"/>
+  <text x="834" y="275" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#2E7D32">3.1 (-0.7)</text>
+
+  <!-- Manager D: Engineering (Pre 3.1 -> Post 3.1) -->
+  <text x="40" y="314" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">Mgr D: Engineering</text>
+  <text x="40" y="328" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Aligned rater</text>
+  <rect x="190" y="302" width="248" height="24" fill="#B8B8B8"/>
+  <text x="445" y="319" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#444444">3.1</text>
+  <rect x="580" y="302" width="248" height="24" fill="#202020"/>
+  <text x="834" y="319" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#444444">3.1 (0.0)</text>
+
+  <!-- Manager E: Finance (Pre 2.4 harsh -> Post 3.0) -->
+  <text x="40" y="358" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">Mgr E: Finance</text>
+  <text x="40" y="372" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#C62828">Severe rater</text>
+  <rect x="190" y="346" width="192" height="24" fill="#C62828"/>
+  <text x="389" y="363" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#C62828">2.4 (-0.6)</text>
+  <rect x="580" y="346" width="240" height="24" fill="#202020"/>
+  <text x="826" y="363" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#2E7D32">3.0 (+0.6)</text>
+
+  <!-- Manager F: Customer Ops (Pre 3.7 lenient -> Post 3.2 genuine strong team) -->
+  <text x="40" y="402" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#202020">Mgr F: Customer Ops</text>
+  <text x="40" y="416" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#1565C0">Lenient + high output</text>
+  <rect x="190" y="390" width="296" height="24" fill="#C62828"/>
+  <text x="478" y="407" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3.7 (+0.7)</text>
+  <rect x="580" y="390" width="256" height="24" fill="#202020"/>
+  <text x="842" y="407" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1565C0">3.2 (-0.5)</text>
+
+  <!-- PL 3.0 Benchmark Reference Lines (drawn on top for clarity) -->
+  <line x1="430" y1="160" x2="430" y2="424" stroke="#202020" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="820" y1="160" x2="820" y2="424" stroke="#202020" stroke-width="2" stroke-dasharray="4,3"/>
+
+  <!-- X-Axis Ticks Panel A -->
+  <text x="190" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">0.0</text>
+  <text x="270" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">1.0</text>
+  <text x="350" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">2.0</text>
+  <text x="430" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#202020">3.0 (PL)</text>
+  <text x="510" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">4.0</text>
+
+  <!-- X-Axis Ticks Panel B -->
+  <text x="580" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">0.0</text>
+  <text x="660" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">1.0</text>
+  <text x="740" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">2.0</text>
+  <text x="820" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#202020">3.0 (PL)</text>
+  <text x="900" y="442" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">4.0</text>
+
+  <!-- Summary KPI Strip -->
+  <rect x="40" y="466" width="880" height="82" fill="#F5F5F5"/>
+  <rect x="40" y="466" width="5" height="82" fill="#2E7D32"/>
+
+  <!-- KPI 1 -->
+  <text x="62" y="488" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#555555">PRE-CALIBRATION SPREAD</text>
+  <text x="62" y="512" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#C62828">1.60 pts (2.2 to 3.8)</text>
+  <text x="62" y="534" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#444444">Promotion odds depend on manager luck</text>
+
+  <!-- Vertical Divider -->
+  <line x1="336" y1="478" x2="336" y2="536" stroke="#D8D8D8" stroke-width="1"/>
+
+  <!-- KPI 2 -->
+  <text x="356" y="488" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#555555">POST-CALIBRATION SPREAD</text>
+  <text x="356" y="512" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#2E7D32">0.30 pts (2.9 to 3.2)</text>
+  <text x="356" y="534" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#444444">-81% inter-rater skew across 6 teams</text>
+
+  <!-- Vertical Divider -->
+  <line x1="620" y1="478" x2="620" y2="536" stroke="#D8D8D8" stroke-width="1"/>
+
+  <!-- KPI 3 -->
+  <text x="640" y="488" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#555555">NO FORCED BELL CURVE</text>
+  <text x="640" y="512" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#1565C0">Evidence Sets Final Scores</text>
+  <text x="640" y="534" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#444444">Mgr F keeps 3.2 with verified artifacts</text>
+
+  <!-- Footer -->
+  <text x="40" y="580" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#666666">Source: [Worked Model] grounded in Scullen, Mount, &amp; Goff (2000) and Kahneman, Sibony, &amp; Sunstein (2021). Zero-baseline 0.0-4.0 scale.</text>
+</svg>

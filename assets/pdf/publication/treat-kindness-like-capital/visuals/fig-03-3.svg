@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <defs>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#202020"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#C62828"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1565C0"/>
+    </marker>
+  </defs>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="40" y="32" font-size="13" fill="#555555">Figure 3.3 | Four-Layer Organizational Diagnosis Tree (Sequential Triage) | [Conceptual]</text>
+    <text x="40" y="58" font-size="18" font-weight="700" fill="#111111">The 4-Layer Diagnosis Tree routes every workplace gap to the</text>
+    <text x="40" y="80" font-size="18" font-weight="700" fill="#111111">minimum effective systemic or learning intervention</text>
+    <line x1="40" y1="96" x2="920" y2="96" stroke="#202020" stroke-width="1.5"/>
+
+    <rect x="40" y="110" width="880" height="34" fill="#F5F5F5" stroke="#202020" stroke-width="1.5"/>
+    <text x="480" y="132" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">OBSERVED WORKPLACE GAP: Recurring Errors, Burnout, Slow Delivery, or Regrettable Attrition</text>
+
+    <line x1="245" y1="144" x2="245" y2="164" stroke="#202020" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+
+    <rect x="40" y="168" width="410" height="72" fill="#FFFFFF" stroke="#202020" stroke-width="1.8"/>
+    <rect x="40" y="168" width="46" height="72" fill="#202020"/>
+    <text x="63" y="209" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">L1</text>
+    <text x="100" y="190" font-size="13.5" font-weight="700" fill="#111111">Environment &amp; Capacity</text>
+    <text x="100" y="210" font-size="12" fill="#333333">Can a skilled worker succeed with current</text>
+    <text x="100" y="227" font-size="12" fill="#333333">workload, tools, and cross-team handoffs?</text>
+
+    <line x1="450" y1="204" x2="528" y2="204" stroke="#C62828" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+    <text x="488" y="196" font-size="11.5" font-weight="700" fill="#C62828" text-anchor="middle">NO</text>
+
+    <rect x="534" y="168" width="386" height="72" fill="#F5F5F5" stroke="#202020" stroke-width="1"/>
+    <rect x="534" y="168" width="6" height="72" fill="#2E7D32"/>
+    <text x="554" y="190" font-size="12.5" font-weight="700" fill="#2E7D32">FIX SYSTEMS FIRST (Chapter 6)</text>
+    <text x="554" y="210" font-size="12" fill="#333333">Cap unsustainable workloads, reconcile SOPs,</text>
+    <text x="554" y="227" font-size="12" fill="#333333">and remove tool and handoff bottlenecks.</text>
+
+    <line x1="245" y1="240" x2="245" y2="264" stroke="#202020" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+    <text x="258" y="256" font-size="11.5" font-weight="700" fill="#202020">YES</text>
+
+    <rect x="40" y="268" width="410" height="72" fill="#FFFFFF" stroke="#202020" stroke-width="1.8"/>
+    <rect x="40" y="268" width="46" height="72" fill="#202020"/>
+    <text x="63" y="309" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">L2</text>
+    <text x="100" y="290" font-size="13.5" font-weight="700" fill="#111111">Clarity &amp; Observable Standards</text>
+    <text x="100" y="310" font-size="12" fill="#333333">Are priorities, decision rights, and "good"</text>
+    <text x="100" y="327" font-size="12" fill="#333333">output standards explicit and shared?</text>
+
+    <line x1="450" y1="304" x2="528" y2="304" stroke="#C62828" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+    <text x="488" y="296" font-size="11.5" font-weight="700" fill="#C62828" text-anchor="middle">NO</text>
+
+    <rect x="534" y="268" width="386" height="72" fill="#F5F5F5" stroke="#202020" stroke-width="1"/>
+    <rect x="534" y="268" width="6" height="72" fill="#2E7D32"/>
+    <text x="554" y="290" font-size="12.5" font-weight="700" fill="#2E7D32">FIX CLARITY &amp; RUBRICS (Chapter 8)</text>
+    <text x="554" y="310" font-size="12" fill="#333333">Publish behavioral standards, clarify decision</text>
+    <text x="554" y="327" font-size="12" fill="#333333">rights, and prune conflicting priorities.</text>
+
+    <line x1="245" y1="340" x2="245" y2="364" stroke="#202020" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+    <text x="258" y="356" font-size="11.5" font-weight="700" fill="#202020">YES</text>
+
+    <rect x="40" y="368" width="410" height="72" fill="#FFFFFF" stroke="#202020" stroke-width="1.8"/>
+    <rect x="40" y="368" width="46" height="72" fill="#202020"/>
+    <text x="63" y="409" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">L3</text>
+    <text x="100" y="390" font-size="13.5" font-weight="700" fill="#111111">Incentives &amp; Psychological Safety</text>
+    <text x="100" y="410" font-size="12" fill="#333333">Do KPIs and manager norms reward desired</text>
+    <text x="100" y="427" font-size="12" fill="#333333">behavior and protect honest risk reporting?</text>
+
+    <line x1="450" y1="404" x2="528" y2="404" stroke="#C62828" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+    <text x="488" y="396" font-size="11.5" font-weight="700" fill="#C62828" text-anchor="middle">NO</text>
+
+    <rect x="534" y="368" width="386" height="72" fill="#F5F5F5" stroke="#202020" stroke-width="1"/>
+    <rect x="534" y="368" width="6" height="72" fill="#2E7D32"/>
+    <text x="554" y="390" font-size="12.5" font-weight="700" fill="#2E7D32">FIX INCENTIVES &amp; SAFETY (Chapter 10)</text>
+    <text x="554" y="410" font-size="12" fill="#333333">Realign perverse KPIs, train managers on safe</text>
+    <text x="554" y="427" font-size="12" fill="#333333">error reporting, and stop rewarding shortcuts.</text>
+
+    <line x1="245" y1="440" x2="245" y2="464" stroke="#202020" stroke-width="1.8" marker-end="url(#arrow-dark)"/>
+    <text x="258" y="456" font-size="11.5" font-weight="700" fill="#202020">YES</text>
+
+    <rect x="40" y="468" width="410" height="76" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+    <rect x="40" y="468" width="46" height="76" fill="#1565C0"/>
+    <text x="63" y="511" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">L4</text>
+    <text x="100" y="490" font-size="13.5" font-weight="700" fill="#1565C0">Capability (Mager &amp; Pipe Binary Test)</text>
+    <text x="100" y="510" font-size="12" fill="#333333">With clear tools and safety, could they do it</text>
+    <text x="100" y="527" font-size="12" fill="#333333">accurately if their livelihood depended on it?</text>
+
+    <line x1="450" y1="506" x2="528" y2="506" stroke="#1565C0" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+    <text x="488" y="498" font-size="11" font-weight="700" fill="#1565C0" text-anchor="middle">NO (Skill)</text>
+
+    <rect x="534" y="468" width="386" height="76" fill="#F5F5F5" stroke="#1565C0" stroke-width="1.5"/>
+    <rect x="534" y="468" width="6" height="76" fill="#1565C0"/>
+    <text x="554" y="490" font-size="12.5" font-weight="700" fill="#1565C0">BUILD CAPABILITY (Chapter 7)</text>
+    <text x="554" y="510" font-size="12" fill="#333333">Deploy competency-based OJT, active practice,</text>
+    <text x="554" y="527" font-size="12" fill="#333333">and coaching. (If YES, re-audit Layers 1 to 3.)</text>
+
+    <text x="40" y="580" font-size="11" fill="#666666">Source: Gilbert (1978), Rummler &amp; Brache (1995), Mager &amp; Pipe (1997), Edmondson (1999), Salas (2012). Execute sequentially.</text>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="13" fill="#555555">Figure 4.1 | ITN Portfolio Prioritization Matrix (Scores 1 to 5; Bubble Area = Affected n) | [Worked Model]</text>
+  <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">The ITN Portfolio Matrix pinpoints high-importance, tractable, neglected harms</text>
+  <text x="40" y="78" font-size="18" font-weight="700" fill="#111111">for immediate funding ahead of over-crowded corporate perks</text>
+  <line x1="40" y1="92" x2="920" y2="92" stroke="#202020" stroke-width="1.5"/>
+
+  <circle cx="52" cy="112" r="6" fill="#2E7D32"/>
+  <text x="64" y="116" font-size="12" fill="#202020">Highly Neglected (N = 4-5)</text>
+  <circle cx="242" cy="112" r="6" fill="#202020"/>
+  <text x="254" y="116" font-size="12" fill="#202020">Moderately Addressed (N = 3)</text>
+  <circle cx="456" cy="112" r="6" fill="#B8B8B8"/>
+  <text x="468" y="116" font-size="12" fill="#202020">Over-Crowded Perk (N = 1-2)</text>
+  <text x="920" y="116" font-size="11.5" fill="#555555" text-anchor="end">Co-located integer scores slightly jittered</text>
+
+  <rect x="585" y="128" width="285" height="132.5" fill="#F5F5F5" stroke="#2E7D32" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="864" y="141" font-size="10.5" font-weight="700" fill="#2E7D32" text-anchor="end">PRIORITY ACTION ZONE</text>
+  <text x="864" y="152" font-size="9.5" font-weight="600" fill="#2E7D32" text-anchor="end">(I &gt;= 3.5, T &gt;= 3.5)</text>
+
+  <line x1="110" y1="148" x2="870" y2="148" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="110" y1="223" x2="870" y2="223" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="110" y1="298" x2="870" y2="298" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="110" y1="373" x2="870" y2="373" stroke="#E6E6E6" stroke-width="1"/>
+
+  <line x1="300" y1="128" x2="300" y2="448" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="490" y1="128" x2="490" y2="448" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="680" y1="128" x2="680" y2="448" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="870" y1="128" x2="870" y2="448" stroke="#E6E6E6" stroke-width="1"/>
+
+  <line x1="585" y1="128" x2="585" y2="448" stroke="#202020" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <line x1="110" y1="260.5" x2="870" y2="260.5" stroke="#202020" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="580" y="314" font-size="11" fill="#1565C0" font-weight="600" text-anchor="end">Threshold T = 3.5</text>
+  <text x="116" y="255" font-size="11" fill="#1565C0" font-weight="600">Threshold I = 3.5</text>
+
+  <line x1="110" y1="128" x2="110" y2="448" stroke="#202020" stroke-width="1.5"/>
+  <line x1="110" y1="448" x2="870" y2="448" stroke="#202020" stroke-width="1.5"/>
+
+  <text x="100" y="152" font-size="12" fill="#444444" text-anchor="end">5.0</text>
+  <text x="100" y="227" font-size="12" fill="#444444" text-anchor="end">4.0</text>
+  <text x="100" y="302" font-size="12" fill="#444444" text-anchor="end">3.0</text>
+  <text x="100" y="377" font-size="12" fill="#444444" text-anchor="end">2.0</text>
+  <text x="100" y="452" font-size="12" fill="#444444" text-anchor="end">1.0</text>
+
+  <text x="110" y="466" font-size="12" fill="#444444" text-anchor="middle">1.0</text>
+  <text x="300" y="466" font-size="12" fill="#444444" text-anchor="middle">2.0</text>
+  <text x="490" y="466" font-size="12" fill="#444444" text-anchor="middle">3.0</text>
+  <text x="680" y="466" font-size="12" fill="#444444" text-anchor="middle">4.0</text>
+  <text x="870" y="466" font-size="12" fill="#444444" text-anchor="middle">5.0</text>
+
+  <text x="490" y="488" font-size="13" font-weight="700" fill="#202020" text-anchor="middle">Tractability Score (Internal Solvability Within 1 to 4 Quarters, 1-5)</text>
+  <text x="58" y="290" font-size="13" font-weight="700" fill="#202020" text-anchor="middle" transform="rotate(-90 58 290)">Importance: Scale x Harm Depth (1-5)</text>
+
+  <circle cx="696" cy="158" r="22" fill="#2E7D32" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="723" y="168" font-size="11.5" font-weight="700" fill="#202020">Middle-Manager Squeeze</text>
+  <text x="723" y="182" font-size="10.5" fill="#2E7D32">I=5, T=4, N=5 | n=360</text>
+
+  <circle cx="664" cy="158" r="19" fill="#2E7D32" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="580" y="144" width="5" height="30" fill="#FFFFFF"/>
+  <rect x="585" y="144" width="6" height="30" fill="#F5F5F5"/>
+  <text x="640" y="156" font-size="11.5" font-weight="700" fill="#202020" text-anchor="end">Workload &amp; Job Control</text>
+  <text x="640" y="170" font-size="10.5" fill="#2E7D32" text-anchor="end">I=5, T=4, N=4 | n=240</text>
+
+  <circle cx="666" cy="223" r="18" fill="#2E7D32" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="580" y="208" width="5" height="30" fill="#FFFFFF"/>
+  <rect x="585" y="208" width="6" height="30" fill="#F5F5F5"/>
+  <text x="642" y="220" font-size="11.5" font-weight="700" fill="#202020" text-anchor="end">Workplace Loneliness</text>
+  <text x="642" y="234" font-size="10.5" fill="#2E7D32" text-anchor="end">I=4, T=4, N=5 | n=250</text>
+
+  <circle cx="694" cy="229" r="14" fill="#2E7D32" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="713" y="227" font-size="11.5" font-weight="700" fill="#202020">First-90-Day Onboarding</text>
+  <text x="713" y="241" font-size="10.5" fill="#2E7D32">I=4, T=4, N=4 | n=120</text>
+
+  <circle cx="490" cy="223" r="16" fill="#2E7D32" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="468" y="220" font-size="11.5" font-weight="700" fill="#202020" text-anchor="end">Contingent &amp; Gig Dignity</text>
+  <text x="468" y="234" font-size="10.5" fill="#2E7D32" text-anchor="end">I=4, T=3, N=5 | H2 structural</text>
+
+  <circle cx="132" cy="158" r="20" fill="#202020" fill-opacity="0.85" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="158" y="156" font-size="11.5" font-weight="700" fill="#202020">Macro Inflation Anxiety</text>
+  <text x="158" y="170" font-size="10.5" fill="#555555">I=5, T=1, N=3 | Low tractability</text>
+
+  <circle cx="490" cy="373" r="13" fill="#B8B8B8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="470" y="370" font-size="11.5" font-weight="600" fill="#555555" text-anchor="end">Generic Motivational Talks</text>
+  <text x="470" y="384" font-size="10.5" fill="#666666" text-anchor="end">I=2, T=3, N=2 | Fast decay</text>
+
+  <circle cx="680" cy="373" r="16" fill="#B8B8B8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="702" y="370" font-size="11.5" font-weight="600" fill="#555555">Annual Luxury Retreat</text>
+  <text x="702" y="384" font-size="10.5" fill="#666666">I=2, T=4, N=1 | High cost</text>
+
+  <circle cx="850" cy="432" r="16" fill="#B8B8B8" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="828" y="427" font-size="11.5" font-weight="600" fill="#555555" text-anchor="end">Standalone Wellness App</text>
+  <text x="828" y="441" font-size="10.5" fill="#C62828" text-anchor="end">I=1, T=5, N=1 | Null lift (Fleming, 2024)</text>
+
+  <text x="40" y="520" font-size="10.5" fill="#666666">Source: [Worked Model] (450-person firm) applying ITN (MacAskill, 2015), anchored in WHO/ILO (2022), Ozcelik &amp; Barsade (2018), and Fleming (2024).</text>
+</svg>

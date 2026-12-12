@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="13" fill="#555555">Figure 9.3 | Conservative ROTI Waterfall Bridge ($K, 12-Month Horizon) | [Worked Model]</text>
+  <text x="40" y="58" font-size="18" font-weight="700" fill="#111111">Conservative ROTI waterfall turns a $120K redesign into +$200K net return</text>
+  <line x1="40" y1="76" x2="920" y2="76" stroke="#202020" stroke-width="1.5"/>
+
+  <rect x="40" y="90" width="11" height="11" fill="#C62828"/>
+  <text x="56" y="100" font-size="11.5" fill="#555555">Full Outflows (Direct + Staff Time)</text>
+  <rect x="268" y="90" width="11" height="11" fill="#2E7D32"/>
+  <text x="284" y="100" font-size="11.5" fill="#555555">Verified Benefits (-25% Attribution Haircut)</text>
+  <rect x="556" y="90" width="11" height="11" fill="#202020"/>
+  <text x="572" y="100" font-size="11.5" fill="#555555">Subtotal / Net Return</text>
+
+  <line x1="88" y1="139" x2="730" y2="139" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="88" y1="179" x2="730" y2="179" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="88" y1="259" x2="730" y2="259" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="88" y1="419" x2="730" y2="419" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="88" y1="339" x2="730" y2="339" stroke="#202020" stroke-width="1.5"/>
+
+  <text x="80" y="143" font-size="11.5" fill="#555555" text-anchor="end">+$250K</text>
+  <text x="80" y="183" font-size="11.5" fill="#555555" text-anchor="end">+$200K</text>
+  <text x="80" y="263" font-size="11.5" fill="#555555" text-anchor="end">+$100K</text>
+  <text x="80" y="343" font-size="11.5" font-weight="700" fill="#202020" text-anchor="end">$0</text>
+  <text x="80" y="423" font-size="11.5" fill="#555555" text-anchor="end">-$100K</text>
+
+  <rect x="104" y="339" width="62" height="60" fill="#C62828"/>
+  <text x="135" y="416" font-size="12" font-weight="700" fill="#C62828" text-anchor="middle">-$75K</text>
+  <line x1="166" y1="399" x2="196" y2="399" stroke="#888888" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <rect x="196" y="399" width="62" height="36" fill="#C62828"/>
+  <text x="227" y="452" font-size="12" font-weight="700" fill="#C62828" text-anchor="middle">-$45K</text>
+  <line x1="258" y1="435" x2="288" y2="435" stroke="#888888" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <rect x="288" y="339" width="62" height="96" fill="#202020"/>
+  <text x="319" y="452" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">-$120K</text>
+  <line x1="350" y1="435" x2="380" y2="435" stroke="#888888" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <rect x="380" y="279" width="62" height="156" fill="#2E7D32"/>
+  <text x="411" y="270" font-size="12" font-weight="700" fill="#2E7D32" text-anchor="middle">+$195K</text>
+  <line x1="442" y1="279" x2="472" y2="279" stroke="#888888" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <rect x="472" y="211" width="62" height="68" fill="#2E7D32"/>
+  <text x="503" y="202" font-size="12" font-weight="700" fill="#2E7D32" text-anchor="middle">+$85K</text>
+  <line x1="534" y1="211" x2="564" y2="211" stroke="#888888" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <rect x="564" y="179" width="62" height="32" fill="#2E7D32"/>
+  <text x="595" y="170" font-size="12" font-weight="700" fill="#2E7D32" text-anchor="middle">+$40K</text>
+  <line x1="626" y1="179" x2="656" y2="179" stroke="#888888" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <rect x="656" y="179" width="62" height="160" fill="#202020"/>
+  <text x="687" y="168" font-size="13" font-weight="700" fill="#202020" text-anchor="middle">+$200K</text>
+  <rect x="647" y="132" width="80" height="22" rx="3" fill="#2E7D32"/>
+  <text x="687" y="147" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">+167% ROTI</text>
+
+  <line x1="762" y1="133" x2="762" y2="251" stroke="#1565C0" stroke-width="2.5"/>
+  <line x1="752" y1="133" x2="772" y2="133" stroke="#1565C0" stroke-width="2.5"/>
+  <line x1="752" y1="251" x2="772" y2="251" stroke="#1565C0" stroke-width="2.5"/>
+  <circle cx="762" cy="133" r="4" fill="#1565C0"/>
+  <circle cx="762" cy="179" r="5" fill="#202020"/>
+  <circle cx="762" cy="251" r="4" fill="#1565C0"/>
+
+  <text x="780" y="121" font-size="11" font-weight="700" fill="#1565C0">SENSITIVITY BAND</text>
+  <text x="780" y="137" font-size="11.5" fill="#1565C0">High: +215% (+$258K)</text>
+  <text x="780" y="183" font-size="12" font-weight="700" fill="#202020">Base: +167% (+$200K)</text>
+  <text x="780" y="255" font-size="11.5" fill="#1565C0">Low: +92% (+$110K)</text>
+
+  <rect x="742" y="346" width="178" height="114" rx="3" fill="#F5F5F5" stroke="#DCDCDC" stroke-width="1"/>
+  <rect x="742" y="346" width="4" height="114" fill="#202020"/>
+  <text x="754" y="366" font-size="11.5" font-weight="700" fill="#202020">CFO AUDIT DISCIPLINE</text>
+  <text x="754" y="385" font-size="11" fill="#444444">• 25% attribution haircut</text>
+  <text x="754" y="402" font-size="11" fill="#444444">• Full staff time expensed</text>
+  <text x="754" y="419" font-size="11" fill="#444444">• 12-mo cash window only</text>
+  <text x="754" y="436" font-size="11" fill="#444444">• Scale hurdle: &gt;= +50%</text>
+  <text x="754" y="452" font-size="11" font-weight="600" fill="#2E7D32">• Low case clears hurdle</text>
+
+  <text x="135" y="484" font-size="11.5" font-weight="600" fill="#202020" text-anchor="middle">Direct</text>
+  <text x="135" y="499" font-size="11.5" fill="#555555" text-anchor="middle">Cost</text>
+
+  <text x="227" y="484" font-size="11.5" font-weight="600" fill="#202020" text-anchor="middle">Staff Time</text>
+  <text x="227" y="499" font-size="11.5" fill="#555555" text-anchor="middle">Cost</text>
+
+  <text x="319" y="484" font-size="11.5" font-weight="700" fill="#202020" text-anchor="middle">Total</text>
+  <text x="319" y="499" font-size="11.5" font-weight="700" fill="#202020" text-anchor="middle">Invested</text>
+
+  <text x="411" y="484" font-size="11.5" font-weight="600" fill="#202020" text-anchor="middle">Turnover</text>
+  <text x="411" y="499" font-size="11.5" fill="#555555" text-anchor="middle">Saved</text>
+
+  <text x="503" y="484" font-size="11.5" font-weight="600" fill="#202020" text-anchor="middle">Error</text>
+  <text x="503" y="499" font-size="11.5" fill="#555555" text-anchor="middle">Reduction</text>
+
+  <text x="595" y="484" font-size="11.5" font-weight="600" fill="#202020" text-anchor="middle">Absenteeism</text>
+  <text x="595" y="499" font-size="11.5" fill="#555555" text-anchor="middle">Saved</text>
+
+  <text x="687" y="484" font-size="11.5" font-weight="700" fill="#202020" text-anchor="middle">Net</text>
+  <text x="687" y="499" font-size="11.5" font-weight="700" fill="#202020" text-anchor="middle">Return</text>
+
+  <line x1="40" y1="546" x2="920" y2="546" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="40" y="572" font-size="10.5" fill="#666666">Source: [Worked Model] ($120K Manager + Workload Redesign; 300-person unit) applying Phillips (2003) conservative ROTI &amp; full-cost rules.</text>
+</svg>

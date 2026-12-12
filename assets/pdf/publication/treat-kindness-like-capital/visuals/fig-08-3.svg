@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="32" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">Figure 8.3 | Feedback Architecture: Clarity vs. Psychological Safety | [Conceptual: E3.3, E8.2]</text>
+  <text x="40" y="58" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">Evidence-based kindness operates in the High-Clarity, High-Care quadrant,</text>
+  <text x="40" y="80" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">rejecting both ruinous softness and brutal office politics</text>
+  <line x1="40" y1="96" x2="920" y2="96" stroke="#202020" stroke-width="1.5"/>
+
+  <!-- Y-Axis Label & Scale -->
+  <text x="44" y="290" text-anchor="middle" transform="rotate(-90 44 290)" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020">GENUINE CARE &amp; PSYCHOLOGICAL SAFETY</text>
+  <line x1="100" y1="458" x2="100" y2="122" stroke="#202020" stroke-width="1.5"/>
+  <polygon points="100,114 95,125 105,125" fill="#202020"/>
+  <text x="86" y="132" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#555555">High</text>
+  <text x="86" y="454" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#555555">Low</text>
+
+  <!-- X-Axis Label & Scale -->
+  <line x1="118" y1="472" x2="906" y2="472" stroke="#202020" stroke-width="1.5"/>
+  <polygon points="914,472 903,467 903,477" fill="#202020"/>
+  <text x="122" y="492" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#555555">Low</text>
+  <text x="515" y="495" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020">EVIDENCE CLARITY &amp; BEHAVIORAL STANDARDS</text>
+  <text x="908" y="492" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#555555">High</text>
+
+  <!-- Center Crosshair Dividers -->
+  <line x1="515" y1="118" x2="515" y2="462" stroke="#CCCCCC" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="120" y1="290" x2="910" y2="290" stroke="#CCCCCC" stroke-width="1" stroke-dasharray="4,4"/>
+
+  <!-- Quadrant 1: Top-Left (Ruinous Softness) -->
+  <rect x="126" y="122" width="378" height="158" fill="#F5F5F5" stroke="#DCDCDC" stroke-width="1"/>
+  <rect x="126" y="122" width="5" height="158" fill="#C62828"/>
+  <text x="146" y="148" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#C62828">RUINOUS SOFTNESS</text>
+  <text x="146" y="166" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#555555">High Apparent Warmth, Low Evidence Clarity</text>
+  <text x="146" y="194" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Inflates ratings to preserve manager comfort</text>
+  <text x="146" y="218" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Hides career-stalling gaps until sudden layoffs</text>
+  <text x="146" y="242" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Disengages strong performers who see low bars</text>
+  <text x="146" y="266" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C62828">Outcome: Warm-glow illusion &amp; delayed harm</text>
+
+  <!-- Quadrant 2: Top-Right (Kindness With Standards - TARGET) -->
+  <rect x="526" y="122" width="378" height="158" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2.5"/>
+  <rect x="526" y="122" width="378" height="28" fill="#2E7D32"/>
+  <text x="542" y="141" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">KINDNESS WITH STANDARDS (TARGET)</text>
+  <text x="542" y="170" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#2E7D32">High Behavioral Clarity + High Psychological Safety</text>
+  <text x="542" y="196" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Anchors feedback in Day-1 observable rubrics</text>
+  <text x="542" y="220" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Separates biweekly coaching from pay verdicts</text>
+  <text x="542" y="244" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Pairs candid critique with system-barrier removal</text>
+  <text x="542" y="268" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2E7D32">Outcome: Fast skill growth &amp; durable high trust</text>
+
+  <!-- Quadrant 3: Bottom-Left (Passive Neglect) -->
+  <rect x="126" y="300" width="378" height="158" fill="#FFFFFF" stroke="#B8B8B8" stroke-width="1.5"/>
+  <text x="146" y="326" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#555555">PASSIVE NEGLECT</text>
+  <text x="146" y="344" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#666666">Low Clarity, Low Care</text>
+  <text x="146" y="372" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#333333">- Vague goals with generic year-end check-ins</text>
+  <text x="146" y="396" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#333333">- Role ambiguity breeds silent anxiety &amp; drift</text>
+  <text x="146" y="420" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#333333">- Neither developmental support nor accountability</text>
+  <text x="146" y="444" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#666666">Outcome: Quiet attrition &amp; chronic stagnation</text>
+
+  <!-- Quadrant 4: Bottom-Right (Brutal Politics) -->
+  <rect x="526" y="300" width="378" height="158" fill="#F5F5F5" stroke="#DCDCDC" stroke-width="1"/>
+  <rect x="526" y="300" width="5" height="158" fill="#C62828"/>
+  <text x="546" y="326" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="700" fill="#C62828">BRUTAL POLITICS</text>
+  <text x="546" y="344" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#555555">Harsh Pressure Without Psychological Safety</text>
+  <text x="546" y="372" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Imposes forced curves &amp; surprise year-end drops</text>
+  <text x="546" y="396" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Bundles pay threats with developmental feedback</text>
+  <text x="546" y="420" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">- Triggers defensive blame &amp; kills peer helping</text>
+  <text x="546" y="444" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C62828">Outcome: Fight-or-flight fear &amp; toxic turnover</text>
+
+  <!-- Footer -->
+  <text x="40" y="524" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Source: [Conceptual] grounded in Edmondson (1999) [E3.3], Moon et al. (2016) [E8.1], &amp; Scullen et al. (2000) [E8.2].</text>
+</svg>

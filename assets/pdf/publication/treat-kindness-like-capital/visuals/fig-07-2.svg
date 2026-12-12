@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="13" fill="#555555">Figure 7.2 | 4-Link Competency-to-Evidence Architecture | [Conceptual: E7.1, E7.2]</text>
+  <text x="40" y="58" font-size="18" font-weight="700" fill="#111111">Every learning hour must trace from a verified gap to observable job proof</text>
+  <line x1="40" y1="74" x2="920" y2="74" stroke="#202020" stroke-width="1.5"/>
+
+  <rect x="40" y="94" width="202" height="36" fill="#202020"/>
+  <text x="141" y="117" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1. VERIFIED GAP (TNA)</text>
+
+  <polygon points="247,112 257,106 257,118" fill="#202020" transform="rotate(180 252 112)"/>
+
+  <rect x="264" y="94" width="202" height="36" fill="#202020"/>
+  <text x="365" y="117" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2. JOB COMPETENCY</text>
+
+  <polygon points="471,112 481,106 481,118" fill="#202020" transform="rotate(180 476 112)"/>
+
+  <rect x="488" y="94" width="202" height="36" fill="#202020"/>
+  <text x="589" y="117" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3. OJT PRACTICE TASK</text>
+
+  <polygon points="695,112 705,106 705,118" fill="#2E7D32" transform="rotate(180 700 112)"/>
+
+  <rect x="712" y="94" width="208" height="36" fill="#2E7D32"/>
+  <text x="816" y="117" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4. EVIDENCE RUBRIC</text>
+
+  <text x="40" y="150" font-size="11.5" font-weight="700" fill="#555555">DESIGN RULE (REQUIRED BEFORE SCHEDULING ANY LEARNING SESSION)</text>
+
+  <rect x="40" y="160" width="202" height="112" fill="#F5F5F5" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="52" y="182" font-size="12" font-weight="700" fill="#202020">Confirm True Skill Deficit</text>
+  <text x="52" y="202" font-size="11.5" fill="#333333">Rule out broken tools, unclear</text>
+  <text x="52" y="218" font-size="11.5" fill="#333333">incentives, or excess workload</text>
+  <text x="52" y="234" font-size="11.5" fill="#333333">(Ch. 3 BEM) before designing</text>
+  <text x="52" y="250" font-size="11.5" fill="#333333">a single hour of training.</text>
+
+  <rect x="264" y="160" width="202" height="112" fill="#F5F5F5" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="276" y="182" font-size="12" font-weight="700" fill="#202020">Specify Observable Action</text>
+  <text x="276" y="202" font-size="11.5" fill="#333333">State what the learner will DO</text>
+  <text x="276" y="218" font-size="11.5" fill="#333333">differently back at work. Ban</text>
+  <text x="276" y="234" font-size="11.5" fill="#333333">vague verbs like "understand"</text>
+  <text x="276" y="250" font-size="11.5" fill="#333333">or "appreciate" in objectives.</text>
+
+  <rect x="488" y="160" width="202" height="112" fill="#F5F5F5" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="500" y="182" font-size="12" font-weight="700" fill="#202020">Embed Real Work Inside</text>
+  <text x="500" y="202" font-size="11.5" fill="#333333">Replace passive slides with a</text>
+  <text x="500" y="218" font-size="11.5" fill="#333333">live job deliverable, protected</text>
+  <text x="500" y="234" font-size="11.5" fill="#333333">practice time, and structured</text>
+  <text x="500" y="250" font-size="11.5" fill="#333333">supervisor feedback loops.</text>
+
+  <rect x="712" y="160" width="208" height="112" fill="#F5F5F5" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="724" y="182" font-size="12" font-weight="700" fill="#2E7D32">Verify Independent Proof</text>
+  <text x="724" y="202" font-size="11.5" fill="#333333">Score real work artifacts on an</text>
+  <text x="724" y="218" font-size="11.5" fill="#333333">anchored 1 to 4 rubric using</text>
+  <text x="724" y="234" font-size="11.5" fill="#333333">independent reviewers, never</text>
+  <text x="724" y="250" font-size="11.5" fill="#333333">trivia quizzes or smile sheets.</text>
+
+  <text x="40" y="298" font-size="11.5" font-weight="700" fill="#1565C0">WORKED EXAMPLE: FIRST-TIME TEAM LEADS (STAKEHOLDER CLARITY &amp; HANDOFFS)</text>
+
+  <rect x="40" y="308" width="202" height="114" fill="#FFFFFF" stroke="#202020" stroke-width="1.2"/>
+  <rect x="40" y="308" width="4" height="114" fill="#1565C0"/>
+  <text x="54" y="330" font-size="12" font-weight="700" fill="#202020">Diagnosed Bottleneck</text>
+  <text x="54" y="350" font-size="11.5" fill="#333333">Cross-team handoffs stall;</text>
+  <text x="54" y="366" font-size="11.5" fill="#333333">TNA audit finds 4 of 10 project</text>
+  <text x="54" y="382" font-size="11.5" fill="#333333">briefs omit scope, owner, or</text>
+  <text x="54" y="398" font-size="11.5" fill="#333333">decision SLA before kickoff.</text>
+
+  <rect x="264" y="308" width="202" height="114" fill="#FFFFFF" stroke="#202020" stroke-width="1.2"/>
+  <rect x="264" y="308" width="4" height="114" fill="#1565C0"/>
+  <text x="278" y="330" font-size="12" font-weight="700" fill="#202020">Target Behavior</text>
+  <text x="278" y="350" font-size="11.5" fill="#333333">Lead writes a 1-page kickoff</text>
+  <text x="278" y="366" font-size="11.5" fill="#333333">brief naming single owner,</text>
+  <text x="278" y="382" font-size="11.5" fill="#333333">explicit risks, and sign-off</text>
+  <text x="278" y="398" font-size="11.5" fill="#333333">dates 48 hours pre-launch.</text>
+
+  <rect x="488" y="308" width="202" height="114" fill="#FFFFFF" stroke="#202020" stroke-width="1.2"/>
+  <rect x="488" y="308" width="4" height="114" fill="#1565C0"/>
+  <text x="502" y="330" font-size="12" font-weight="700" fill="#202020">Live OJT Deliverable</text>
+  <text x="502" y="350" font-size="11.5" fill="#333333">Draft 2 briefs for real Q2</text>
+  <text x="502" y="366" font-size="11.5" fill="#333333">projects inside working hours;</text>
+  <text x="502" y="382" font-size="11.5" fill="#333333">complete 15-min peer critique</text>
+  <text x="502" y="398" font-size="11.5" fill="#333333">and 1 supervisor walkthrough.</text>
+
+  <rect x="712" y="308" width="208" height="114" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+  <rect x="712" y="308" width="4" height="114" fill="#2E7D32"/>
+  <text x="726" y="330" font-size="12" font-weight="700" fill="#2E7D32">Anchored Proof Gate</text>
+  <text x="726" y="350" font-size="11.5" fill="#333333">Independent rater scores both</text>
+  <text x="726" y="366" font-size="11.5" fill="#333333">live briefs at Level 3+ of 4;</text>
+  <text x="726" y="382" font-size="11.5" fill="#333333">handoff rework tickets tracked</text>
+  <text x="726" y="398" font-size="11.5" fill="#333333">at Day 30 and Day 60 post-OJT.</text>
+
+  <rect x="40" y="440" width="880" height="48" fill="#F5F5F5"/>
+  <rect x="40" y="440" width="6" height="48" fill="#C62828"/>
+  <text x="58" y="460" font-size="11.5" fill="#202020"><tspan font-weight="700" fill="#C62828">THE SEAT-TIME FAILURE MODE: </tspan>Launching Link 2 without Link 1 (TNA) or Links 3 and 4 (OJT + Rubric) wastes employee hours</text>
+  <text x="58" y="478" font-size="11.5" fill="#333333">and forces staff to catch up on untouched daily work at night, converting well-intended training into hidden psychosocial strain.</text>
+
+  <line x1="40" y1="504" x2="920" y2="504" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="40" y="522" font-size="11" fill="#666666">Source: [Conceptual] from Salas et al. (2012), PSPI [E7.2], Blume et al. (2010) [E7.1], &amp; Gilbert (1978). Example is illustrative.</text>
+</svg>

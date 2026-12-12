@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="fig01-1-title fig01-1-desc">
+  <title id="fig01-1-title">Figure 1.1: Individual wellness perks yielded no reliable wellbeing gain across 46,336 UK workers</title>
+  <desc id="fig01-1-desc">Directional synthesis of Fleming (2024) propensity-matched findings across 46,336 UK workers in 233 organizations showing null wellbeing effects for individual coping perks and a selection-caveated positive association only for volunteering.</desc>
+
+  <!-- Clean White Canvas -->
+  <rect width="960" height="600" fill="#FFFFFF"/>
+
+  <!-- Header Block -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="40" y="30" font-size="13" fill="#555555">Figure 1.1 | Individual Wellness Perks (233 UK Firms, N = 46,336) | [Empirical: E1.1]</text>
+    <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">Across 46,336 UK workers, individual wellness perks yielded no reliable gain</text>
+    <line x1="40" y1="74" x2="920" y2="74" stroke="#202020" stroke-width="1.5"/>
+
+    <!-- Column Headers -->
+    <text x="40" y="102" font-size="12" font-weight="700" fill="#202020">Intervention Evaluated</text>
+    <text x="275" y="102" font-size="11" font-weight="600" fill="#C62828" text-anchor="middle">Negative Signal</text>
+    <text x="370" y="102" font-size="11" font-weight="700" fill="#202020" text-anchor="middle">0.0 (No Lift)</text>
+    <text x="465" y="102" font-size="11" font-weight="600" fill="#2E7D32" text-anchor="middle">Positive Signal</text>
+    <text x="512" y="102" font-size="12" font-weight="700" fill="#202020">Empirical Status</text>
+
+    <!-- Null Zone Shading & Zero Baseline -->
+    <rect x="330" y="114" width="80" height="356" fill="#F5F5F5"/>
+    <line x1="245" y1="114" x2="495" y2="114" stroke="#DCDCDC" stroke-width="1"/>
+    <line x1="245" y1="470" x2="495" y2="470" stroke="#DCDCDC" stroke-width="1"/>
+    <line x1="370" y1="114" x2="370" y2="470" stroke="#202020" stroke-width="2"/>
+
+    <!-- Row 1: Mindfulness Classes -->
+    <line x1="245" y1="140" x2="495" y2="140" stroke="#EFEFEF" stroke-width="1"/>
+    <text x="40" y="144" font-size="13" fill="#202020">Mindfulness Classes</text>
+    <rect x="344" y="134" width="52" height="12" rx="2" fill="#B8B8B8"/>
+    <circle cx="370" cy="140" r="4.5" fill="#202020"/>
+    <text x="512" y="144" font-size="11.5" fill="#555555">Null (no reliable lift)</text>
+
+    <!-- Row 2: Resilience & Stress Training -->
+    <line x1="245" y1="180" x2="495" y2="180" stroke="#EFEFEF" stroke-width="1"/>
+    <text x="40" y="184" font-size="13" fill="#202020">Resilience &amp; Stress Training</text>
+    <rect x="318" y="174" width="64" height="12" rx="2" fill="#F5F5F5" stroke="#C62828" stroke-width="1.2"/>
+    <circle cx="350" cy="180" r="4.5" fill="#C62828"/>
+    <text x="512" y="184" font-size="11.5" font-weight="600" fill="#C62828">Null / slight negative</text>
+
+    <!-- Row 3: Wellbeing & Mental Apps -->
+    <line x1="245" y1="220" x2="495" y2="220" stroke="#EFEFEF" stroke-width="1"/>
+    <text x="40" y="224" font-size="13" fill="#202020">Wellbeing &amp; Mental Apps</text>
+    <rect x="346" y="214" width="48" height="12" rx="2" fill="#B8B8B8"/>
+    <circle cx="370" cy="220" r="4.5" fill="#202020"/>
+    <text x="512" y="224" font-size="11.5" fill="#555555">Null (no reliable lift)</text>
+
+    <!-- Row 4: Relaxation & Massage -->
+    <line x1="245" y1="260" x2="495" y2="260" stroke="#EFEFEF" stroke-width="1"/>
+    <text x="40" y="264" font-size="13" fill="#202020">Relaxation &amp; Massage</text>
+    <rect x="346" y="254" width="50" height="12" rx="2" fill="#B8B8B8"/>
+    <circle cx="371" cy="260" r="4.5" fill="#202020"/>
+    <text x="512" y="264" font-size="11.5" fill="#555555">Null (no reliable lift)</text>
+
+    <!-- Row 5: Sleep Programs -->
+    <line x1="245" y1="300" x2="495" y2="300" stroke="#EFEFEF" stroke-width="1"/>
+    <text x="40" y="304" font-size="13" fill="#202020">Sleep &amp; Recovery Programs</text>
+    <rect x="345" y="294" width="50" height="12" rx="2" fill="#B8B8B8"/>
+    <circle cx="370" cy="300" r="4.5" fill="#202020"/>
+    <text x="512" y="304" font-size="11.5" fill="#555555">Null (no reliable lift)</text>
+
+    <!-- Row 6: Time Management Training -->
+    <line x1="245" y1="340" x2="495" y2="340" stroke="#EFEFEF" stroke-width="1"/>
+    <text x="40" y="344" font-size="13" fill="#202020">Time Management Training</text>
+    <rect x="344" y="334" width="50" height="12" rx="2" fill="#B8B8B8"/>
+    <circle cx="369" cy="340" r="4.5" fill="#202020"/>
+    <text x="512" y="344" font-size="11.5" fill="#555555">Null (no reliable lift)</text>
+
+    <!-- Row 7: Financial Wellbeing Coaching -->
+    <line x1="245" y1="380" x2="495" y2="380" stroke="#EFEFEF" stroke-width="1"/>
+    <text x="40" y="384" font-size="13" fill="#202020">Financial Coaching</text>
+    <rect x="346" y="374" width="50" height="12" rx="2" fill="#B8B8B8"/>
+    <circle cx="371" cy="380" r="4.5" fill="#202020"/>
+    <text x="512" y="384" font-size="11.5" fill="#555555">Null (no reliable lift)</text>
+
+    <!-- Exception Divider -->
+    <line x1="40" y1="408" x2="668" y2="408" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="40" y="425" font-size="11" font-style="italic" fill="#555555">Sole Outward-Focused Exception</text>
+
+    <!-- Row 8: Volunteering / Charity Work -->
+    <line x1="245" y1="450" x2="495" y2="450" stroke="#EFEFEF" stroke-width="1"/>
+    <text x="40" y="454" font-size="13" font-weight="600" fill="#202020">Volunteering / Charity Work</text>
+    <rect x="394" y="444" width="66" height="12" rx="2" fill="#F5F5F5" stroke="#2E7D32" stroke-width="1.2"/>
+    <circle cx="427" cy="450" r="4.5" fill="#2E7D32"/>
+    <text x="512" y="454" font-size="11.5" font-weight="600" fill="#2E7D32">Positive (selection caveat)</text>
+
+    <!-- Axis Interpretation Note -->
+    <text x="370" y="492" font-size="11" fill="#666666" text-anchor="middle">Directional synthesis of propensity-matched outcomes (non-numeric scale;</text>
+    <text x="370" y="507" font-size="11" fill="#666666" text-anchor="middle">gray bands illustrate null overlap with zero across wellbeing indicators)</text>
+
+    <!-- Right-Hand Synthesis Callout Card -->
+    <rect x="690" y="114" width="230" height="356" fill="#F5F5F5"/>
+    <rect x="690" y="114" width="4" height="356" fill="#1565C0"/>
+
+    <text x="708" y="138" font-size="11" font-weight="700" fill="#1565C0">EMPIRICAL ANCHOR</text>
+    <text x="708" y="170" font-size="26" font-weight="700" fill="#111111">46,336</text>
+    <text x="708" y="188" font-size="12" font-weight="600" fill="#202020">UK workers across 233 firms</text>
+    <text x="708" y="207" font-size="11.5" fill="#555555">Propensity-matched against</text>
+    <text x="708" y="223" font-size="11.5" fill="#555555">non-participants on SWEMWBS</text>
+    <text x="708" y="239" font-size="11.5" fill="#555555">and subjective wellbeing.</text>
+
+    <line x1="708" y1="258" x2="902" y2="258" stroke="#D8D8D8" stroke-width="1"/>
+
+    <text x="708" y="280" font-size="11" font-weight="700" fill="#C62828">STRUCTURAL DIAGNOSIS</text>
+    <text x="708" y="300" font-size="11.5" fill="#333333">Individual coping perks leave</text>
+    <text x="708" y="316" font-size="11.5" fill="#333333">excess workloads, schedules,</text>
+    <text x="708" y="332" font-size="11.5" fill="#333333">and management quality intact.</text>
+
+    <line x1="708" y1="352" x2="902" y2="352" stroke="#D8D8D8" stroke-width="1"/>
+
+    <text x="708" y="374" font-size="11" font-weight="700" fill="#202020">GLOBAL STAKES (WHO &amp; ILO)</text>
+    <text x="708" y="398" font-size="13" font-weight="700" fill="#111111">12B lost workdays / year</text>
+    <text x="708" y="418" font-size="12" font-weight="600" fill="#333333">~US$1T annual output loss</text>
+    <text x="708" y="438" font-size="11.5" fill="#555555">~15% of working-age adults</text>
+    <text x="708" y="454" font-size="11.5" fill="#555555">live with a mental disorder.</text>
+
+    <!-- Footer Source Line -->
+    <text x="40" y="540" font-size="11" fill="#666666">Source: Fleming, W. J. (2024), Industrial Relations Journal, 55(2), 162-182 (directional synthesis of matched findings); WHO &amp; ILO (2022).</text>
+  </g>
+</svg>

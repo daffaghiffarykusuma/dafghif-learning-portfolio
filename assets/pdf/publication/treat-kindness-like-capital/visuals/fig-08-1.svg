@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="32" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">Figure 8.1 | Appraisal Impact Direction by Task Interdependence | [Empirical: E8.1]</text>
+  <text x="40" y="58" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">Forced distribution rating systems erode citizenship and knowledge sharing</text>
+  <text x="40" y="80" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">whenever team tasks require interdependence (Moon et al., 2016)</text>
+  <line x1="40" y1="96" x2="920" y2="96" stroke="#202020" stroke-width="1.5"/>
+
+  <!-- Legend -->
+  <rect x="240" y="110" width="14" height="12" fill="#B8B8B8"/>
+  <text x="260" y="121" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#333333">Low Interdependence / Short-Term FDRS</text>
+  <rect x="520" y="110" width="14" height="12" fill="#C62828"/>
+  <text x="540" y="121" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#333333">High Interdependence / Sustained FDRS</text>
+
+  <!-- Axis Headers -->
+  <text x="40" y="146" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#555555">ORGANIZATIONAL OUTCOME</text>
+  <text x="330" y="146" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#C62828">Strong Erosion (-)</text>
+  <text x="490" y="146" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#202020">Neutral (0)</text>
+  <text x="650" y="146" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="600" fill="#2E7D32">Strong Gain (+)</text>
+  <text x="715" y="146" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#555555">EMPIRICAL MECHANISM</text>
+
+  <!-- Vertical Gridlines & Zero Axis -->
+  <line x1="330" y1="154" x2="330" y2="404" stroke="#E0E0E0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="410" y1="154" x2="410" y2="404" stroke="#EEEEEE" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="570" y1="154" x2="570" y2="404" stroke="#EEEEEE" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="650" y1="154" x2="650" y2="404" stroke="#E0E0E0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="490" y1="154" x2="490" y2="404" stroke="#202020" stroke-width="1.5"/>
+
+  <!-- Row Dividers -->
+  <line x1="40" y1="218" x2="920" y2="218" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="40" y1="280" x2="920" y2="280" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="40" y1="342" x2="920" y2="342" stroke="#EEEEEE" stroke-width="1"/>
+
+  <!-- Row 1: Short-Term Task Compliance -->
+  <text x="40" y="182" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">1. Short-Term Task</text>
+  <text x="40" y="199" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#555555">Compliance &amp; Effort</text>
+  <rect x="490" y="168" width="76" height="16" fill="#B8B8B8"/>
+  <text x="573" y="180" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#444444">Initial lift (+)</text>
+  <rect x="442" y="188" width="48" height="16" fill="#C62828"/>
+  <text x="435" y="200" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C62828">Gaming &amp; fade</text>
+  <text x="715" y="182" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">Initial compliance fades as</text>
+  <text x="715" y="198" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">staff game visible metrics</text>
+
+  <!-- Row 2: Peer Knowledge Sharing -->
+  <text x="40" y="244" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">2. Peer Knowledge</text>
+  <text x="40" y="261" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#555555">Sharing &amp; Coaching</text>
+  <rect x="454" y="230" width="36" height="16" fill="#B8B8B8"/>
+  <text x="447" y="242" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">Mild drop</text>
+  <rect x="330" y="250" width="160" height="16" fill="#C62828"/>
+  <text x="338" y="262" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Severe hoarding</text>
+  <text x="715" y="244" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">Helping a peer raises their</text>
+  <text x="715" y="260" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">rank relative to your own</text>
+
+  <!-- Row 3: Perceived Fairness & Trust -->
+  <text x="40" y="306" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">3. Perceived Fairness</text>
+  <text x="40" y="323" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#555555">&amp; Distributive Justice</text>
+  <rect x="424" y="292" width="66" height="16" fill="#B8B8B8"/>
+  <text x="417" y="304" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">Quota resentment</text>
+  <rect x="342" y="312" width="148" height="16" fill="#C62828"/>
+  <text x="350" y="324" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Acute injustice</text>
+  <text x="715" y="306" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">Arbitrary bottom cuts breach</text>
+  <text x="715" y="322" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">the psychological contract</text>
+
+  <!-- Row 4: Citizenship Behavior (OCB) -->
+  <text x="40" y="368" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">4. Citizenship</text>
+  <text x="40" y="385" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#555555">Behavior (OCB)</text>
+  <rect x="444" y="354" width="46" height="16" fill="#B8B8B8"/>
+  <text x="437" y="366" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">Lower helping</text>
+  <rect x="330" y="374" width="160" height="16" fill="#C62828"/>
+  <text x="338" y="386" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">OCB collapse</text>
+  <text x="715" y="368" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">Zero-sum competition crowds</text>
+  <text x="715" y="384" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#333333">out voluntary team support</text>
+
+  <!-- Bottom Callout: Symmetric Failure of Ruinous Softness -->
+  <rect x="40" y="422" width="880" height="72" fill="#F5F5F5"/>
+  <rect x="40" y="422" width="5" height="72" fill="#1565C0"/>
+  <text x="58" y="444" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1565C0">The Symmetric Failure: Why Ruinous Softness Is Not the Remedy</text>
+  <text x="58" y="464" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">Replacing forced curves with uncalibrated rating inflation ("everyone gets 4/5") delivers warm-glow comfort for managers,</text>
+  <text x="58" y="482" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">but blinds struggling workers to career-stalling gaps and demotivates top contributors who see effort unacknowledged.</text>
+
+  <!-- Footer -->
+  <text x="40" y="522" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Source: Moon, Scullen, &amp; Latham (2016), HRMR [E8.1]; Podsakoff et al. (2009) [E10.1]. Directional synthesis (no synthetic scores).</text>
+</svg>

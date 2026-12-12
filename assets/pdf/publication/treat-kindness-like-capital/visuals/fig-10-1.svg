@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="30" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">Figure 10.1 | Composite Index (0 to 100) | [Worked Model calibrated to Podsakoff 2009 &amp; Bolino 2015]</text>
+  <text x="40" y="55" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">Helping lifts unit performance (Podsakoff et al., 2009), yet pressured helpers</text>
+  <text x="40" y="77" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">suffer citizenship fatigue without organizational support (Bolino et al., 2015)</text>
+  <line x1="40" y1="92" x2="920" y2="92" stroke="#202020" stroke-width="1.5"/>
+
+  <!-- Inline Direct Legend -->
+  <rect x="40" y="106" width="14" height="14" fill="#202020"/>
+  <text x="60" y="118" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Supported / Reciprocal Givers (High POS + Workload Caps)</text>
+
+  <rect x="425" y="106" width="14" height="14" fill="#B8B8B8"/>
+  <text x="445" y="118" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#555555">Pressured / Unprotected Givers (Low POS)</text>
+
+  <text x="790" y="118" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020">Net Support Edge</text>
+
+  <!-- Vertical Gridlines (0 to 100 mapped x=280 to x=720, 4.4px per unit) -->
+  <line x1="390" y1="136" x2="390" y2="430" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="500" y1="136" x2="500" y2="430" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="610" y1="136" x2="610" y2="430" stroke="#E6E6E6" stroke-width="1"/>
+  <line x1="720" y1="136" x2="720" y2="430" stroke="#E6E6E6" stroke-width="1"/>
+
+  <!-- Zero Baseline Axis -->
+  <line x1="280" y1="136" x2="280" y2="430" stroke="#202020" stroke-width="1.5"/>
+
+  <!-- Row 1: Unit Productivity & Efficiency Lift -->
+  <text x="40" y="168" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">Unit Productivity &amp; Efficiency</text>
+  <text x="40" y="185" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">Podsakoff et al. (2009) OCB lift</text>
+
+  <rect x="280" y="150" width="360.8" height="20" fill="#202020"/>
+  <text x="648" y="165" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">82</text>
+
+  <rect x="280" y="174" width="246.4" height="20" fill="#B8B8B8"/>
+  <text x="534" y="189" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">56</text>
+
+  <rect x="786" y="152" width="134" height="40" rx="3" fill="#F5F5F5"/>
+  <rect x="786" y="152" width="4" height="40" fill="#2E7D32"/>
+  <text x="798" y="169" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2E7D32">+26 pts</text>
+  <text x="798" y="185" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">Sustained unit lift</text>
+
+  <!-- Row 2: Voluntary Helping Persistence -->
+  <text x="40" y="240" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">Sustained Helping &amp; Mentoring</text>
+  <text x="40" y="257" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">12-month reciprocal OCB volume</text>
+
+  <rect x="280" y="222" width="374" height="20" fill="#202020"/>
+  <text x="662" y="237" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">85</text>
+
+  <rect x="280" y="246" width="198" height="20" fill="#B8B8B8"/>
+  <text x="486" y="261" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">45</text>
+
+  <rect x="786" y="224" width="134" height="40" rx="3" fill="#F5F5F5"/>
+  <rect x="786" y="224" width="4" height="40" fill="#2E7D32"/>
+  <text x="798" y="241" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2E7D32">+40 pts</text>
+  <text x="798" y="257" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">Avoids withdrawal</text>
+
+  <!-- Row 3: Citizenship Fatigue Risk (Lower is Better) -->
+  <text x="40" y="312" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">Citizenship Fatigue Risk</text>
+  <text x="40" y="329" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#C62828">Lower is better | Bolino et al. (2015)</text>
+
+  <rect x="280" y="294" width="105.6" height="20" fill="#202020"/>
+  <text x="394" y="309" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">24</text>
+
+  <rect x="280" y="318" width="343.2" height="20" fill="#B8B8B8"/>
+  <rect x="385.6" y="318" width="237.6" height="20" fill="#C62828" fill-opacity="0.22" stroke="#C62828" stroke-width="1.2"/>
+  <text x="631" y="333" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#C62828">78 (Burnout zone)</text>
+
+  <rect x="786" y="296" width="134" height="40" rx="3" fill="#F5F5F5"/>
+  <rect x="786" y="296" width="4" height="40" fill="#2E7D32"/>
+  <text x="798" y="313" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2E7D32">-54 pts risk</text>
+  <text x="798" y="329" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">POS buffers strain</text>
+
+  <!-- Row 4: Giver Retention & Role Sustainability -->
+  <text x="40" y="384" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">Giver Retention Resilience</text>
+  <text x="40" y="401" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#666666">12-month intention to remain</text>
+
+  <rect x="280" y="366" width="387.2" height="20" fill="#202020"/>
+  <text x="675" y="381" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#202020">88</text>
+
+  <rect x="280" y="390" width="224.4" height="20" fill="#B8B8B8"/>
+  <text x="512" y="405" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">51</text>
+
+  <rect x="786" y="368" width="134" height="40" rx="3" fill="#F5F5F5"/>
+  <rect x="786" y="368" width="4" height="40" fill="#2E7D32"/>
+  <text x="798" y="385" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#2E7D32">+37 pts</text>
+  <text x="798" y="401" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">Retains core helpers</text>
+
+  <!-- X-axis Labels -->
+  <line x1="280" y1="430" x2="720" y2="430" stroke="#CCCCCC" stroke-width="1"/>
+  <text x="280" y="448" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">0</text>
+  <text x="390" y="448" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">25</text>
+  <text x="500" y="448" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">50</text>
+  <text x="610" y="448" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">75</text>
+  <text x="720" y="448" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#555555">100</text>
+
+  <!-- Mechanism Callout Box -->
+  <rect x="40" y="476" width="880" height="54" rx="3" fill="#F5F5F5"/>
+  <rect x="40" y="476" width="5" height="54" fill="#1565C0"/>
+  <text x="56" y="498" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#202020"><tspan font-weight="700" fill="#1565C0">Structural Safeguard: </tspan>Perceived Organizational Support (POS), workload caps for glue work, and reciprocal team norms</text>
+  <text x="56" y="518" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#202020">convert fragile selfless martyrdom into durable "otherish" giving (Grant, 2013; Bolino et al., 2015).</text>
+
+  <!-- Footer -->
+  <text x="40" y="572" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#666666">Source: [Worked Model] (0-100) calibrated to directional meta-analytic findings in Podsakoff et al. (2009, JAP) and Bolino et al. (2015, JAP).</text>
+</svg>

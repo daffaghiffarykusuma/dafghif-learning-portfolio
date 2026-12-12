@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="30" font-size="13" fill="#555555">Figure 6.4 | Public-Health Prevention Hierarchy | [Empirical: LaMontagne et al., 2007; Fleming, 2024]</text>
+  <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">Across 90 stress evaluations and 46,336 UK workers, systems-level primary</text>
+  <text x="40" y="78" font-size="18" font-weight="700" fill="#111111">redesign improves both worker and firm outcomes; individual perks do not</text>
+  <line x1="40" y1="92" x2="920" y2="92" stroke="#202020" stroke-width="1.5"/>
+
+  <rect x="40" y="106" width="880" height="30" fill="#F5F5F5"/>
+  <text x="54" y="125" font-size="12" font-weight="700" fill="#202020">Prevention Tier</text>
+  <text x="218" y="125" font-size="12" font-weight="700" fill="#202020">Intervention Scope &amp; Examples</text>
+  <text x="510" y="125" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Individual Wellbeing</text>
+  <text x="670" y="125" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Organizational Outcomes</text>
+  <text x="772" y="125" font-size="12" font-weight="700" fill="#202020">Target Mix*</text>
+  <line x1="40" y1="136" x2="920" y2="136" stroke="#202020" stroke-width="1"/>
+
+  <rect x="40" y="144" width="880" height="90" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1"/>
+  <rect x="40" y="144" width="6" height="90" fill="#2E7D32"/>
+  <text x="56" y="168" font-size="13.5" font-weight="700" fill="#2E7D32">Primary / Systems</text>
+  <text x="56" y="186" font-size="11.5" font-weight="700" fill="#202020">Eliminate hazards</text>
+  <text x="56" y="202" font-size="11" fill="#666666">High-rated systems model</text>
+  <text x="56" y="218" font-size="11" fill="#666666">(Work + individual support)</text>
+
+  <text x="218" y="168" font-size="12" fill="#202020">JD-R workload rebalancing,</text>
+  <text x="218" y="186" font-size="12" fill="#202020">job control &amp; role clarity,</text>
+  <text x="218" y="204" font-size="12" fill="#202020">quiet hours, manager training,</text>
+  <text x="218" y="222" font-size="12" fill="#202020">K3 psychosocial hazard controls</text>
+
+  <rect x="444" y="156" width="132" height="26" rx="3" fill="#2E7D32"/>
+  <text x="510" y="173" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Consistent Gain</text>
+  <text x="510" y="200" font-size="11" fill="#444444" text-anchor="middle">Favorable across studies</text>
+  <text x="510" y="216" font-size="10.5" fill="#666666" text-anchor="middle">(LaMontagne et al., 2007)</text>
+
+  <rect x="604" y="156" width="132" height="26" rx="3" fill="#2E7D32"/>
+  <text x="670" y="173" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Consistent Gain</text>
+  <text x="670" y="200" font-size="11" fill="#444444" text-anchor="middle">Improves firm-level metrics</text>
+  <text x="670" y="216" font-size="10.5" fill="#666666" text-anchor="middle">(LaMontagne et al., 2007)</text>
+
+  <rect x="772" y="174" width="100" height="18" fill="#F5F5F5"/>
+  <rect x="772" y="174" width="70" height="18" fill="#2E7D32"/>
+  <text x="878" y="188" font-size="12.5" font-weight="700" fill="#2E7D32">70%</text>
+  <text x="772" y="210" font-size="10.5" fill="#555555">Core capital priority</text>
+
+  <rect x="40" y="244" width="880" height="90" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1"/>
+  <rect x="40" y="244" width="6" height="90" fill="#202020"/>
+  <text x="56" y="268" font-size="13.5" font-weight="700" fill="#202020">Secondary Buffers</text>
+  <text x="56" y="286" font-size="11.5" font-weight="700" fill="#202020">Reduce exposure</text>
+  <text x="56" y="302" font-size="11" fill="#666666">Moderate-rated support</text>
+  <text x="56" y="318" font-size="11" fill="#666666">(Early detection &amp; skills)</text>
+
+  <text x="218" y="268" font-size="12" fill="#202020">Manager coaching on early</text>
+  <text x="218" y="286" font-size="12" fill="#202020">strain signals, peer rituals,</text>
+  <text x="218" y="304" font-size="12" fill="#202020">conflict resolution protocols,</text>
+  <text x="218" y="322" font-size="12" fill="#202020">quarterly JD-R team pulses</text>
+
+  <rect x="444" y="256" width="132" height="26" rx="3" fill="#202020"/>
+  <text x="510" y="273" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Moderate / Mixed</text>
+  <text x="510" y="300" font-size="11" fill="#444444" text-anchor="middle">Strongest when paired with</text>
+  <text x="510" y="316" font-size="10.5" fill="#666666" text-anchor="middle">primary work redesign</text>
+
+  <rect x="604" y="256" width="132" height="26" rx="3" fill="#B8B8B8"/>
+  <text x="670" y="273" font-size="11.5" font-weight="700" fill="#202020" text-anchor="middle">Limited Alone</text>
+  <text x="670" y="300" font-size="11" fill="#444444" text-anchor="middle">Weak firm-level lift if core</text>
+  <text x="670" y="316" font-size="10.5" fill="#666666" text-anchor="middle">hazards stay untouched</text>
+
+  <rect x="772" y="274" width="100" height="18" fill="#F5F5F5"/>
+  <rect x="772" y="274" width="20" height="18" fill="#202020"/>
+  <text x="878" y="288" font-size="12.5" font-weight="700" fill="#202020">20%</text>
+  <text x="772" y="310" font-size="10.5" fill="#555555">Reinforcement layer</text>
+
+  <rect x="40" y="344" width="880" height="90" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1"/>
+  <rect x="40" y="344" width="6" height="90" fill="#C62828"/>
+  <text x="56" y="368" font-size="13.5" font-weight="700" fill="#C62828">Tertiary / Perks</text>
+  <text x="56" y="386" font-size="11.5" font-weight="700" fill="#202020">Treat symptoms</text>
+  <text x="56" y="402" font-size="11" fill="#666666">Individual-only focus</text>
+  <text x="56" y="418" font-size="11" fill="#666666">(Coping perks vs. EAP)</text>
+
+  <text x="218" y="368" font-size="12" fill="#202020">Mindfulness &amp; wellbeing apps,</text>
+  <text x="218" y="386" font-size="12" fill="#202020">resilience webinars, sleep tips;</text>
+  <text x="218" y="404" font-size="12" fill="#202020">clinical EAP &amp; crisis counseling</text>
+  <text x="218" y="422" font-size="12" fill="#666666">(Retain clinical EAP only)</text>
+
+  <rect x="444" y="356" width="132" height="26" rx="3" fill="#C62828"/>
+  <text x="510" y="373" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">No Perk Benefit</text>
+  <text x="510" y="400" font-size="11" fill="#444444" text-anchor="middle">Null effect vs. non-users</text>
+  <text x="510" y="416" font-size="10.5" fill="#666666" text-anchor="middle">(Fleming, 2024; n = 46,336)</text>
+
+  <rect x="604" y="356" width="132" height="26" rx="3" fill="#C62828"/>
+  <text x="670" y="373" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Fails Firm Metrics</text>
+  <text x="670" y="400" font-size="11" fill="#444444" text-anchor="middle">No organizational-level lift</text>
+  <text x="670" y="416" font-size="10.5" fill="#666666" text-anchor="middle">(LaMontagne et al., 2007)</text>
+
+  <rect x="772" y="374" width="100" height="18" fill="#F5F5F5"/>
+  <rect x="772" y="374" width="10" height="18" fill="#FFFFFF" stroke="#202020" stroke-width="1.5"/>
+  <text x="878" y="388" font-size="12.5" font-weight="700" fill="#202020">10%</text>
+  <text x="772" y="410" font-size="10.5" fill="#555555">Clinical EAP safety net</text>
+
+  <rect x="40" y="452" width="880" height="82" fill="#F5F5F5" stroke="#D8D8D8" stroke-width="1"/>
+  <rect x="40" y="452" width="5" height="82" fill="#1565C0"/>
+  <text x="58" y="472" font-size="12" font-weight="700" fill="#1565C0">CONVERGENT TIER-1 EVIDENCE BASE</text>
+  <text x="58" y="492" font-size="11.5" fill="#202020">1. LaMontagne et al. (2007) [E6.3]: Systematic review of 90 job-stress evaluations (1990 to 2005) found individual-only programs fail to yield</text>
+  <text x="72" y="508" font-size="11.5" fill="#202020">favorable organizational outcomes; only systems/primary approaches improve both individual wellbeing and organizational performance.</text>
+  <text x="58" y="525" font-size="11.5" fill="#202020">2. Fleming (2024) [E1.1]: Across 46,336 workers in 233 UK firms, individual-level wellness perks yielded no evidence of wellbeing benefit.</text>
+
+  <text x="40" y="560" font-size="10.5" fill="#666666">Sources: LaMontagne et al. (2007) [E6.3]; Fleming (2024) [E1.1]. *70/20/10 mix is an illustrative operational budget guideline.</text>
+</svg>

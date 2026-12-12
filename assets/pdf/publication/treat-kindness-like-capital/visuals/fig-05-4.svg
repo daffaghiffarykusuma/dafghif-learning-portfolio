@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="13" fill="#555555">Figure 5.4 | End-to-End Fair Hiring Architecture (5 Stages x 3 Lanes) | [Conceptual: E5.2, E5.3]</text>
+  <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">Human-in-the-loop governance embeds transparency, bias audits,</text>
+  <text x="40" y="78" font-size="18" font-weight="700" fill="#111111">and dignity checkpoints across every hiring stage</text>
+  <line x1="40" y1="94" x2="920" y2="94" stroke="#202020" stroke-width="1.5"/>
+
+  <rect x="40" y="108" width="110" height="34" fill="#F5F5F5" stroke="#CCCCCC" stroke-width="1"/>
+  <text x="95" y="129" font-size="11" font-weight="700" fill="#555555" text-anchor="middle">GOVERNANCE LANE</text>
+
+  <rect x="158" y="108" width="146" height="34" fill="#202020"/>
+  <text x="231" y="129" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1. SOURCING</text>
+  <polygon points="304,120 310,125 304,130" fill="#202020"/>
+
+  <rect x="312" y="108" width="146" height="34" fill="#202020"/>
+  <text x="385" y="129" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2. SCREENING</text>
+  <polygon points="458,120 464,125 458,130" fill="#202020"/>
+
+  <rect x="466" y="108" width="146" height="34" fill="#202020"/>
+  <text x="539" y="129" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3. ASSESSMENT</text>
+  <polygon points="612,120 618,125 612,130" fill="#202020"/>
+
+  <rect x="620" y="108" width="146" height="34" fill="#202020"/>
+  <text x="693" y="129" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4. DECISION</text>
+  <polygon points="766,120 772,125 766,130" fill="#202020"/>
+
+  <rect x="774" y="108" width="146" height="34" fill="#202020"/>
+  <text x="847" y="129" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5. CLOSURE</text>
+
+  <rect x="40" y="152" width="110" height="122" fill="#F5F5F5"/>
+  <rect x="40" y="152" width="5" height="122" fill="#2E7D32"/>
+  <text x="54" y="202" font-size="12" font-weight="700" fill="#2E7D32">CANDIDATE</text>
+  <text x="54" y="218" font-size="12" font-weight="700" fill="#2E7D32">RIGHTS &amp;</text>
+  <text x="54" y="234" font-size="12" font-weight="700" fill="#2E7D32">DIGNITY</text>
+
+  <rect x="158" y="152" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="167" y="172" font-size="11" font-weight="700" fill="#2E7D32">Upfront Clarity</text>
+  <text x="167" y="190" font-size="10.5" fill="#222222">Publish salary band,</text>
+  <text x="167" y="205" font-size="10.5" fill="#222222">core competencies,</text>
+  <text x="167" y="220" font-size="10.5" fill="#222222">and realistic timeline</text>
+  <text x="167" y="235" font-size="10.5" fill="#222222">before application.</text>
+
+  <rect x="312" y="152" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="321" y="172" font-size="11" font-weight="700" fill="#2E7D32">Notice &amp; Objection</text>
+  <text x="321" y="190" font-size="10.5" fill="#222222">Disclose any AI tool;</text>
+  <text x="321" y="205" font-size="10.5" fill="#222222">enable opt-out and</text>
+  <text x="321" y="220" font-size="10.5" fill="#222222">human review (GDPR</text>
+  <text x="321" y="235" font-size="10.5" fill="#222222">Art. 22 / UU PDP 10).</text>
+
+  <rect x="466" y="152" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="475" y="172" font-size="11" font-weight="700" fill="#2E7D32">Respect for Time</text>
+  <text x="475" y="190" font-size="10.5" fill="#222222">Cap unpaid work tests</text>
+  <text x="475" y="205" font-size="10.5" fill="#222222">at &lt;= 2 hrs (or pay);</text>
+  <text x="475" y="220" font-size="10.5" fill="#222222">zero free consulting</text>
+  <text x="475" y="235" font-size="10.5" fill="#222222">disguised as exams.</text>
+
+  <rect x="620" y="152" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="629" y="172" font-size="11" font-weight="700" fill="#2E7D32">Fair Evaluation</text>
+  <text x="629" y="190" font-size="10.5" fill="#222222">Same core prompts &amp;</text>
+  <text x="629" y="205" font-size="10.5" fill="#222222">accommodations for</text>
+  <text x="629" y="220" font-size="10.5" fill="#222222">all; judged on job</text>
+  <text x="629" y="235" font-size="10.5" fill="#222222">evidence, not polish.</text>
+
+  <rect x="774" y="152" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="783" y="172" font-size="11" font-weight="700" fill="#2E7D32">Dignified Closure</text>
+  <text x="783" y="190" font-size="10.5" fill="#222222">Zero ghosting: update</text>
+  <text x="783" y="205" font-size="10.5" fill="#222222">within 5 bus. days;</text>
+  <text x="783" y="220" font-size="10.5" fill="#222222">brief rubric-based</text>
+  <text x="783" y="235" font-size="10.5" fill="#222222">feedback for finalists.</text>
+
+  <rect x="40" y="284" width="110" height="122" fill="#F5F5F5"/>
+  <rect x="40" y="284" width="5" height="122" fill="#1565C0"/>
+  <text x="54" y="334" font-size="12" font-weight="700" fill="#1565C0">AI &amp; TOOL</text>
+  <text x="54" y="350" font-size="12" font-weight="700" fill="#1565C0">GUARDRAILS</text>
+  <text x="54" y="366" font-size="11" fill="#555555">(Audited)</text>
+
+  <rect x="158" y="284" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="167" y="304" font-size="11" font-weight="700" fill="#1565C0">Ad &amp; Pool Audit</text>
+  <text x="167" y="322" font-size="10.5" fill="#222222">Screen job posts and</text>
+  <text x="167" y="337" font-size="10.5" fill="#222222">ad-delivery algorithms</text>
+  <text x="167" y="352" font-size="10.5" fill="#222222">for gendered or narrow</text>
+  <text x="167" y="367" font-size="10.5" fill="#222222">demographic targeting.</text>
+
+  <rect x="312" y="284" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="321" y="304" font-size="11" font-weight="700" fill="#1565C0">Proxy Removal &amp; DPIA</text>
+  <text x="321" y="322" font-size="10.5" fill="#222222">Strip alumni, zip code,</text>
+  <text x="321" y="337" font-size="10.5" fill="#222222">and age proxies; run</text>
+  <text x="321" y="352" font-size="10.5" fill="#222222">mandatory DPIA before</text>
+  <text x="321" y="367" font-size="10.5" fill="#222222">launch (UU PDP 34).</text>
+
+  <rect x="466" y="284" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="475" y="304" font-size="11" font-weight="700" fill="#1565C0">Ban Opaque AI</text>
+  <text x="475" y="322" font-size="10.5" fill="#222222">Prohibit facial/voice</text>
+  <text x="475" y="337" font-size="10.5" fill="#222222">affect scoring; require</text>
+  <text x="475" y="352" font-size="10.5" fill="#222222">vendor validation data</text>
+  <text x="475" y="367" font-size="10.5" fill="#222222">on job-relevant tasks.</text>
+
+  <rect x="620" y="284" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="629" y="304" font-size="11" font-weight="700" fill="#C62828">4/5ths Kill-Switch</text>
+  <text x="629" y="322" font-size="10.5" fill="#222222">Monitor pass-through</text>
+  <text x="629" y="337" font-size="10.5" fill="#222222">ratio per gate; pause</text>
+  <text x="629" y="352" font-size="10.5" fill="#222222">automated filter if any</text>
+  <text x="629" y="367" font-size="10.5" fill="#222222">group falls &lt; 0.80.</text>
+
+  <rect x="774" y="284" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="783" y="304" font-size="11" font-weight="700" fill="#1565C0">Data Minimization</text>
+  <text x="783" y="322" font-size="10.5" fill="#222222">Enforce retention caps</text>
+  <text x="783" y="337" font-size="10.5" fill="#222222">and deletion requests;</text>
+  <text x="783" y="352" font-size="10.5" fill="#222222">ban vendor AI training</text>
+  <text x="783" y="367" font-size="10.5" fill="#222222">on applicant data.</text>
+
+  <rect x="40" y="416" width="110" height="122" fill="#F5F5F5"/>
+  <rect x="40" y="416" width="5" height="122" fill="#202020"/>
+  <text x="54" y="466" font-size="12" font-weight="700" fill="#202020">HUMAN</text>
+  <text x="54" y="482" font-size="12" font-weight="700" fill="#202020">ASSESSOR</text>
+  <text x="54" y="498" font-size="12" font-weight="700" fill="#202020">DUTIES</text>
+
+  <rect x="158" y="416" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="167" y="436" font-size="11" font-weight="700" fill="#202020">Competency Blueprint</text>
+  <text x="167" y="454" font-size="10.5" fill="#222222">Lock 4 to 6 observable</text>
+  <text x="167" y="469" font-size="10.5" fill="#222222">success criteria and</text>
+  <text x="167" y="484" font-size="10.5" fill="#222222">1-4 rubric anchors</text>
+  <text x="167" y="499" font-size="10.5" fill="#222222">prior to opening role.</text>
+
+  <rect x="312" y="416" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="321" y="436" font-size="11" font-weight="700" fill="#202020">Human Cutoff Review</text>
+  <text x="321" y="454" font-size="10.5" fill="#222222">Recruiters review near-</text>
+  <text x="321" y="469" font-size="10.5" fill="#222222">cutoff &amp; non-linear</text>
+  <text x="321" y="484" font-size="10.5" fill="#222222">profiles; zero solely</text>
+  <text x="321" y="499" font-size="10.5" fill="#222222">automated rejections.</text>
+
+  <rect x="466" y="416" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="475" y="436" font-size="11" font-weight="700" fill="#202020">Independent Scoring</text>
+  <text x="475" y="454" font-size="10.5" fill="#222222">Submit written rubric</text>
+  <text x="475" y="469" font-size="10.5" fill="#222222">scores independently</text>
+  <text x="475" y="484" font-size="10.5" fill="#222222">before seeing peers'</text>
+  <text x="475" y="499" font-size="10.5" fill="#222222">notes (noise control).</text>
+
+  <rect x="620" y="416" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="629" y="436" font-size="11" font-weight="700" fill="#202020">Calibrated Authority</text>
+  <text x="629" y="454" font-size="10.5" fill="#222222">Debrief outliers via</text>
+  <text x="629" y="469" font-size="10.5" fill="#222222">behavioral evidence;</text>
+  <text x="629" y="484" font-size="10.5" fill="#222222">final hire/no-hire</text>
+  <text x="629" y="499" font-size="10.5" fill="#222222">stays strictly human.</text>
+
+  <rect x="774" y="416" width="146" height="122" fill="#FFFFFF" stroke="#D8D8D8" stroke-width="1"/>
+  <text x="783" y="436" font-size="11" font-weight="700" fill="#202020">Quarterly SLA Review</text>
+  <text x="783" y="454" font-size="10.5" fill="#222222">Report Closure SLA %,</text>
+  <text x="783" y="469" font-size="10.5" fill="#222222">candidate dignity NPS,</text>
+  <text x="783" y="484" font-size="10.5" fill="#222222">and 90-day quality of</text>
+  <text x="783" y="499" font-size="10.5" fill="#222222">hire to executive team.</text>
+
+  <rect x="40" y="548" width="880" height="22" fill="#F5F5F5"/>
+  <text x="480" y="563" font-size="10.5" font-weight="700" fill="#202020" text-anchor="middle">Go/No-Go Gates:   Gate A (Rubric Lock)   |   Gate B (DPIA &amp; Proxy Audit)   |   Gate C (4/5ths Check &amp; Human Sign-Off)   |   Gate D (5-Day Closure SLA)</text>
+
+  <text x="40" y="588" font-size="11" fill="#666666">Source: [Conceptual] integrating Raghavan (2020), Kahneman (2021), EU GDPR Art. 22/35, &amp; Indonesia UU PDP Law 27/2022 Art. 10/34.</text>
+</svg>

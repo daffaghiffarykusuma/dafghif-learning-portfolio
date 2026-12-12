@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="13" fill="#555555">Figure 5.2 | Hiring Funnel Pass-Through Audit (% per Gate; 0.80 Threshold) | [Worked Model: E5.2]</text>
+  <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">Audit Template: Stage-by-stage pass-through variance catches algorithmic</text>
+  <text x="40" y="78" font-size="18" font-weight="700" fill="#111111">proxy disparity (-24 pp at AI screen) before human shortlisting</text>
+  <line x1="40" y1="94" x2="920" y2="94" stroke="#202020" stroke-width="1.5"/>
+
+  <rect x="40" y="106" width="11" height="11" fill="#B8B8B8"/>
+  <text x="56" y="116" font-size="11.5" fill="#333333">Majority / Traditional Pedigree Group (BL, n = 500)</text>
+  <rect x="355" y="106" width="11" height="11" fill="#202020"/>
+  <text x="371" y="116" font-size="11.5" fill="#333333">Underrepresented / Non-Traditional Group (AC, n = 500)</text>
+  <rect x="705" y="106" width="11" height="11" fill="#C62828"/>
+  <text x="721" y="116" font-size="11.5" fill="#C62828" font-weight="600">Adverse Impact Breach (&lt;0.80)</text>
+
+  <text x="40" y="142" font-size="11.5" font-weight="700" fill="#555555">HIRING STAGE</text>
+  <text x="220" y="142" font-size="11.5" font-weight="700" fill="#555555">STAGE PASS-THROUGH RATE (0% TO 100%)</text>
+  <text x="695" y="142" font-size="11.5" font-weight="700" fill="#555555" text-anchor="middle">GAP (Δ pp)</text>
+  <text x="848" y="142" font-size="11.5" font-weight="700" fill="#555555" text-anchor="middle">4/5THS RATIO</text>
+  <line x1="40" y1="149" x2="920" y2="149" stroke="#CCCCCC" stroke-width="1"/>
+
+  <rect x="40" y="228" width="880" height="74" fill="#F5F5F5"/>
+  <rect x="40" y="228" width="4" height="74" fill="#C62828"/>
+
+  <line x1="300" y1="150" x2="300" y2="452" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="380" y1="150" x2="380" y2="452" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="460" y1="150" x2="460" y2="452" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="540" y1="150" x2="540" y2="452" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="220" y1="150" x2="220" y2="452" stroke="#202020" stroke-width="1.5"/>
+  <line x1="695" y1="150" x2="695" y2="452" stroke="#202020" stroke-width="1"/>
+
+  <text x="52" y="182" font-size="13" font-weight="700" fill="#111111">1. Intake Check</text>
+  <text x="52" y="199" font-size="11" fill="#666666">Minimum job eligibility</text>
+  <rect x="220" y="167" width="294.4" height="17" fill="#B8B8B8"/>
+  <text x="521" y="180" font-size="12" fill="#555555">92%</text>
+  <rect x="220" y="188" width="288.0" height="17" fill="#202020"/>
+  <text x="515" y="201" font-size="12" font-weight="700" fill="#111111">90%</text>
+  <line x1="690" y1="187" x2="695" y2="187" stroke="#202020" stroke-width="3"/>
+  <circle cx="690" cy="187" r="3.5" fill="#202020"/>
+  <text x="705" y="191" font-size="12" fill="#444444">-2 pp</text>
+  <text x="802" y="191" font-size="13" font-weight="700" fill="#111111" text-anchor="end">0.98</text>
+  <rect x="814" y="176" width="96" height="22" rx="3" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="862" y="191" font-size="11" font-weight="700" fill="#2E7D32" text-anchor="middle">PASS (&gt;=0.80)</text>
+
+  <text x="52" y="258" font-size="13" font-weight="700" fill="#C62828">2. AI Resume Screen</text>
+  <text x="52" y="275" font-size="11" fill="#C62828">Unaudited proxy model</text>
+  <rect x="220" y="243" width="153.6" height="17" fill="#B8B8B8"/>
+  <text x="380" y="256" font-size="12" fill="#555555">48%</text>
+  <rect x="220" y="264" width="76.8" height="17" fill="#C62828"/>
+  <text x="304" y="277" font-size="12" font-weight="700" fill="#C62828">24%</text>
+  <line x1="635" y1="263" x2="695" y2="263" stroke="#C62828" stroke-width="4"/>
+  <circle cx="635" cy="263" r="4.5" fill="#C62828"/>
+  <text x="705" y="267" font-size="12.5" font-weight="700" fill="#C62828">-24 pp</text>
+  <text x="802" y="267" font-size="13" font-weight="700" fill="#C62828" text-anchor="end">0.50</text>
+  <rect x="814" y="252" width="96" height="22" rx="3" fill="#C62828"/>
+  <text x="862" y="267" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">BREACH (&lt;0.80)</text>
+
+  <text x="52" y="334" font-size="13" font-weight="700" fill="#111111">3. Work Sample</text>
+  <text x="52" y="351" font-size="11" fill="#666666">Blind anchored rubric</text>
+  <rect x="220" y="319" width="134.4" height="17" fill="#B8B8B8"/>
+  <text x="361" y="332" font-size="12" fill="#555555">42%</text>
+  <rect x="220" y="340" width="128.0" height="17" fill="#202020"/>
+  <text x="355" y="353" font-size="12" font-weight="700" fill="#111111">40%</text>
+  <line x1="690" y1="339" x2="695" y2="339" stroke="#202020" stroke-width="3"/>
+  <circle cx="690" cy="339" r="3.5" fill="#202020"/>
+  <text x="705" y="343" font-size="12" fill="#444444">-2 pp</text>
+  <text x="802" y="343" font-size="13" font-weight="700" fill="#111111" text-anchor="end">0.95</text>
+  <rect x="814" y="328" width="96" height="22" rx="3" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="862" y="343" font-size="11" font-weight="700" fill="#2E7D32" text-anchor="middle">PASS (&gt;=0.80)</text>
+
+  <text x="52" y="410" font-size="13" font-weight="700" fill="#111111">4. Final Panel Offer</text>
+  <text x="52" y="427" font-size="11" fill="#666666">Calibrated human review</text>
+  <rect x="220" y="395" width="112.0" height="17" fill="#B8B8B8"/>
+  <text x="339" y="408" font-size="12" fill="#555555">35%</text>
+  <rect x="220" y="416" width="108.8" height="17" fill="#202020"/>
+  <text x="336" y="429" font-size="12" font-weight="700" fill="#111111">34%</text>
+  <line x1="692.5" y1="415" x2="695" y2="415" stroke="#202020" stroke-width="3"/>
+  <circle cx="692.5" cy="415" r="3.5" fill="#202020"/>
+  <text x="705" y="419" font-size="12" fill="#444444">-1 pp</text>
+  <text x="802" y="419" font-size="13" font-weight="700" fill="#111111" text-anchor="end">0.97</text>
+  <rect x="814" y="404" width="96" height="22" rx="3" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="862" y="419" font-size="11" font-weight="700" fill="#2E7D32" text-anchor="middle">PASS (&gt;=0.80)</text>
+
+  <line x1="220" y1="452" x2="540" y2="452" stroke="#202020" stroke-width="1"/>
+  <text x="220" y="467" font-size="11" fill="#555555" text-anchor="middle">0%</text>
+  <text x="300" y="467" font-size="11" fill="#555555" text-anchor="middle">25%</text>
+  <text x="380" y="467" font-size="11" fill="#555555" text-anchor="middle">50%</text>
+  <text x="460" y="467" font-size="11" fill="#555555" text-anchor="middle">75%</text>
+  <text x="540" y="467" font-size="11" fill="#555555" text-anchor="middle">100%</text>
+  <text x="695" y="467" font-size="11" fill="#555555" text-anchor="middle">0 pp</text>
+
+  <rect x="40" y="476" width="880" height="28" fill="#F5F5F5"/>
+  <rect x="40" y="476" width="4" height="28" fill="#1565C0"/>
+  <text x="54" y="494" font-size="11.5" fill="#111111"><tspan font-weight="700" fill="#1565C0">Diagnostic Takeaway:</tspan> Cumulative offers fall to 3.0% vs. 6.6% (overall ratio 0.45) solely from Stage 2 AI proxies; human Stages 3 &amp; 4 pass cleanly.</text>
+
+  <text x="40" y="524" font-size="11" fill="#666666">Source: [Worked Model] stage audit (4/5ths benchmark) anchored in Raghavan et al. (2020), ACM FAT* [E5.2].</text>
+</svg>

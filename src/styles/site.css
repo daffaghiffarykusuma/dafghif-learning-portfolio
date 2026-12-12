@@ -1076,7 +1076,7 @@ footer:not(:has(.footer-cta)) { padding-block: 32px; }
 
 /* Publications */
 #publications .section-title { font-size: var(--step-4); margin-bottom: 32px; }
-.publications-grid { display: grid; max-width: 920px; }
+.publications-grid { display: grid; gap: 24px; max-width: 920px; }
 .card.publication {
     display: grid;
     grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);

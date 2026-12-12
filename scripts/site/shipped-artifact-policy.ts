@@ -63,6 +63,7 @@ const shippedArtifactPolicy: ShippedArtifactPolicy = Object.freeze({
     'assets/pdf/portfolio/[ToT] Salesmanship.pdf',
     'assets/pdf/portfolio/[ToT] Evaluasi Segmen Pasar & Strategi Penjualan.pdf',
     'assets/pdf/portfolio/PPT Webinar Facing Loneliness.pdf',
+    'assets/pdf/publication/treat-kindness-like-capital',
   ]),
   productionProbes: Object.freeze([
     'assets/blog.json',
@@ -157,8 +158,12 @@ export function createShippedArtifactPolicy({
     const extension = path.extname(relativePath).toLowerCase();
     return policy.denyRules.editableOfficeExtensions.includes(extension);
   };
-  const isExcludedPath = (relativePath: string) =>
-    policy.excludedFiles.includes(normalize(relativePath));
+  const isExcludedPath = (relativePath: string) => {
+    const normalizedPath = normalize(relativePath);
+    return policy.excludedFiles.some(
+      (excluded) => normalizedPath === excluded || normalizedPath.startsWith(`${excluded}/`)
+    );
+  };
   const isPublicPath = (relativePath: string) => {
     const normalizedPath = normalize(relativePath);
     if (isDeniedPath(normalizedPath) || isExcludedPath(normalizedPath)) return false;

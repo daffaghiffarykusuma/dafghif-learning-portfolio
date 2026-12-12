@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="13" fill="#555555">Figure 9.1 | Counterfactual Pilot Evaluation: 12-Month Rolling Retention (%) | [Worked Model]</text>
+  <text x="40" y="58" font-size="18" font-weight="700" fill="#111111">Waitlist-control tracking separates true causal lift from market drift</text>
+  <line x1="40" y1="76" x2="920" y2="76" stroke="#202020" stroke-width="1.5"/>
+
+  <line x1="90" y1="130" x2="720" y2="130" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="90" y1="205" x2="720" y2="205" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="90" y1="280" x2="720" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="90" y1="355" x2="720" y2="355" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="90" y1="412" x2="720" y2="412" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="90" y1="436" x2="720" y2="436" stroke="#202020" stroke-width="1.2"/>
+
+  <!-- Broken Y-Axis Indicator (0% to 76% scale break) -->
+  <line x1="90" y1="130" x2="90" y2="416" stroke="#202020" stroke-width="1.2"/>
+  <polyline points="84,420 96,424 84,428 96,432" fill="none" stroke="#202020" stroke-width="1.3"/>
+  <line x1="90" y1="432" x2="90" y2="436" stroke="#202020" stroke-width="1.2"/>
+
+  <text x="80" y="134" font-size="12" fill="#555555" text-anchor="end">92%</text>
+  <text x="80" y="209" font-size="12" fill="#555555" text-anchor="end">88%</text>
+  <text x="80" y="284" font-size="12" fill="#555555" text-anchor="end">84%</text>
+  <text x="80" y="359" font-size="12" fill="#555555" text-anchor="end">80%</text>
+  <text x="80" y="416" font-size="12" fill="#555555" text-anchor="end">76%</text>
+  <text x="80" y="440" font-size="11" font-weight="700" fill="#202020" text-anchor="end">0%</text>
+
+  <polygon points="360,336 480,291 600,242.5 720,205 720,289 600,304 480,321" fill="#2E7D32" fill-opacity="0.12"/>
+
+  <line x1="360" y1="112" x2="360" y2="430" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="294" y="92" width="132" height="22" rx="3" fill="#1565C0"/>
+  <text x="360" y="107" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Pilot Launch (Q0)</text>
+
+  <line x1="360" y1="336" x2="742" y2="336" stroke="#B8B8B8" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <polyline points="120,340 240,336 360,336 480,321 600,304 720,289" fill="none" stroke="#B8B8B8" stroke-width="3"/>
+  <polyline points="120,336 240,332.5 360,336 480,291 600,242.5 720,205" fill="none" stroke="#202020" stroke-width="3"/>
+
+  <circle cx="120" cy="340" r="4" fill="#B8B8B8"/>
+  <circle cx="240" cy="336" r="4" fill="#B8B8B8"/>
+  <circle cx="360" cy="336" r="4" fill="#B8B8B8"/>
+  <circle cx="480" cy="321" r="4" fill="#B8B8B8"/>
+  <circle cx="600" cy="304" r="4" fill="#B8B8B8"/>
+  <circle cx="720" cy="289" r="4.5" fill="#B8B8B8" stroke="#666666" stroke-width="1"/>
+
+  <circle cx="120" cy="336" r="4.5" fill="#202020"/>
+  <circle cx="240" cy="332.5" r="4.5" fill="#202020"/>
+  <circle cx="360" cy="336" r="4.5" fill="#202020"/>
+  <circle cx="480" cy="291" r="4.5" fill="#202020"/>
+  <circle cx="600" cy="242.5" r="4.5" fill="#202020"/>
+  <circle cx="720" cy="205" r="5" fill="#202020"/>
+
+  <text x="120" y="324" font-size="12" font-weight="600" fill="#202020" text-anchor="middle">81.0%</text>
+  <text x="240" y="320" font-size="12" font-weight="600" fill="#202020" text-anchor="middle">81.2%</text>
+  <text x="346" y="324" font-size="12" font-weight="600" fill="#202020" text-anchor="end">81.0%</text>
+  <text x="480" y="279" font-size="12" font-weight="600" fill="#202020" text-anchor="middle">83.4%</text>
+  <text x="600" y="230" font-size="12" font-weight="600" fill="#202020" text-anchor="middle">86.0%</text>
+  <text x="720" y="192" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">88.0%</text>
+
+  <text x="120" y="359" font-size="11.5" fill="#666666" text-anchor="middle">80.8%</text>
+  <text x="480" y="340" font-size="11.5" fill="#666666" text-anchor="middle">81.8%</text>
+  <text x="600" y="324" font-size="11.5" fill="#666666" text-anchor="middle">82.7%</text>
+  <text x="720" y="309" font-size="12" font-weight="600" fill="#666666" text-anchor="middle">83.5%</text>
+
+  <text x="580" y="206" font-size="12.5" font-weight="700" fill="#202020" text-anchor="middle">Treatment Cohort (AC)</text>
+  <text x="580" y="352" font-size="12.5" font-weight="700" fill="#666666" text-anchor="middle">Waitlist Control (BL)</text>
+
+  <rect x="118" y="378" width="222" height="36" rx="3" fill="#F5F5F5" stroke="#DDDDDD" stroke-width="1"/>
+  <text x="229" y="394" font-size="11" font-weight="700" fill="#202020" text-anchor="middle">Pre-launch parallel trends verified</text>
+  <text x="229" y="408" font-size="10.5" fill="#555555" text-anchor="middle">Gap &lt;= 0.2 pp across Q-2 to Q0</text>
+
+  <path d="M 734 205 L 744 205 L 744 287 L 734 287" fill="none" stroke="#2E7D32" stroke-width="2.2"/>
+  <text x="754" y="241" font-size="13" font-weight="700" fill="#2E7D32">Causal Lift: +4.5 pp</text>
+  <text x="754" y="257" font-size="11.5" fill="#2E7D32">Verified net DiD effect</text>
+
+  <path d="M 734 291 L 744 291 L 744 336 L 734 336" fill="none" stroke="#888888" stroke-width="1.8"/>
+  <text x="754" y="311" font-size="12.5" font-weight="600" fill="#555555">Market Drift: +2.5 pp</text>
+  <text x="754" y="326" font-size="11" fill="#777777">Would have happened anyway</text>
+
+  <rect x="740" y="102" width="180" height="82" rx="3" fill="#F5F5F5" stroke="#D5D5D5" stroke-width="1"/>
+  <rect x="740" y="102" width="4" height="82" fill="#1565C0"/>
+  <text x="752" y="121" font-size="11.5" font-weight="700" fill="#1565C0">Q3 ATTRIBUTION CHECK</text>
+  <text x="752" y="139" font-size="11" fill="#555555">Naive Before/After: +7.0 pp</text>
+  <text x="752" y="155" font-size="11.5" font-weight="700" fill="#2E7D32">Verified Net Lift: +4.5 pp</text>
+  <text x="752" y="172" font-size="10.5" fill="#202020">36% of raw lift = market drift</text>
+
+  <text x="120" y="454" font-size="12" fill="#202020" text-anchor="middle">Q-2</text>
+  <text x="240" y="454" font-size="12" fill="#202020" text-anchor="middle">Q-1</text>
+  <text x="360" y="454" font-size="12" font-weight="700" fill="#1565C0" text-anchor="middle">Q0</text>
+  <text x="480" y="454" font-size="12" fill="#202020" text-anchor="middle">Q1</text>
+  <text x="600" y="454" font-size="12" fill="#202020" text-anchor="middle">Q2</text>
+  <text x="720" y="454" font-size="12" font-weight="700" fill="#202020" text-anchor="middle">Q3</text>
+  <text x="420" y="478" font-size="11.5" fill="#666666" text-anchor="middle">Evaluation Timeline (Quarters Relative to Pilot Launch; Waitlist Cohort Receives Rollout in Q4)</text>
+
+  <line x1="40" y1="500" x2="920" y2="500" stroke="#E0E0E0" stroke-width="1"/>
+  <text x="40" y="520" font-size="10.5" fill="#666666">Source: [Worked Model] applying waitlist-control and DiD logic (Shadish, Cook, &amp; Campbell, 2002; Angrist &amp; Pischke, 2009). Axis break at 0%-76%.</text>
+</svg>

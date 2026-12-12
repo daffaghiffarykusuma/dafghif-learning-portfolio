@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <g font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="40" y="32" font-size="13" fill="#555555">Figure 3.1 | Behavior Engineering Leverage Hierarchy (Gilbert, 1978) | [Conceptual]</text>
+    <text x="40" y="58" font-size="18" font-weight="700" fill="#111111">Gilbert's Behavior Engineering Model places environmental leverage</text>
+    <text x="40" y="80" font-size="18" font-weight="700" fill="#111111">ahead of individual skill training in diagnosing workplace performance</text>
+    <line x1="40" y1="96" x2="920" y2="96" stroke="#202020" stroke-width="1.5"/>
+
+    <text x="85" y="128" font-size="11" font-weight="700" fill="#2E7D32" text-anchor="middle">HIGHEST</text>
+    <text x="85" y="142" font-size="11" font-weight="700" fill="#2E7D32" text-anchor="middle">LEVERAGE</text>
+
+    <polygon points="85,152 75,168 81,168 81,288 89,288 89,168 95,168" fill="#2E7D32"/>
+    <rect x="81" y="306" width="8" height="124" fill="#B8B8B8"/>
+
+    <text x="85" y="450" font-size="11" font-weight="700" fill="#555555" text-anchor="middle">TRAIN LAST</text>
+    <text x="85" y="465" font-size="11" fill="#666666" text-anchor="middle">(Only if verified)</text>
+
+    <text x="272" y="124" font-size="12" font-weight="700" fill="#555555" text-anchor="middle">1. INFORMATIONAL</text>
+    <text x="535" y="124" font-size="12" font-weight="700" fill="#555555" text-anchor="middle">2. INSTRUMENTAL</text>
+    <text x="798" y="124" font-size="12" font-weight="700" fill="#555555" text-anchor="middle">3. MOTIVATIONAL</text>
+
+    <rect x="150" y="136" width="770" height="26" fill="#F5F5F5"/>
+    <rect x="150" y="136" width="5" height="26" fill="#2E7D32"/>
+    <text x="166" y="153" font-size="12" font-weight="700" fill="#2E7D32">TIER 1: ENVIRONMENTAL SUPPORTS (System Design, Check First: Higher Leverage, Lower Unit Cost)</text>
+
+    <rect x="150" y="168" width="244" height="120" fill="#FFFFFF" stroke="#202020" stroke-width="1"/>
+    <rect x="150" y="168" width="244" height="5" fill="#2E7D32"/>
+    <text x="164" y="192" font-size="11" font-weight="700" fill="#2E7D32">PRIORITY 1</text>
+    <text x="164" y="211" font-size="14" font-weight="700" fill="#111111">Data &amp; Role Clarity</text>
+    <text x="164" y="234" font-size="12" fill="#333333">&#8226; Clear roles &amp; observable goals</text>
+    <text x="164" y="253" font-size="12" fill="#333333">&#8226; Timely, specific work feedback</text>
+    <text x="164" y="272" font-size="12" fill="#333333">&#8226; Explicit priority trade-offs</text>
+
+    <rect x="413" y="168" width="244" height="120" fill="#FFFFFF" stroke="#202020" stroke-width="1"/>
+    <rect x="413" y="168" width="244" height="5" fill="#2E7D32"/>
+    <text x="427" y="192" font-size="11" font-weight="700" fill="#2E7D32">PRIORITY 2</text>
+    <text x="427" y="211" font-size="14" font-weight="700" fill="#111111">Instruments &amp; Resources</text>
+    <text x="427" y="234" font-size="12" fill="#333333">&#8226; Viable workload &amp; team capacity</text>
+    <text x="427" y="253" font-size="12" fill="#333333">&#8226; Reliable tools &amp; clean SOPs</text>
+    <text x="427" y="272" font-size="12" fill="#333333">&#8226; Smooth cross-team handoffs</text>
+
+    <rect x="676" y="168" width="244" height="120" fill="#FFFFFF" stroke="#202020" stroke-width="1"/>
+    <rect x="676" y="168" width="244" height="5" fill="#2E7D32"/>
+    <text x="690" y="192" font-size="11" font-weight="700" fill="#2E7D32">PRIORITY 3</text>
+    <text x="690" y="211" font-size="14" font-weight="700" fill="#111111">Incentives &amp; Safety</text>
+    <text x="690" y="234" font-size="12" fill="#333333">&#8226; KPIs aligned to real outcomes</text>
+    <text x="690" y="253" font-size="12" fill="#333333">&#8226; Fair recognition &amp; zero blame</text>
+    <text x="690" y="272" font-size="12" fill="#333333">&#8226; Safe channels to surface risks</text>
+
+    <rect x="150" y="306" width="770" height="26" fill="#F5F5F5"/>
+    <rect x="150" y="306" width="5" height="26" fill="#B8B8B8"/>
+    <text x="166" y="323" font-size="12" font-weight="700" fill="#555555">TIER 2: INDIVIDUAL REPERTOIRE (Person-Level, Check Second: Lower Systemic Leverage, Higher Cost)</text>
+
+    <rect x="150" y="338" width="244" height="120" fill="#FFFFFF" stroke="#B8B8B8" stroke-width="1.5"/>
+    <rect x="150" y="338" width="244" height="5" fill="#B8B8B8"/>
+    <text x="164" y="362" font-size="11" font-weight="700" fill="#555555">PRIORITY 4</text>
+    <text x="164" y="381" font-size="14" font-weight="700" fill="#111111">Knowledge &amp; Training</text>
+    <text x="164" y="404" font-size="12" fill="#444444">&#8226; Targeted competency-based OJT</text>
+    <text x="164" y="423" font-size="12" fill="#444444">&#8226; Active practice with feedback</text>
+    <text x="164" y="442" font-size="12" fill="#444444">&#8226; Job aids for edge-case tasks</text>
+
+    <rect x="413" y="338" width="244" height="120" fill="#FFFFFF" stroke="#B8B8B8" stroke-width="1.5"/>
+    <rect x="413" y="338" width="244" height="5" fill="#B8B8B8"/>
+    <text x="427" y="362" font-size="11" font-weight="700" fill="#555555">PRIORITY 5</text>
+    <text x="427" y="381" font-size="14" font-weight="700" fill="#111111">Selection &amp; Capacity</text>
+    <text x="427" y="404" font-size="12" fill="#444444">&#8226; Structured role-fit selection</text>
+    <text x="427" y="423" font-size="12" fill="#444444">&#8226; Sustainable cognitive pacing</text>
+    <text x="427" y="442" font-size="12" fill="#444444">&#8226; Ergonomic task design</text>
+
+    <rect x="676" y="338" width="244" height="120" fill="#FFFFFF" stroke="#B8B8B8" stroke-width="1.5"/>
+    <rect x="676" y="338" width="244" height="5" fill="#B8B8B8"/>
+    <text x="690" y="362" font-size="11" font-weight="700" fill="#555555">PRIORITY 6</text>
+    <text x="690" y="381" font-size="14" font-weight="700" fill="#111111">Motives &amp; Alignment</text>
+    <text x="690" y="404" font-size="12" fill="#444444">&#8226; Intrinsic career &amp; mission fit</text>
+    <text x="690" y="423" font-size="12" fill="#444444">&#8226; Autonomy &amp; mastery pathways</text>
+    <text x="690" y="442" font-size="12" fill="#444444">&#8226; Rarely fixed by pep talks</text>
+
+    <rect x="40" y="492" width="880" height="46" fill="#F5F5F5"/>
+    <rect x="40" y="492" width="5" height="46" fill="#1565C0"/>
+    <text x="58" y="511" font-size="12" font-weight="700" fill="#1565C0">Systems Principle (Rummler &amp; Brache, 1995): <tspan font-weight="400" fill="#202020">"Pit a good performer against a bad system, and the system wins almost every time."</tspan></text>
+    <text x="58" y="529" font-size="11.5" fill="#555555">Audit Priorities 1 to 3 before funding Tier 2 training. Exact system-versus-skill ratios vary by context; no fixed universal split is assumed.</text>
+
+    <text x="40" y="562" font-size="11" fill="#666666">Source: Adapted from Gilbert (1978), Human Competence: Engineering Worthy Performance; Rummler &amp; Brache (1995). Conceptual leverage hierarchy.</text>
+  </g>
+</svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <text x="40" y="30" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#555555">Figure 10.4 | Annual Executive Governance Cadence (Q1 to Q4) | [Conceptual: E9.1-E10.3]</text>
+  <text x="40" y="55" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">Four 60-minute Quarterly Kindness Capital Reviews institutionalize</text>
+  <text x="40" y="77" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#111111">Effective Altruism alongside financial governance</text>
+  <line x1="40" y1="92" x2="920" y2="92" stroke="#202020" stroke-width="1.5"/>
+
+  <!-- Time Axis Quarter Banners (x=40, 265, 490, 715; each w=205, gap=20) -->
+  <!-- Q1 -->
+  <rect x="40" y="112" width="205" height="44" rx="3" fill="#202020"/>
+  <text x="142.5" y="131" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Q1: ALLOCATE</text>
+  <text x="142.5" y="147" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#E0E0E0">60-Min Review + Q1 QBR</text>
+
+  <!-- Arrow Q1->Q2 -->
+  <line x1="247" y1="134" x2="259" y2="134" stroke="#202020" stroke-width="2"/>
+  <polygon points="258,129 264,134 258,139" fill="#202020"/>
+
+  <!-- Q2 -->
+  <rect x="265" y="112" width="205" height="44" rx="3" fill="#1565C0"/>
+  <text x="367.5" y="131" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Q2: PROTECT</text>
+  <text x="367.5" y="147" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#F5F5F5">60-Min Review + Q2 QBR</text>
+
+  <!-- Arrow Q2->Q3 -->
+  <line x1="472" y1="134" x2="484" y2="134" stroke="#202020" stroke-width="2"/>
+  <polygon points="483,129 489,134 483,139" fill="#202020"/>
+
+  <!-- Q3 -->
+  <rect x="490" y="112" width="205" height="44" rx="3" fill="#202020"/>
+  <text x="592.5" y="131" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Q3: CALIBRATE</text>
+  <text x="592.5" y="147" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#E0E0E0">60-Min Review + Q3 QBR</text>
+
+  <!-- Arrow Q3->Q4 -->
+  <line x1="697" y1="134" x2="709" y2="134" stroke="#202020" stroke-width="2"/>
+  <polygon points="708,129 714,134 708,139" fill="#202020"/>
+
+  <!-- Q4 -->
+  <rect x="715" y="112" width="205" height="44" rx="3" fill="#2E7D32"/>
+  <text x="817.5" y="131" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Q4: COMPOUND</text>
+  <text x="817.5" y="147" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#F5F5F5">60-Min Review + Q4 QBR</text>
+
+  <!-- Band 1: Core Review Agenda (y=170, h=124) -->
+  <!-- Q1 Agenda -->
+  <rect x="40" y="170" width="205" height="124" rx="3" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+  <text x="52" y="190" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#555555">CORE AGENDA</text>
+  <text x="52" y="212" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">1. 4-Layer Root-Cause Audit</text>
+  <text x="52" y="234" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">2. Lock ITN Capital Portfolio</text>
+  <text x="52" y="256" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">3. Pre-Register Pilot Controls</text>
+  <text x="52" y="278" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">4. Set Kill / Scale Rules</text>
+
+  <!-- Q2 Agenda -->
+  <rect x="265" y="170" width="205" height="124" rx="3" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+  <text x="277" y="190" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#1565C0">CORE AGENDA</text>
+  <text x="277" y="212" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">1. 5 Leading Strain Signals</text>
+  <text x="277" y="234" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">2. JD-R Workload Cap Check</text>
+  <text x="277" y="256" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">3. Hiring Rubric Bias Audit</text>
+  <text x="277" y="278" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">4. Horizon 1 Execution Check</text>
+
+  <!-- Q3 Agenda -->
+  <rect x="490" y="170" width="205" height="124" rx="3" fill="#FFFFFF" stroke="#D0D0D0" stroke-width="1"/>
+  <text x="502" y="190" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#555555">CORE AGENDA</text>
+  <text x="502" y="212" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">1. Rater Calibration Session</text>
+  <text x="502" y="234" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">2. Day 30/90 OJT L3 Transfer</text>
+  <text x="502" y="256" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">3. Waitlist Control Readout</text>
+  <text x="502" y="278" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">4. Giver Fatigue &amp; POS Pulse</text>
+
+  <!-- Q4 Agenda -->
+  <rect x="715" y="170" width="205" height="124" rx="3" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="727" y="190" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="700" fill="#2E7D32">CORE AGENDA</text>
+  <text x="727" y="212" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">1. Audited ROTI Waterfall</text>
+  <text x="727" y="234" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">2. Scale / Iterate / Kill Vote</text>
+  <text x="727" y="256" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">3. Dual-Gate Promotion Audit</text>
+  <text x="727" y="278" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#202020">4. Next-Year Capex Approval</text>
+
+  <!-- Band 2: Mandatory Executive Packet (y=306, h=70) -->
+  <rect x="40" y="306" width="205" height="70" rx="3" fill="#F5F5F5"/>
+  <text x="52" y="325" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#555555">BOARD PACKET ARTIFACT</text>
+  <text x="52" y="345" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">ITN Portfolio Map &amp;</text>
+  <text x="52" y="362" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Pre-Registration Charter</text>
+
+  <rect x="265" y="306" width="205" height="70" rx="3" fill="#F5F5F5"/>
+  <text x="277" y="325" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565C0">BOARD PACKET ARTIFACT</text>
+  <text x="277" y="345" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Lead-Lag Strain Index &amp;</text>
+  <text x="277" y="362" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Hiring Fairness Scorecard</text>
+
+  <rect x="490" y="306" width="205" height="70" rx="3" fill="#F5F5F5"/>
+  <text x="502" y="325" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#555555">BOARD PACKET ARTIFACT</text>
+  <text x="502" y="345" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Assessor Noise Audit &amp;</text>
+  <text x="502" y="362" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Control-Cohort Lift Sheet</text>
+
+  <rect x="715" y="306" width="205" height="70" rx="3" fill="#F5F5F5"/>
+  <text x="727" y="325" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2E7D32">BOARD PACKET ARTIFACT</text>
+  <text x="727" y="345" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">CFO ROTI Waterfall &amp;</text>
+  <text x="727" y="362" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#202020">Dual-Gate Integrity Ledger</text>
+
+  <!-- Band 3: Binding Decision Gate & Owners (y=388, h=74) -->
+  <rect x="40" y="388" width="205" height="74" rx="3" fill="#FFFFFF" stroke="#202020" stroke-width="1.2"/>
+  <text x="52" y="408" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#202020">BINDING GATE &amp; OWNERS</text>
+  <text x="52" y="428" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#C62828">Defund low-ITN perks</text>
+  <text x="52" y="448" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">CEO + CFO + CHRO</text>
+
+  <rect x="265" y="388" width="205" height="74" rx="3" fill="#FFFFFF" stroke="#1565C0" stroke-width="1.2"/>
+  <text x="277" y="408" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565C0">BINDING GATE &amp; OWNERS</text>
+  <text x="277" y="428" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#1565C0">Trigger workload relief</text>
+  <text x="277" y="448" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">COO + Line VPs + HR</text>
+
+  <rect x="490" y="388" width="205" height="74" rx="3" fill="#FFFFFF" stroke="#202020" stroke-width="1.2"/>
+  <text x="502" y="408" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#202020">BINDING GATE &amp; OWNERS</text>
+  <text x="502" y="428" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#202020">Recalibrate noisy raters</text>
+  <text x="502" y="448" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">CHRO + Dept Heads</text>
+
+  <rect x="715" y="388" width="205" height="74" rx="3" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="727" y="408" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2E7D32">BINDING GATE &amp; OWNERS</text>
+  <text x="727" y="428" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#2E7D32">Zero toxic promotion waivers</text>
+  <text x="727" y="448" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#555555">CEO + CFO + Board</text>
+
+  <!-- Annual Compounding Feedback Loop (Q4 back to Q1) -->
+  <path d="M 817.5 462 L 817.5 498 L 142.5 498 L 142.5 470" fill="none" stroke="#2E7D32" stroke-width="2" stroke-dasharray="6,4"/>
+  <polygon points="137.5,472 142.5,463 147.5,472" fill="#2E7D32"/>
+
+  <rect x="170" y="484" width="620" height="28" rx="14" fill="#F5F5F5" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="480" y="502" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="700" fill="#2E7D32">Compounding Loop: Q4 Verified ROTI &amp; Kill-Savings Fund Next Year's Q1 ITN Reallocation</text>
+
+  <!-- Footer -->
+  <text x="40" y="576" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#666666">Source: Author's Quarterly Kindness Capital Governance Framework, synchronized to QBR cycles and Tool 10.1 Board Packet.</text>
+</svg>

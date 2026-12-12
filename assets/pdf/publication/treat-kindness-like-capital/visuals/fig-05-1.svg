@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+
+  <text x="40" y="32" font-size="13" fill="#555555">Figure 5.1 | Personnel Selection Operational Validity (Mean ρ, 0.00 to 0.50) | [Empirical: E5.1]</text>
+  <text x="40" y="56" font-size="18" font-weight="700" fill="#111111">Structured interviews (ρ = .42) more than double the operational validity</text>
+  <text x="40" y="78" font-size="18" font-weight="700" fill="#111111">of unstructured interviews (ρ = .19) and outperform resume-tenure filters</text>
+  <line x1="40" y1="94" x2="920" y2="94" stroke="#202020" stroke-width="1.5"/>
+
+  <rect x="40" y="106" width="11" height="11" fill="#2E7D32"/>
+  <text x="56" y="116" font-size="11.5" fill="#333333">Top Evidence Method (#1)</text>
+  <rect x="215" y="106" width="11" height="11" fill="#202020"/>
+  <text x="231" y="116" font-size="11.5" fill="#333333">Validated Structured Tool</text>
+  <rect x="390" y="106" width="11" height="11" fill="#B8B8B8"/>
+  <text x="406" y="116" font-size="11.5" fill="#333333">Personality Baseline</text>
+  <rect x="535" y="106" width="11" height="11" fill="#C62828"/>
+  <text x="551" y="116" font-size="11.5" fill="#333333">Low-Validity Default</text>
+
+  <line x1="335" y1="128" x2="335" y2="446" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="415" y1="128" x2="415" y2="446" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="495" y1="128" x2="495" y2="446" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="575" y1="128" x2="575" y2="446" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="655" y1="128" x2="655" y2="446" stroke="#EEEEEE" stroke-width="1"/>
+  <line x1="255" y1="128" x2="255" y2="446" stroke="#202020" stroke-width="1.5"/>
+
+  <text x="244" y="146" font-size="13" font-weight="700" fill="#111111" text-anchor="end">Structured Interviews</text>
+  <rect x="255" y="130" width="336" height="22" fill="#2E7D32"/>
+  <text x="599" y="146" font-size="13" font-weight="700" fill="#2E7D32">0.42 (#1)</text>
+
+  <text x="244" y="181" font-size="13" fill="#202020" text-anchor="end">Job Knowledge Tests</text>
+  <rect x="255" y="165" width="320" height="22" fill="#202020"/>
+  <text x="583" y="181" font-size="13" font-weight="600" fill="#202020">0.40</text>
+
+  <text x="244" y="216" font-size="13" fill="#202020" text-anchor="end">Empirically Keyed Biodata</text>
+  <rect x="255" y="200" width="304" height="22" fill="#202020"/>
+  <text x="567" y="216" font-size="13" font-weight="600" fill="#202020">0.38</text>
+
+  <text x="244" y="251" font-size="13" fill="#202020" text-anchor="end">Work Sample Tests</text>
+  <rect x="255" y="235" width="264" height="22" fill="#202020"/>
+  <text x="527" y="251" font-size="13" font-weight="600" fill="#202020">0.33</text>
+
+  <text x="244" y="286" font-size="13" fill="#202020" text-anchor="end">Cognitive Ability (GMA)</text>
+  <rect x="255" y="270" width="248" height="22" fill="#202020"/>
+  <text x="511" y="286" font-size="13" font-weight="600" fill="#202020">0.31</text>
+
+  <text x="244" y="321" font-size="13" fill="#202020" text-anchor="end">Integrity Tests</text>
+  <rect x="255" y="305" width="248" height="22" fill="#202020"/>
+  <text x="511" y="321" font-size="13" font-weight="600" fill="#202020">0.31</text>
+
+  <text x="244" y="356" font-size="13" fill="#555555" text-anchor="end">Conscientiousness (Trait)</text>
+  <rect x="255" y="340" width="152" height="22" fill="#B8B8B8"/>
+  <text x="415" y="356" font-size="13" fill="#555555">0.19</text>
+
+  <text x="244" y="391" font-size="13" font-weight="700" fill="#C62828" text-anchor="end">Unstructured Interviews</text>
+  <rect x="255" y="375" width="152" height="22" fill="#C62828"/>
+  <text x="415" y="391" font-size="13" font-weight="700" fill="#C62828">0.19 (-0.23 vs. #1)</text>
+
+  <text x="244" y="426" font-size="13" font-weight="700" fill="#C62828" text-anchor="end">Years of Job Experience</text>
+  <rect x="255" y="410" width="56" height="22" fill="#C62828"/>
+  <text x="319" y="426" font-size="13" font-weight="700" fill="#C62828">0.07 (Weak proxy)</text>
+
+  <line x1="255" y1="446" x2="655" y2="446" stroke="#202020" stroke-width="1"/>
+  <text x="255" y="464" font-size="12" fill="#444444" text-anchor="middle">0.00</text>
+  <text x="335" y="464" font-size="12" fill="#444444" text-anchor="middle">0.10</text>
+  <text x="415" y="464" font-size="12" fill="#444444" text-anchor="middle">0.20</text>
+  <text x="495" y="464" font-size="12" fill="#444444" text-anchor="middle">0.30</text>
+  <text x="575" y="464" font-size="12" fill="#444444" text-anchor="middle">0.40</text>
+  <text x="655" y="464" font-size="12" fill="#444444" text-anchor="middle">0.50</text>
+  <text x="455" y="486" font-size="12" fill="#555555" text-anchor="middle">Operational Validity (ρ, corrected for criterion unreliability &amp; range restriction)</text>
+
+  <rect x="685" y="130" width="235" height="316" fill="#F5F5F5"/>
+  <rect x="685" y="130" width="4" height="316" fill="#1565C0"/>
+
+  <text x="702" y="155" font-size="12" font-weight="700" fill="#1565C0">2022 RECALIBRATION INSIGHTS</text>
+
+  <text x="702" y="182" font-size="12.5" font-weight="700" fill="#111111">2.2x Predictive Advantage</text>
+  <text x="702" y="200" font-size="11.5" fill="#333333">Structured interviews (.42) more</text>
+  <text x="702" y="216" font-size="11.5" fill="#333333">than double the accuracy of</text>
+  <text x="702" y="232" font-size="11.5" fill="#333333">unstructured gut-feel chats (.19).</text>
+
+  <line x1="702" y1="248" x2="904" y2="248" stroke="#DDDDDD" stroke-width="1"/>
+
+  <text x="702" y="270" font-size="12.5" font-weight="700" fill="#111111">Fairness &amp; Accuracy Align</text>
+  <text x="702" y="288" font-size="11.5" fill="#333333">Structured interviews (.42) and</text>
+  <text x="702" y="304" font-size="11.5" fill="#333333">work samples (.33) outperform</text>
+  <text x="702" y="320" font-size="11.5" fill="#333333">GMA (.31) with smaller subgroup</text>
+  <text x="702" y="336" font-size="11.5" fill="#333333">score gaps when standardized.</text>
+
+  <line x1="702" y1="352" x2="904" y2="352" stroke="#DDDDDD" stroke-width="1"/>
+
+  <text x="702" y="374" font-size="12.5" font-weight="700" fill="#C62828">The Tenure Proxy Trap</text>
+  <text x="702" y="392" font-size="11.5" fill="#333333">Years of job experience (.07)</text>
+  <text x="702" y="408" font-size="11.5" fill="#333333">ranks near the bottom, yet still</text>
+  <text x="702" y="424" font-size="11.5" fill="#333333">dominates resume cutoffs.</text>
+
+  <text x="40" y="522" font-size="11" fill="#666666">Source: Sackett, P. R., Zhang, C., Berry, C. M., &amp; Lievens, F. (2022), Journal of Applied Psychology, 107(11), 2040-2068, Table 3 [E5.1].</text>
+</svg>
