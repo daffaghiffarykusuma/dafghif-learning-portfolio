@@ -3,43 +3,23 @@ import path from 'node:path';
 import { effectiveHeaderFailures } from './hosting-headers.ts';
 import { createShippedArtifactPolicy } from './shipped-artifact-policy.ts';
 
-export type DeployedSiteCheckOptions = {
-  baseUrl: string;
-  rootDir?: string;
-  // Sent as x-vercel-protection-bypass so protected preview deployments can be checked.
-  protectionBypass?: string;
-  fetch?: typeof fetch;
-};
-
+export type DeployedSiteCheckOptions = { baseUrl: string; rootDir?: string; protectionBypass?: string; fetch?: typeof fetch };
 export type DeployedSiteCheckResult = { failures: string[]; checkedPaths: string[] };
 
 const MISSING_PATH = '/__deployed-site-check-missing__';
 
-// Checks a deployed copy of the site: every page and production probe is served,
-// and each kind of path receives the Hosting Header Contract headers. Local
-// previews cannot prove this because they do not apply the host's header rules.
 export const checkDeployedSite = async ({
-  baseUrl,
-  rootDir = process.cwd(),
-  protectionBypass,
-  fetch: fetchImpl = fetch
+  baseUrl, rootDir = process.cwd(), protectionBypass, fetch: fetchImpl = fetch
 }: DeployedSiteCheckOptions): Promise<DeployedSiteCheckResult> => {
-  const failures: string[] = [];
-  const checkedPaths: string[] = [];
+  const failures: string[] = [], checkedPaths: string[] = [];
   const base = new URL(baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`);
-  const requestHeaders: Record<string, string> = protectionBypass
-    ? { 'x-vercel-protection-bypass': protectionBypass }
-    : {};
+  const reqHeaders: Record<string, string> = protectionBypass ? { 'x-vercel-protection-bypass': protectionBypass } : {};
 
   const get = async (pathname: string, { expectStatus = 200, readBody = false } = {}) => {
     checkedPaths.push(pathname);
     let response: Response;
-    try {
-      response = await fetchImpl(new URL(pathname.slice(1), base), { headers: requestHeaders, redirect: 'manual' });
-    } catch (error) {
-      failures.push(`${pathname}: request failed (${(error as Error).message})`);
-      return null;
-    }
+    try { response = await fetchImpl(new URL(pathname.slice(1), base), { headers: reqHeaders, redirect: 'manual' }); }
+    catch (e) { failures.push(`${pathname}: request failed (${(e as Error).message})`); return null; }
     const body = readBody ? await response.text() : (await response.body?.cancel(), '');
     if (response.status >= 300 && response.status < 400) {
       failures.push(`${pathname}: redirected to ${response.headers.get('location') ?? 'an unknown location'}; is deployment protection on?`);
@@ -51,56 +31,44 @@ export const checkDeployedSite = async ({
     }
     return { response, body };
   };
+  const checkHeaders = (p: string, r: Response) => failures.push(...effectiveHeaderFailures(p, p, (n) => r.headers.get(n)));
 
-  const checkHeaders = (pathname: string, response: Response) => {
-    failures.push(...effectiveHeaderFailures(pathname, pathname, (name) => response.headers.get(name)));
-  };
-
-  const rootPages = (await readdir(rootDir))
-    .filter((file) => file.endsWith('.html') && file !== '404.html')
-    .sort();
+  const [rootEntries, viewerEntries] = await Promise.all([
+    readdir(rootDir),
+    readdir(path.join(rootDir, 'assets/portfolio-viewers'))
+  ]);
+  const rootPages = rootEntries.filter((f) => f.endsWith('.html') && f !== '404.html').sort();
+  const pagePaths = ['/', ...rootPages.map((f) => `/${f}`)];
+  const pageResults = await Promise.all(pagePaths.map((p) => get(p, { readBody: true })));
   const immutableAssets = new Set<string>();
-  for (const page of ['/', ...rootPages.map((file) => `/${file}`)]) {
-    const result = await get(page, { readBody: true });
-    if (!result) continue;
-    checkHeaders(page, result.response);
-    if (!result.response.headers.get('content-type')?.includes('text/html')) {
-      failures.push(`${page}: expected an HTML content type`);
-    }
-    for (const match of result.body.matchAll(/["'](?:\.?\/)?(assets\/immutable\/[^"'?#]+)/g)) {
-      immutableAssets.add(`/${match[1]}`);
-    }
-  }
+  pagePaths.forEach((p, i) => {
+    const res = pageResults[i];
+    if (!res) return;
+    checkHeaders(p, res.response);
+    if (!res.response.headers.get('content-type')?.includes('text/html')) failures.push(`${p}: expected an HTML content type`);
+    for (const m of res.body.matchAll(/["'](?:\.?\/)?(assets\/immutable\/[^"'?#]+)/g)) immutableAssets.add(`/${m[1]}`);
+  });
 
-  // One immutable asset per type is enough to prove the cache rule applies.
+  const sortedImmutable = [...immutableAssets].sort();
   const immutableSamples = ['.css', '.js'].flatMap((ext) => {
-    const sample = [...immutableAssets].sort().find((asset) => asset.endsWith(ext));
+    const sample = sortedImmutable.find((a) => a.endsWith(ext));
     return sample ? [sample] : [];
   });
   if (!immutableSamples.length) failures.push('/: pages reference no assets/immutable/ files');
 
-  const viewers = (await readdir(path.join(rootDir, 'assets/portfolio-viewers')))
-    .filter((file) => file.endsWith('.html'))
-    .sort();
-  const probes = createShippedArtifactPolicy({ rootDir })
-    .productionProbeFacts()
-    .map((probe) => probe.requestPath)
-    .filter((requestPath) => !rootPages.includes(requestPath.slice(1)));
-
-  for (const pathname of [
-    ...immutableSamples,
-    ...(viewers[0] ? [`/assets/portfolio-viewers/${viewers[0]}`] : []),
-    ...probes
-  ]) {
-    const result = await get(pathname);
-    if (result) checkHeaders(pathname, result.response);
-  }
-
-  const missing = await get(MISSING_PATH, { expectStatus: 404, readBody: true });
+  const viewers = viewerEntries.filter((f) => f.endsWith('.html')).sort();
+  const rootSet = new Set(rootPages);
+  const probes = createShippedArtifactPolicy({ rootDir }).productionProbeFacts()
+    .map((p) => p.requestPath).filter((p) => !rootSet.has(p.slice(1)));
+  const assetPaths = [...immutableSamples, ...(viewers[0] ? [`/assets/portfolio-viewers/${viewers[0]}`] : []), ...probes];
+  const [assetResults, missing] = await Promise.all([
+    Promise.all(assetPaths.map((p) => get(p))),
+    get(MISSING_PATH, { expectStatus: 404, readBody: true })
+  ]);
+  assetPaths.forEach((p, i) => { if (assetResults[i]) checkHeaders(p, assetResults[i]!.response); });
   if (missing) {
     checkHeaders(MISSING_PATH, missing.response);
     if (!/<title>[^<]*not found/i.test(missing.body)) failures.push(`${MISSING_PATH}: expected the site's not-found page`);
   }
-
   return { failures, checkedPaths };
 };

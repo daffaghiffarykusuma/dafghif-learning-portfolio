@@ -2,512 +2,240 @@ import { portfolioDiscoveryFilters } from '../../src/portfolio-discovery.ts';
 import { createEngagementInquiryHref } from '../../src/site/engagement-inquiry-journey.ts';
 import { createShippedArtifactPolicy } from '../site/shipped-artifact-policy.ts';
 import {
-  caseStudyPagePath,
-  createCaseStudyPublication,
-  type CaseStudy,
-  type CaseStudyPublication
+  EVIDENCE_PHOTOGRAPH, asRecord, asRecords, caseStudyPagePath, createCaseStudyPublication,
+  normalizePortfolioImage, normalizeStringArray, normalizeText,
+  type CaseStudy, type CaseStudyPublication, type PortfolioImage
 } from './case-study-publication.ts';
 
+export { EVIDENCE_PHOTOGRAPH, normalizePortfolioImage, normalizeText, type PortfolioImage };
 export const PORTFOLIO_ITEM_SCHEMA_VERSION = 1;
 
-export type ProofPoint = {
-  claim: string;
-  sourceBasis: string;
-  confidence: string;
-};
-
-export type PortfolioItemProof = {
-  visibleProofLine: string;
-  workQuality: ProofPoint[];
-  impact: ProofPoint[];
-};
-
-// An authentic photograph from the work may fill its card frame; Product Thumbnails
-// are always shown whole so their title text is never cropped.
-export const EVIDENCE_PHOTOGRAPH = 'evidence-photograph' as const;
-export type PortfolioImage = { src: string; alt: string; kind?: typeof EVIDENCE_PHOTOGRAPH };
-
+export type ProofPoint = { claim: string; sourceBasis: string; confidence: string };
+export type PortfolioItemProof = { visibleProofLine: string; workQuality: ProofPoint[]; impact: ProofPoint[] };
 export type PortfolioItem = {
-  id: string;
-  title: string;
-  practiceArea: string;
-  tags: string[];
-  description: string;
-  audience?: string;
-  image: PortfolioImage;
-  sourceArtifact: string;
-  sourceType: string;
-  portfolioItemUrl: string;
-  /** Derived from the title through the Engagement Inquiry Journey. */
-  discussUrl: string;
-  proof: PortfolioItemProof;
+  id: string; title: string; practiceArea: string; tags: string[]; description: string; audience?: string;
+  image: PortfolioImage; sourceArtifact: string; sourceType: string; portfolioItemUrl: string;
+  discussUrl: string; proof: PortfolioItemProof;
 };
-
 export type PortfolioCatalogData = {
-  schemaVersion: typeof PORTFOLIO_ITEM_SCHEMA_VERSION;
-  generatedFrom: string;
-  generatedAt: string;
-  portfolioItemCount: number;
-  portfolioItems: PortfolioItem[];
+  schemaVersion: typeof PORTFOLIO_ITEM_SCHEMA_VERSION; generatedFrom: string; generatedAt: string;
+  portfolioItemCount: number; portfolioItems: PortfolioItem[];
 };
-
-export type PortfolioItemSourceInput = {
-  schemaVersion?: unknown;
-  portfolioItemCount?: unknown;
-  featuredPortfolioItemIds?: unknown;
-  featuredCaseStudyIds?: unknown;
-  portfolioItems?: unknown;
-  caseStudies?: unknown;
-  authoredCaseStudies?: unknown;
-  [key: string]: unknown;
-};
-
-export type ProofPointSourceInput = {
-  practiceAreaDefaults?: unknown;
-  itemOverrides?: unknown;
-  [key: string]: unknown;
-};
-
-export type ValidatePortfolioItemSourceOptions = {
-  portfolioSource?: unknown;
-  proofSource?: unknown;
-};
-
+export type PortfolioItemSourceInput = Record<string, unknown>;
+export type ProofPointSourceInput = { practiceAreaDefaults?: unknown; itemOverrides?: unknown; [k: string]: unknown };
+export type ValidatePortfolioItemSourceOptions = { portfolioSource?: unknown; proofSource?: unknown };
 export type ValidatedPortfolioItemSource = {
-  failures: string[];
-  rawPortfolioItemCount: number;
-  caseStudyCount: number;
-  generatedPortfolioItemCount: number;
-  portfolioItems: PortfolioItem[];
-  caseStudyPublication: Pick<
-    CaseStudyPublication,
-    'pages' | 'pageIdentities' | 'artifactMetadataByCaseStudyId' | 'featuredPagePaths'
-  >;
+  failures: string[]; rawPortfolioItemCount: number; caseStudyCount: number;
+  generatedPortfolioItemCount: number; portfolioItems: PortfolioItem[];
+  caseStudyPublication: Pick<CaseStudyPublication, 'pages' | 'pageIdentities' | 'artifactMetadataByCaseStudyId' | 'featuredPagePaths'>;
 };
 
-const sourceFile = 'assets/data/portfolio-source.json';
-const proofFile = 'assets/data/portfolio-proof-points.json';
-const requiredPortfolioItemFields = [
-  'id',
-  'title',
-  'practiceArea',
-  'description',
-  'sourceArtifact',
-  'sourceType',
-  'portfolioItemUrl'
-];
-const requiredCaseStudyFields = ['id', 'title', 'portfolioItemTitle', 'practiceArea', 'description', 'summary', 'pagePath'];
-const requiredAuthoredCaseStudyFields = ['id', 'portfolioItemTitle', 'practiceArea', 'description', 'pagePath'];
-const requiredArtifactFields = ['id', 'title', 'description', 'href', 'sourceType', 'practiceArea'];
-// Derived by generation; leaving them in source would suggest they still steer output.
-const derivedPortfolioItemFields = ['discussUrl'];
-const derivedCaseStudyFields = ['outputPath', 'discussUrl'];
-const rootHtmlPathPattern = /^[^/\\]+\.html$/i;
+const SOURCE_FILE = 'assets/data/portfolio-source.json', PROOF_FILE = 'assets/data/portfolio-proof-points.json';
+const REQ_ITEM = ['id', 'title', 'practiceArea', 'description', 'sourceArtifact', 'sourceType', 'portfolioItemUrl'];
+const REQ_CASE = ['id', 'title', 'portfolioItemTitle', 'practiceArea', 'description', 'summary', 'pagePath'];
+const REQ_AUTHORED = ['id', 'portfolioItemTitle', 'practiceArea', 'description', 'pagePath'];
+const REQ_ARTIFACT = ['id', 'title', 'description', 'href', 'sourceType', 'practiceArea'];
+const ROOT_HTML_RE = /^[^/\\]+\.html$/i;
+const knownAreas = new Set(portfolioDiscoveryFilters.areas.filter((a) => a.value !== 'all').map((a) => a.label));
 
-const asRecord = (value: unknown): Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value)
-    ? value as Record<string, unknown>
-    : {};
+const own = (obj: Record<string, unknown>, key: string) => Object.hasOwn(obj, key) ? obj[key] : undefined;
+const describe = (v: unknown) => v === undefined || v === null ? 'missing' : typeof v === 'object' ? JSON.stringify(v) : String(v);
+const slugify = (v: unknown) => normalizeText(v).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
-const asRecords = (value: unknown) => Array.isArray(value) ? value.map(asRecord) : [];
-
-// Only text and numbers are text; anything else (null, objects) normalizes to ''
-// so validation reports the field as missing instead of as "null" or crashing.
-export const normalizeText = (value: unknown = '') =>
-  (typeof value === 'string' || typeof value === 'number' ? String(value) : '').replace(/\s+/g, ' ').trim();
-
-const normalizeStringArray = (value: unknown): string[] =>
-  Array.isArray(value) ? value.map(normalizeText).filter(Boolean) : [];
-
-export const normalizePortfolioImage = (value: unknown, fallbackAlt = ''): PortfolioImage => {
-  const image = asRecord(value);
-  return {
-    src: normalizeText(image.src),
-    alt: normalizeText(image.alt) || fallbackAlt,
-    ...(image.kind === EVIDENCE_PHOTOGRAPH ? { kind: EVIDENCE_PHOTOGRAPH } : {})
-  };
+const normalizeProof = (v: unknown): PortfolioItemProof => {
+  const p = asRecord(v);
+  const points = (arr: unknown): ProofPoint[] => Array.isArray(arr)
+    ? arr.map((e) => { const r = asRecord(e); return { claim: normalizeText(r.claim), sourceBasis: normalizeText(r.sourceBasis), confidence: normalizeText(r.confidence) }; }).filter((e) => e.claim)
+    : [];
+  return { visibleProofLine: normalizeText(p.visibleProofLine), workQuality: points(p.workQuality), impact: points(p.impact) };
 };
-
-const imageKindFailure = (value: unknown, label: string) => {
-  const kind = asRecord(value).kind;
-  return kind === undefined || kind === EVIDENCE_PHOTOGRAPH
-    ? ''
-    : `${label} image.kind must be "${EVIDENCE_PHOTOGRAPH}" when present`;
-};
-
-const normalizeProofPoint = (value: unknown): ProofPoint => {
-  const entry = asRecord(value);
-  return {
-    claim: normalizeText(entry.claim),
-    sourceBasis: normalizeText(entry.sourceBasis),
-    confidence: normalizeText(entry.confidence)
-  };
-};
-
-const normalizePortfolioItemProof = (value: unknown): PortfolioItemProof => {
-  const proof = asRecord(value);
-  return {
-    visibleProofLine: normalizeText(proof.visibleProofLine),
-    workQuality: Array.isArray(proof.workQuality)
-      ? proof.workQuality.map(normalizeProofPoint).filter((entry) => entry.claim)
-      : [],
-    impact: Array.isArray(proof.impact)
-      ? proof.impact.map(normalizeProofPoint).filter((entry) => entry.claim)
-      : []
-  };
-};
-
-const slugify = (value: unknown) =>
-  normalizeText(value)
-    .toLowerCase()
-    .replace(/&/g, ' and ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
 
 export const normalizePortfolioItem = (sourceItem: unknown): PortfolioItem => {
-  const source = asRecord(sourceItem);
-  const title = normalizeText(source.title);
-  const practiceArea = normalizeText(source.practiceArea);
-
+  const s = asRecord(sourceItem), title = normalizeText(s.title), audience = normalizeText(s.audience);
   return {
-    id: normalizeText(source.id) || slugify(title),
-    title,
-    practiceArea,
-    tags: normalizeStringArray(source.tags),
-    description: normalizeText(source.description),
-    ...(normalizeText(source.audience) ? { audience: normalizeText(source.audience) } : {}),
-    image: normalizePortfolioImage(source.image, title),
-    sourceArtifact: normalizeText(source.sourceArtifact),
-    sourceType: normalizeText(source.sourceType),
-    portfolioItemUrl: normalizeText(source.portfolioItemUrl),
-    discussUrl: createEngagementInquiryHref({ portfolioItem: title }),
-    proof: normalizePortfolioItemProof(source.proof)
+    id: normalizeText(s.id) || slugify(title), title, practiceArea: normalizeText(s.practiceArea),
+    tags: normalizeStringArray(s.tags), description: normalizeText(s.description),
+    ...(audience ? { audience } : {}), image: normalizePortfolioImage(s.image, title),
+    sourceArtifact: normalizeText(s.sourceArtifact), sourceType: normalizeText(s.sourceType),
+    portfolioItemUrl: normalizeText(s.portfolioItemUrl),
+    discussUrl: createEngagementInquiryHref({ portfolioItem: title }), proof: normalizeProof(s.proof)
   };
 };
 
 export const createPortfolioCatalogData = ({
-  generatedFrom,
-  portfolioItems,
-  generatedAt = new Date().toISOString()
+  generatedFrom, portfolioItems, generatedAt = new Date().toISOString()
 }: { generatedFrom: string; portfolioItems: PortfolioItem[]; generatedAt?: string }): PortfolioCatalogData => ({
-  schemaVersion: PORTFOLIO_ITEM_SCHEMA_VERSION,
-  generatedFrom,
-  generatedAt,
-  portfolioItemCount: portfolioItems.length,
-  portfolioItems
+  schemaVersion: PORTFOLIO_ITEM_SCHEMA_VERSION, generatedFrom, generatedAt,
+  portfolioItemCount: portfolioItems.length, portfolioItems
 });
 
-const portfolioItemForCaseStudy = (caseStudy: CaseStudy): PortfolioItem =>
-  normalizePortfolioItem({
-    id: caseStudy.id,
-    title: caseStudy.portfolioItemTitle || `${caseStudy.title} Case Study`,
-    practiceArea: caseStudy.practiceArea,
-    tags: ['case-study', ...caseStudy.tags],
-    description: caseStudy.description,
-    image: caseStudy.image,
-    sourceArtifact: caseStudyPagePath(caseStudy),
-    sourceType: 'case-study-page',
-    portfolioItemUrl: caseStudy.portfolioItemUrl || caseStudyPagePath(caseStudy)
-  });
-
-// Source values can be any JSON, and some objects cannot be turned into strings.
-const describeValue = (value: unknown) =>
-  value === undefined || value === null ? 'missing' : typeof value === 'object' ? JSON.stringify(value) : String(value);
-
-const prioritizeFeaturedPortfolioItems = (
-  portfolioItems: PortfolioItem[],
-  featuredIds: unknown[] = []
-): PortfolioItem[] => {
-  const itemsById = new Map(portfolioItems.map((item) => [item.id, item]));
-  const featured = featuredIds
-    .map((id) => itemsById.get(normalizeText(id)))
-    .filter((item): item is PortfolioItem => Boolean(item));
-  const featuredIdSet = new Set(featured.map((item) => item.id));
-  return [...featured, ...portfolioItems.filter((item) => !featuredIdSet.has(item.id))];
-};
-
-const applyProofPoints = (
-  portfolioItems: PortfolioItem[],
-  proofSource: ProofPointSourceInput,
-  failures: string[]
-): PortfolioItem[] => {
-  const practiceAreaDefaults = asRecord(proofSource.practiceAreaDefaults);
-  const itemOverrides = asRecord(proofSource.itemOverrides);
-  return portfolioItems.map((portfolioItem) => {
-    const rawDefault = asRecord(practiceAreaDefaults[portfolioItem.practiceArea]);
-    const rawOverride = asRecord(itemOverrides[portfolioItem.id]);
-    const defaultProof = normalizePortfolioItemProof(rawDefault);
-    const overrideProof = normalizePortfolioItemProof(rawOverride);
-    const proof: PortfolioItemProof = {
-      visibleProofLine: overrideProof.visibleProofLine || defaultProof.visibleProofLine,
-      workQuality: overrideProof.workQuality.length
-        ? overrideProof.workQuality
-        : defaultProof.workQuality,
-      impact: overrideProof.impact
-    };
-
-    const label = `${proofFile}: Portfolio Item "${portfolioItem.id}"`;
-    if (!proof.visibleProofLine) {
-      failures.push(`${label} is missing proof.visibleProofLine`);
-    }
-    if (proof.workQuality.length === 0) {
-      failures.push(`${label} is missing proof.workQuality evidence`);
-    }
-    if (Array.isArray(rawOverride.impact)) {
-      rawOverride.impact.map(asRecord).forEach((entry, proofIndex) => {
-        if (!normalizeText(entry.claim) || normalizeText(entry.confidence) !== 'direct') {
-          failures.push(`${label} impact proof ${proofIndex + 1} must be a direct, explicitly supported claim`);
-        }
-      });
-    }
-
-    return { ...portfolioItem, proof };
-  });
-};
+const itemForCaseStudy = (cs: CaseStudy): PortfolioItem => normalizePortfolioItem({
+  id: cs.id, title: cs.portfolioItemTitle || `${cs.title} Case Study`, practiceArea: cs.practiceArea,
+  tags: ['case-study', ...cs.tags], description: cs.description, image: cs.image,
+  sourceArtifact: caseStudyPagePath(cs), sourceType: 'case-study-page',
+  portfolioItemUrl: cs.portfolioItemUrl || caseStudyPagePath(cs)
+});
 
 export const validatePortfolioItemSource = ({
-  portfolioSource,
-  proofSource = {}
+  portfolioSource, proofSource = {}
 }: ValidatePortfolioItemSourceOptions = {}): ValidatedPortfolioItemSource => {
-  const source = asRecord(portfolioSource) as PortfolioItemSourceInput;
-  const proof = asRecord(proofSource) as ProofPointSourceInput;
-  const failures: string[] = [];
-  const knownPracticeAreas = new Set(
-    portfolioDiscoveryFilters.areas.filter(({ value }) => value !== 'all').map(({ label }) => label)
-  );
-
-  const fail = (message: string) => failures.push(`${sourceFile}: ${message}`);
-  const rejectDuplicates = (values: unknown[], label: string) => {
+  const source = asRecord(portfolioSource), proof = asRecord(proofSource), failures: string[] = [];
+  const fail = (msg: string) => failures.push(`${SOURCE_FILE}: ${msg}`);
+  const rejectDupes = (vals: unknown[], label: string) => {
     const seen = new Set<string>();
-    for (const value of values.map(normalizeText).filter(Boolean)) {
-      if (seen.has(value)) fail(`duplicate ${label} "${value}"`);
-      seen.add(value);
-    }
+    for (const v of vals.map(normalizeText).filter(Boolean)) { if (seen.has(v)) fail(`duplicate ${label} "${v}"`); seen.add(v); }
   };
-  const requireFields = (record: Record<string, unknown>, fields: readonly string[], label: string) => {
-    for (const field of fields) {
-      if (!normalizeText(record?.[field])) fail(`${label} is missing ${field}`);
-    }
+  const reqFields = (rec: Record<string, unknown>, fields: readonly string[], label: string) => {
+    for (const f of fields) if (!normalizeText(rec[f])) fail(`${label} is missing ${f}`);
   };
-  const requireImage = (record: Record<string, unknown>, label: string) => {
-    const image = asRecord(record.image);
-    if (!normalizeText(image.src)) fail(`${label} is missing image.src`);
-    if (!normalizeText(image.alt)) fail(`${label} is missing image.alt`);
-    const kindFailure = imageKindFailure(image, label);
-    if (kindFailure) fail(kindFailure);
+  const reqImage = (rec: Record<string, unknown>, label: string) => {
+    const img = asRecord(rec.image);
+    if (!normalizeText(img.src)) fail(`${label} is missing image.src`);
+    if (!normalizeText(img.alt)) fail(`${label} is missing image.alt`);
+    if (img.kind !== undefined && img.kind !== EVIDENCE_PHOTOGRAPH) fail(`${label} image.kind must be "${EVIDENCE_PHOTOGRAPH}" when present`);
   };
-  const requirePracticeArea = (value: unknown, label: string, file = sourceFile) => {
-    const practiceArea = normalizeText(value);
-    if (practiceArea && !knownPracticeAreas.has(practiceArea)) {
-      failures.push(`${file}: ${label} uses unknown Practice Area "${practiceArea}"`);
-    }
+  const reqArea = (v: unknown, label: string, file = SOURCE_FILE) => {
+    const a = normalizeText(v);
+    if (a && !knownAreas.has(a)) failures.push(`${file}: ${label} uses unknown Practice Area "${a}"`);
   };
-  const requireRootHtmlPath = (value: unknown, label: string) => {
-    if (normalizeText(value) && !rootHtmlPathPattern.test(normalizeText(value))) {
-      fail(`${label} pagePath must be a root-level .html path`);
-    }
+  const reqRootHtml = (v: unknown, label: string) => {
+    const p = normalizeText(v);
+    if (p && !ROOT_HTML_RE.test(p)) fail(`${label} pagePath must be a root-level .html path`);
   };
 
-  const rawPortfolioItems = asRecords(source.portfolioItems);
-  const rawCaseStudies = asRecords(source.caseStudies);
-  const rawAuthoredCaseStudies = asRecords(source.authoredCaseStudies);
-  const caseStudyPublication = createCaseStudyPublication(source);
+  const rawItems = asRecords(source.portfolioItems), rawCases = asRecords(source.caseStudies), rawAuthored = asRecords(source.authoredCaseStudies);
+  const pub = createCaseStudyPublication(source);
 
-  if (source.schemaVersion !== PORTFOLIO_ITEM_SCHEMA_VERSION) {
-    fail(`schemaVersion must be ${PORTFOLIO_ITEM_SCHEMA_VERSION}; received ${describeValue(source.schemaVersion)}`);
-  }
-  if (!Array.isArray(source.portfolioItems)) {
-    fail('portfolioItems must be an array');
-  }
-  if (source.portfolioItemCount !== rawPortfolioItems.length) {
-    fail(`portfolioItemCount must equal raw portfolioItems length; declared=${describeValue(source.portfolioItemCount)}, actual=${rawPortfolioItems.length}`);
-  }
+  if (source.schemaVersion !== PORTFOLIO_ITEM_SCHEMA_VERSION) fail(`schemaVersion must be ${PORTFOLIO_ITEM_SCHEMA_VERSION}; received ${describe(source.schemaVersion)}`);
+  if (!Array.isArray(source.portfolioItems)) fail('portfolioItems must be an array');
+  if (source.portfolioItemCount !== rawItems.length) fail(`portfolioItemCount must equal raw portfolioItems length; declared=${describe(source.portfolioItemCount)}, actual=${rawItems.length}`);
   if (!Array.isArray(source.caseStudies)) fail('caseStudies must be an array');
-  if (source.authoredCaseStudies !== undefined && !Array.isArray(source.authoredCaseStudies)) {
-    fail('authoredCaseStudies must be an array');
-  }
+  if (source.authoredCaseStudies !== undefined && !Array.isArray(source.authoredCaseStudies)) fail('authoredCaseStudies must be an array');
 
-  rejectDuplicates(rawPortfolioItems.map((item) => item?.id), 'Portfolio Item id');
-  rawPortfolioItems.forEach((item, index) => {
-    const id = normalizeText(item?.id) || `record ${index + 1}`;
-    const label = `Portfolio Item "${id}"`;
-    requireFields(item, requiredPortfolioItemFields, label);
-    requireImage(item, label);
-    requirePracticeArea(item?.practiceArea, label);
-    for (const field of derivedPortfolioItemFields) {
-      if (field in item) fail(`${label} ${field} is derived from the title; remove it from the source`);
-    }
-    if (!Array.isArray(item?.tags) || item.tags.length === 0) {
-      fail(`${label} must declare at least one tag`);
-    }
+  rejectDupes(rawItems.map((i) => i.id), 'Portfolio Item id');
+  rawItems.forEach((item, idx) => {
+    const label = `Portfolio Item "${normalizeText(item.id) || `record ${idx + 1}`}"`;
+    reqFields(item, REQ_ITEM, label); reqImage(item, label); reqArea(item.practiceArea, label);
+    if (Object.hasOwn(item, 'discussUrl')) fail(`${label} discussUrl is derived from the title; remove it from the source`);
+    if (!Array.isArray(item.tags) || normalizeStringArray(item.tags).length === 0) fail(`${label} must declare at least one tag`);
   });
 
-  const allCaseStudies = [...rawCaseStudies, ...rawAuthoredCaseStudies];
-  rejectDuplicates(allCaseStudies.map((caseStudy) => caseStudy.id), 'Case Study id');
-  rejectDuplicates(allCaseStudies.map((caseStudy) => caseStudy.pagePath), 'Case Study pagePath');
-
-  const rawPortfolioItemIds = new Set(rawPortfolioItems.map((item) => normalizeText(item.id)).filter(Boolean));
+  const allCases = [...rawCases, ...rawAuthored];
+  rejectDupes(allCases.map((c) => c.id), 'Case Study id');
+  rejectDupes(allCases.map((c) => c.pagePath), 'Case Study pagePath');
+  const rawItemIds = new Set(rawItems.map((i) => normalizeText(i.id)).filter(Boolean));
   const absorbedOwners = new Map<string, string>();
-  rawCaseStudies.forEach((caseStudy, index) => {
-    const id = normalizeText(caseStudy.id) || `record ${index + 1}`;
-    const label = `Case Study "${id}"`;
-    requireFields(caseStudy, requiredCaseStudyFields, label);
-    requireImage(caseStudy, label);
-    requirePracticeArea(caseStudy.practiceArea, label);
-    requireRootHtmlPath(caseStudy.pagePath, label);
-    for (const field of derivedCaseStudyFields) {
-      if (field in caseStudy) fail(`${label} ${field} is derived by Case Study Publication; remove it from the source`);
-    }
-    for (const field of ['reviewerContext', 'caseFlow', 'artifacts']) {
-      if (!Array.isArray(caseStudy[field])) fail(`${label} ${field} must be an array`);
-    }
 
-    for (const absorbedId of normalizeStringArray(caseStudy.absorbedPortfolioItemIds)) {
-      if (!rawPortfolioItemIds.has(absorbedId)) fail(`${label} absorbs missing Portfolio Item "${absorbedId}"`);
-      const existingOwner = absorbedOwners.get(absorbedId);
-      if (existingOwner) {
-        fail(`Portfolio Item "${absorbedId}" is absorbed by both Case Study "${existingOwner}" and "${id}"`);
-      } else {
-        absorbedOwners.set(absorbedId, id);
-      }
+  rawCases.forEach((cs, idx) => {
+    const id = normalizeText(cs.id) || `record ${idx + 1}`, label = `Case Study "${id}"`;
+    reqFields(cs, REQ_CASE, label); reqImage(cs, label); reqArea(cs.practiceArea, label); reqRootHtml(cs.pagePath, label);
+    for (const f of ['outputPath', 'discussUrl']) if (Object.hasOwn(cs, f)) fail(`${label} ${f} is derived by Case Study Publication; remove it from the source`);
+    for (const f of ['reviewerContext', 'caseFlow', 'artifacts']) if (!Array.isArray(cs[f])) fail(`${label} ${f} must be an array`);
+    for (const absId of normalizeStringArray(cs.absorbedPortfolioItemIds)) {
+      if (!rawItemIds.has(absId)) fail(`${label} absorbs missing Portfolio Item "${absId}"`);
+      const owner = absorbedOwners.get(absId);
+      if (owner) fail(`Portfolio Item "${absId}" is absorbed by both Case Study "${owner}" and "${id}"`);
+      else absorbedOwners.set(absId, id);
     }
-
-    const artifacts = asRecords(caseStudy.artifacts);
-    if (caseStudy.suggestedArtifactId !== undefined && (
-      typeof caseStudy.suggestedArtifactId !== 'string'
-      || !artifacts.some((artifact) => normalizeText(artifact.id) === normalizeText(caseStudy.suggestedArtifactId))
-    )) {
+    const arts = asRecords(cs.artifacts);
+    if (cs.suggestedArtifactId !== undefined && (typeof cs.suggestedArtifactId !== 'string' || !arts.some((a) => normalizeText(a.id) === normalizeText(cs.suggestedArtifactId))))
       fail(`${label} suggestedArtifactId must reference an Artifact in the same Case Study`);
-    }
-    rejectDuplicates(artifacts.map((artifact) => artifact.id), `${label} Artifact id`);
-    artifacts.forEach((artifact, artifactIndex) => {
-      const artifactLabel = `${label} Artifact "${normalizeText(artifact.id) || `record ${artifactIndex + 1}`}"`;
-      requireFields(artifact, requiredArtifactFields, artifactLabel);
-      requireImage(artifact, artifactLabel);
-      requirePracticeArea(artifact.practiceArea, artifactLabel);
-      if (!Array.isArray(artifact.tags) || artifact.tags.length === 0) fail(`${artifactLabel} must declare at least one tag`);
+    rejectDupes(arts.map((a) => a.id), `${label} Artifact id`);
+    arts.forEach((a, ai) => {
+      const aLabel = `${label} Artifact "${normalizeText(a.id) || `record ${ai + 1}`}"`;
+      reqFields(a, REQ_ARTIFACT, aLabel); reqImage(a, aLabel); reqArea(a.practiceArea, aLabel);
+      if (!Array.isArray(a.tags) || normalizeStringArray(a.tags).length === 0) fail(`${aLabel} must declare at least one tag`);
     });
   });
 
-  rawAuthoredCaseStudies.forEach((caseStudy, index) => {
-    const label = `authored Case Study "${normalizeText(caseStudy.id) || `record ${index + 1}`}"`;
-    requireFields(caseStudy, requiredAuthoredCaseStudyFields, label);
-    requireImage(caseStudy, label);
-    requirePracticeArea(caseStudy.practiceArea, label);
-    requireRootHtmlPath(caseStudy.pagePath, label);
+  rawAuthored.forEach((cs, idx) => {
+    const label = `authored Case Study "${normalizeText(cs.id) || `record ${idx + 1}`}"`;
+    reqFields(cs, REQ_AUTHORED, label); reqImage(cs, label); reqArea(cs.practiceArea, label); reqRootHtml(cs.pagePath, label);
   });
 
   if (source.featuredCaseStudyIds !== undefined) {
-    if (!Array.isArray(source.featuredCaseStudyIds)) {
-      fail('featuredCaseStudyIds must be an array');
-    } else {
-      const knownIds = new Set(allCaseStudies.map((caseStudy) => normalizeText(caseStudy.id)).filter(Boolean));
-      rejectDuplicates(source.featuredCaseStudyIds, 'featured Case Study id');
-      for (const featuredId of source.featuredCaseStudyIds.map(normalizeText)) {
-        if (!knownIds.has(featuredId)) fail(`featured Case Study "${featuredId}" does not reference a Case Study`);
-      }
+    if (!Array.isArray(source.featuredCaseStudyIds)) fail('featuredCaseStudyIds must be an array');
+    else {
+      const knownIds = new Set(allCases.map((c) => normalizeText(c.id)).filter(Boolean));
+      rejectDupes(source.featuredCaseStudyIds, 'featured Case Study id');
+      for (const fid of source.featuredCaseStudyIds.map(normalizeText)) if (!knownIds.has(fid)) fail(`featured Case Study "${fid}" does not reference a Case Study`);
     }
   }
 
-  // Single-pass expansion and normalization: Case Studies replace any raw item
-  // sharing their id and absorb any listed child items.
-  const caseStudyItems = caseStudyPublication.caseStudies.map(portfolioItemForCaseStudy);
-  const caseStudyIds = new Set(caseStudyItems.map((item) => item.id));
-  const absorbedItemIds = new Set(
-    caseStudyPublication.caseStudies.flatMap((caseStudy) => caseStudy.absorbedPortfolioItemIds)
-  );
-  const normalizedRawItems = rawPortfolioItems.map(normalizePortfolioItem);
-  const expandedItems = [
-    ...caseStudyItems,
-    ...normalizedRawItems.filter((item) => !caseStudyIds.has(item.id) && !absorbedItemIds.has(item.id))
-  ];
-  const orderedItems = prioritizeFeaturedPortfolioItems(
-    expandedItems,
-    Array.isArray(source.featuredPortfolioItemIds) ? source.featuredPortfolioItemIds : []
-  );
-
-  if (orderedItems.length === 0) {
-    fail('expected at least one Portfolio Item source record');
-  }
-
-  const generatedItemIds = new Set(expandedItems.map((item) => item.id).filter(Boolean));
-  rejectDuplicates(expandedItems.map((item) => item.id), 'generated Portfolio Item id');
-  if (!Array.isArray(source.featuredPortfolioItemIds)) {
-    fail('featuredPortfolioItemIds must be an array');
-  } else {
-    rejectDuplicates(source.featuredPortfolioItemIds, 'featured Portfolio Item id');
-    for (const featuredId of source.featuredPortfolioItemIds.map(normalizeText).filter(Boolean)) {
-      if (!generatedItemIds.has(featuredId)) {
-        fail(`featured Portfolio Item "${featuredId}" does not reference a generated Portfolio Item`);
-      }
-    }
-  }
-
-  const shippedArtifacts = createShippedArtifactPolicy({
-    routableCaseStudyPages: caseStudyPublication.pageIdentities.map((identity) => identity.pagePath)
+  const caseItems = pub.caseStudies.map(itemForCaseStudy);
+  const caseIds = new Set(caseItems.map((i) => i.id));
+  const absorbedIds = new Set(pub.caseStudies.flatMap((c) => c.absorbedPortfolioItemIds));
+  const expanded = [...caseItems, ...rawItems.map(normalizePortfolioItem).filter((i) => !caseIds.has(i.id) && !absorbedIds.has(i.id))];
+  const byId = new Map(expanded.map((i) => [i.id, i]));
+  const featuredList = Array.isArray(source.featuredPortfolioItemIds) ? source.featuredPortfolioItemIds : [];
+  const featuredSeen = new Set<string>();
+  const featured = featuredList.map((id) => byId.get(normalizeText(id))).filter((i): i is PortfolioItem => {
+    if (!i || featuredSeen.has(i.id)) return false;
+    featuredSeen.add(i.id); return true;
   });
-  const checkArtifactPath = (label: string, artifactPath: string) => {
-    if (!artifactPath) return;
-    if (shippedArtifacts.isDeniedPath(artifactPath)) {
-      fail(`${label} references a denied shipped Artifact source type: ${artifactPath}`);
-    } else if (!shippedArtifacts.isPublicPath(artifactPath)) {
-      fail(`${label} sourceArtifact is outside the Shipped Artifact Policy: ${artifactPath}`);
-    }
+  const ordered = [...featured, ...expanded.filter((i) => !featuredSeen.has(i.id))];
+  if (!ordered.length) fail('expected at least one Portfolio Item source record');
+
+  const generatedIds = new Set(expanded.map((i) => i.id).filter(Boolean));
+  rejectDupes(expanded.map((i) => i.id), 'generated Portfolio Item id');
+  if (!Array.isArray(source.featuredPortfolioItemIds)) fail('featuredPortfolioItemIds must be an array');
+  else {
+    rejectDupes(source.featuredPortfolioItemIds, 'featured Portfolio Item id');
+    for (const fid of source.featuredPortfolioItemIds.map(normalizeText))
+      if (!generatedIds.has(fid)) fail(`featured Portfolio Item "${fid}" does not reference a generated Portfolio Item`);
+  }
+
+  const shipped = createShippedArtifactPolicy({ routableCaseStudyPages: pub.pageIdentities.map((i) => i.pagePath) });
+  const checkPath = (label: string, p: string) => {
+    if (!p) return;
+    if (shipped.isDeniedPath(p)) fail(`${label} references a denied shipped Artifact source type: ${p}`);
+    else if (!shipped.isPublicPath(p)) fail(`${label} sourceArtifact is outside the Shipped Artifact Policy: ${p}`);
   };
-  for (const item of orderedItems) {
-    checkArtifactPath(`Portfolio Item "${item.id}"`, item.sourceArtifact);
-  }
-  for (const caseStudy of caseStudyPublication.caseStudies) {
-    for (const artifact of caseStudy.artifacts) {
-      checkArtifactPath(`Case Study "${caseStudy.id}" Artifact "${artifact.id}"`, artifact.href);
-    }
-  }
+  for (const item of ordered) checkPath(`Portfolio Item "${item.id}"`, item.sourceArtifact);
+  for (const cs of pub.caseStudies) for (const a of cs.artifacts) checkPath(`Case Study "${cs.id}" Artifact "${a.id}"`, a.href);
 
-  const practiceAreaDefaults = proof.practiceAreaDefaults;
-  if (!practiceAreaDefaults || typeof practiceAreaDefaults !== 'object' || Array.isArray(practiceAreaDefaults)) {
-    failures.push(`${proofFile}: practiceAreaDefaults must be an object`);
-  } else {
-    for (const practiceArea of Object.keys(practiceAreaDefaults)) {
-      requirePracticeArea(practiceArea, `practiceAreaDefault "${practiceArea}"`, proofFile);
-    }
-  }
+  const areaDefaults = proof.practiceAreaDefaults;
+  if (!areaDefaults || typeof areaDefaults !== 'object' || Array.isArray(areaDefaults)) failures.push(`${PROOF_FILE}: practiceAreaDefaults must be an object`);
+  else for (const area of Object.keys(areaDefaults)) reqArea(area, `practiceAreaDefault "${area}"`, PROOF_FILE);
 
-  const itemOverrides = proof.itemOverrides || {};
-  if (typeof itemOverrides !== 'object' || Array.isArray(itemOverrides)) {
-    failures.push(`${proofFile}: itemOverrides must be an object`);
-  } else {
-    for (const itemId of Object.keys(itemOverrides)) {
-      if (!generatedItemIds.has(normalizeText(itemId))) {
-        failures.push(`${proofFile}: itemOverride "${itemId}" does not reference a generated Portfolio Item`);
-      }
-    }
-  }
+  const overrides = proof.itemOverrides ?? {};
+  if (typeof overrides !== 'object' || overrides === null || Array.isArray(overrides)) failures.push(`${PROOF_FILE}: itemOverrides must be an object`);
+  else for (const id of Object.keys(overrides)) if (!generatedIds.has(normalizeText(id))) failures.push(`${PROOF_FILE}: itemOverride "${id}" does not reference a generated Portfolio Item`);
 
-  const portfolioItems = applyProofPoints(orderedItems, proof, failures);
+  const defaultsRec = asRecord(areaDefaults), overridesRec = asRecord(overrides);
+  const portfolioItems = ordered.map((item) => {
+    const def = normalizeProof(own(defaultsRec, item.practiceArea));
+    const rawOv = asRecord(own(overridesRec, item.id)), ov = normalizeProof(rawOv);
+    const merged: PortfolioItemProof = {
+      visibleProofLine: ov.visibleProofLine || def.visibleProofLine,
+      workQuality: ov.workQuality.length ? ov.workQuality : def.workQuality,
+      impact: ov.impact
+    };
+    const label = `${PROOF_FILE}: Portfolio Item "${item.id}"`;
+    if (!merged.visibleProofLine) failures.push(`${label} is missing proof.visibleProofLine`);
+    if (!merged.workQuality.length) failures.push(`${label} is missing proof.workQuality evidence`);
+    if (Array.isArray(rawOv.impact)) {
+      rawOv.impact.map(asRecord).forEach((e, i) => {
+        if (!normalizeText(e.claim) || normalizeText(e.confidence) !== 'direct')
+          failures.push(`${label} impact proof ${i + 1} must be a direct, explicitly supported claim`);
+      });
+    }
+    return { ...item, proof: merged };
+  });
 
   return {
-    failures,
-    rawPortfolioItemCount: rawPortfolioItems.length,
-    caseStudyCount: rawCaseStudies.length,
-    generatedPortfolioItemCount: expandedItems.length,
-    portfolioItems,
+    failures, rawPortfolioItemCount: rawItems.length, caseStudyCount: rawCases.length,
+    generatedPortfolioItemCount: expanded.length, portfolioItems,
     caseStudyPublication: {
-      get pages() {
-        return caseStudyPublication.pages;
-      },
-      pageIdentities: caseStudyPublication.pageIdentities,
-      artifactMetadataByCaseStudyId: caseStudyPublication.artifactMetadataByCaseStudyId,
-      featuredPagePaths: caseStudyPublication.featuredPagePaths
+      get pages() { return pub.pages; },
+      pageIdentities: pub.pageIdentities, artifactMetadataByCaseStudyId: pub.artifactMetadataByCaseStudyId,
+      featuredPagePaths: pub.featuredPagePaths
     }
   };
 };
 
-export const assertValidPortfolioItemSource = (
-  options: ValidatePortfolioItemSourceOptions = {}
-): ValidatedPortfolioItemSource => {
+export const assertValidPortfolioItemSource = (options: ValidatePortfolioItemSourceOptions = {}): ValidatedPortfolioItemSource => {
   const result = validatePortfolioItemSource(options);
-  if (result.failures.length > 0) {
-    throw new Error(`Portfolio Item Source validation failed:\n- ${result.failures.join('\n- ')}`);
-  }
+  if (result.failures.length) throw new Error(`Portfolio Item Source validation failed:\n- ${result.failures.join('\n- ')}`);
   return result;
 };

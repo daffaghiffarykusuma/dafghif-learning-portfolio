@@ -1,34 +1,26 @@
-const COPIED_RESET_MS = 2500;
-
-// Copy buttons are progressive: they stay hidden unless the Clipboard API exists,
-// and they announce the result through their own label for screen readers.
 export function initCopyButtons(root: Document = document) {
-    if (!root.defaultView?.navigator.clipboard?.writeText) return;
-    root.querySelectorAll<HTMLButtonElement>('button[data-copy-text]').forEach((button) => {
-        const idleText = button.textContent?.trim() || 'Copy';
-        const idleLabel = button.dataset.copyLabel;
-        if (idleLabel) button.setAttribute('aria-label', idleLabel);
-        let resetTimer: ReturnType<typeof setTimeout> | undefined;
+    const clipboard = root.defaultView?.navigator.clipboard;
+    if (!clipboard?.writeText) return;
+    root.querySelectorAll<HTMLButtonElement>('button[data-copy-text]').forEach((btn) => {
+        const idleText = btn.textContent?.trim() || 'Copy';
+        const idleLabel = btn.dataset.copyLabel;
+        if (idleLabel) btn.setAttribute('aria-label', idleLabel);
+        let timer: ReturnType<typeof setTimeout> | undefined;
         const show = (text: string, label?: string) => {
-            button.textContent = text;
-            if (label) button.setAttribute('aria-label', label);
-            else button.removeAttribute('aria-label');
+            btn.textContent = text;
+            label ? btn.setAttribute('aria-label', label) : btn.removeAttribute('aria-label');
         };
-        button.addEventListener('click', async () => {
-            clearTimeout(resetTimer);
+        btn.addEventListener('click', async () => {
+            clearTimeout(timer);
             try {
-                await root.defaultView!.navigator.clipboard.writeText(button.dataset.copyText || '');
-                show('Copied');
-                button.dataset.copyState = 'copied';
+                await clipboard.writeText(btn.dataset.copyText || '');
+                show('Copied'); btn.dataset.copyState = 'copied';
             } catch {
-                show('Copy failed', `Copy failed. The address is ${button.dataset.copyText}`);
-                button.dataset.copyState = 'failed';
+                show('Copy failed', `Copy failed. The address is ${btn.dataset.copyText}`);
+                btn.dataset.copyState = 'failed';
             }
-            resetTimer = setTimeout(() => {
-                show(idleText, idleLabel);
-                delete button.dataset.copyState;
-            }, COPIED_RESET_MS);
+            timer = setTimeout(() => { show(idleText, idleLabel); delete btn.dataset.copyState; }, 2500);
         });
-        button.hidden = false;
+        btn.hidden = false;
     });
 }

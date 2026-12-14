@@ -1,14 +1,8 @@
-// Cards shown before "Show more". Generation hides the rest in the static markup
-// so the default view needs no layout change once this script runs.
 export const DEFAULT_VISIBLE_COUNT = 9;
 const MAX_TEXT_LENGTH = 120;
 const FORMATS = new Set(['pdf', 'html-viewer', 'case-study-page']);
-const normalizeFormat = (value: unknown) => FORMATS.has(String(value)) ? String(value) : '';
+const normalizeFormat = (v: unknown) => FORMATS.has(String(v)) ? String(v) : '';
 
-// Generation and browser controls share these identities. Tags add related work;
-// they never choose the declared Practice Area's label or destination.
-// `filter` names where each Practice Area appears among the discovery controls:
-// a primary filter button, an additional topic, or only in the full area list.
 type DiscoveryFilter = { value: string; label: string };
 type PracticeAreaFilter = DiscoveryFilter & { filter: 'primary' | 'topic' | 'area-only' };
 
@@ -27,286 +21,140 @@ const practiceAreas: readonly PracticeAreaFilter[] = [
     { value: 'mentoring-speaking', label: 'Mentoring & Speaking', filter: 'area-only' },
     { value: 'legacy-project', label: 'Review: Legacy Project', filter: 'area-only' }
 ];
-
-// Additional topics that are tags, not Practice Areas.
-const topicTags: readonly DiscoveryFilter[] = [
-    { value: 'worksheet', label: 'Worksheets' }
-];
-
-// Order of the additional-topic menu, by filter value.
-const topicOrder = [
-    'training-needs-analysis',
-    'curriculum-development',
-    'training-proposal',
-    'worksheet',
-    'learning-strategy',
-    'presentation-design',
-    'mentoring'
-];
-
+const topicCandidates: readonly DiscoveryFilter[] = [...practiceAreas.filter((a) => a.filter === 'topic'), { value: 'worksheet', label: 'Worksheets' }];
+const topicOrder = ['training-needs-analysis', 'curriculum-development', 'training-proposal', 'worksheet', 'learning-strategy', 'presentation-design', 'mentoring'];
 const toFilter = ({ value, label }: DiscoveryFilter): DiscoveryFilter => ({ value, label });
-const topicCandidates = [...practiceAreas.filter(({ filter }) => filter === 'topic'), ...topicTags];
 
 export const portfolioDiscoveryFilters = {
     areas: [{ value: 'all', label: 'All practice areas' }, ...practiceAreas.map(toFilter)],
-    primaryAreas: [
-        { value: 'all', label: 'All' },
-        ...practiceAreas.filter(({ filter }) => filter === 'primary').map(toFilter)
-    ],
-    // The "More practice areas" menu lists only areas without a filter button,
-    // so the buttons and the menu never offer the same choice twice.
-    secondaryAreas: [
-        { value: '', label: 'Choose another area' },
-        ...practiceAreas.filter(({ filter }) => filter !== 'primary').map(toFilter)
-    ],
-    topics: topicOrder.map((value) => {
-        const topic = topicCandidates.find((candidate) => candidate.value === value);
-        if (!topic) throw new Error(`Portfolio Item Discovery topic order names an unknown topic: ${value}`);
-        return toFilter(topic);
+    primaryAreas: [{ value: 'all', label: 'All' }, ...practiceAreas.filter((a) => a.filter === 'primary').map(toFilter)],
+    secondaryAreas: [{ value: '', label: 'Choose another area' }, ...practiceAreas.filter((a) => a.filter !== 'primary').map(toFilter)],
+    topics: topicOrder.map((v) => {
+        const t = topicCandidates.find((c) => c.value === v);
+        if (!t) throw new Error(`Portfolio Item Discovery topic order names an unknown topic: ${v}`);
+        return toFilter(t);
     })
 };
 
-/**
- * Checks a `portfolio.html` link's discovery parameters against the known filter
- * identities. Returns the parameter names whose values no filter recognizes.
- */
+const areaByLabel = new Map(practiceAreas.map((a) => [a.label, a]));
+const labelByValue = new Map([...portfolioDiscoveryFilters.areas, ...portfolioDiscoveryFilters.topics].map((f) => [f.value, f.label]));
+const knownAreaValues = new Set([...portfolioDiscoveryFilters.areas, ...portfolioDiscoveryFilters.topics].map((f) => f.value));
+const knownTagValues = new Set([...knownAreaValues].filter((v) => v !== 'all'));
+
 export const unknownPortfolioDiscoveryParams = (search: string) => {
     const params = new URLSearchParams(search);
-    // Discovery matches both parameters against item categories, which carry
-    // Practice Area values and topic tags alike.
-    const knownValues = new Set([...portfolioDiscoveryFilters.areas, ...portfolioDiscoveryFilters.topics].map(({ value }) => value));
-    return ['area', 'tag'].filter((name) => params.has(name) && !knownValues.has(params.get(name) || ''));
+    return (['area', 'tag'] as const).filter((name) =>
+        params.has(name) && !(name === 'area' ? knownAreaValues : knownTagValues).has(params.get(name) || '')
+    );
 };
 
 export const createPortfolioItemDiscoveryFacts = (item: { practiceArea: string; tags: string[] }) => {
-    const area = practiceAreas.find(({ label }) => label === item.practiceArea);
+    const area = areaByLabel.get(item.practiceArea);
     if (!area) throw new Error(`Unknown Portfolio Item Discovery Practice Area: ${item.practiceArea}`);
-    return {
-        practiceAreaLabel: area.label,
-        practiceAreaHref: `portfolio.html?area=${area.value}`,
-        categories: [...new Set([...item.tags, area.value])].join(' ')
-    };
+    return { practiceAreaLabel: area.label, practiceAreaHref: `portfolio.html?area=${area.value}`, categories: [...new Set([...item.tags, area.value])].join(' ') };
 };
 
-const labelForFilter = (value: string) =>
-    [...portfolioDiscoveryFilters.areas, ...portfolioDiscoveryFilters.topics]
-        .find((filter) => filter.value === value)?.label || value.replace(/-/g, ' ');
+const labelFor = (v: string) => labelByValue.get(v) || v.replace(/-/g, ' ');
+const cleanText = (v: unknown = '') => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT_LENGTH);
+const cleanToken = (v: unknown = '') => cleanText(v).toLowerCase().replace(/[^a-z0-9-]/g, '');
+const cleanCount = (v: unknown) => { const n = Number.parseInt(String(v ?? ''), 10); return Number.isFinite(n) && n >= DEFAULT_VISIBLE_COUNT ? n : DEFAULT_VISIBLE_COUNT; };
 
-type PortfolioDiscoveryState = {
-    query: string;
-    area: string;
-    tag: string;
-    format: string;
-    visibleCount: number;
-};
-
-const normalizeText = (value: unknown = '') =>
-    String(value ?? '')
-        .replace(/[\u0000-\u001f\u007f]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .slice(0, MAX_TEXT_LENGTH);
-
-const normalizeToken = (value: unknown = '') =>
-    normalizeText(value)
-        .toLowerCase()
-        .replace(/[^a-z0-9-]/g, '');
-
-const normalizeVisibleCount = (value: unknown) => {
-    const parsed = Number.parseInt(String(value ?? ''), 10);
-    return Number.isFinite(parsed) && parsed >= DEFAULT_VISIBLE_COUNT
-        ? parsed
-        : DEFAULT_VISIBLE_COUNT;
-};
-
-const createDefaultPortfolioDiscoveryState = () => ({
-    query: '',
-    area: 'all',
-    tag: '',
-    format: '',
-    visibleCount: DEFAULT_VISIBLE_COUNT
-});
-
-const parsePortfolioDiscoveryState = (): PortfolioDiscoveryState => {
-    const params = new URLSearchParams(window.location.search || '');
-    return {
-        query: normalizeText(params.get('q')),
-        area: normalizeToken(params.get('area')) || 'all',
-        tag: normalizeToken(params.get('tag')),
-        format: normalizeFormat(params.get('format')),
-        visibleCount: normalizeVisibleCount(params.get('show'))
-    };
-};
-
-const serializePortfolioDiscoveryState = (state: PortfolioDiscoveryState) => {
-    const params = new URLSearchParams();
-    const query = normalizeText(state.query);
-    const area = normalizeToken(state.area);
-    const tag = normalizeToken(state.tag);
-    const format = normalizeFormat(state.format);
-    const visibleCount = normalizeVisibleCount(state.visibleCount);
-
-    if (query) params.set('q', query);
-    if (area && area !== 'all') params.set('area', area);
-    if (tag) params.set('tag', tag);
-    if (format) params.set('format', format);
-    if (visibleCount !== DEFAULT_VISIBLE_COUNT) params.set('show', String(visibleCount));
-    const queryString = params.toString();
-    return queryString ? `?${queryString}` : '';
-};
-
-// Cards are static after generation; index their text once instead of reading the DOM on every input.
-const indexPortfolioItem = (item: HTMLElement) => ({
-    element: item,
-    placeholder: item.classList.contains('portfolio-item-placeholder'),
-    categories: new Set(
-        String(item.dataset.category || '')
-            .split(/\s+/)
-            .map(normalizeToken)
-            .filter(Boolean)
-    ),
-    searchText: String(item.dataset.searchText || item.textContent).replace(/\s+/g, ' ').trim().toLowerCase(),
-    format: item.dataset.format
-});
+type State = { query: string; area: string; tag: string; format: string; visibleCount: number };
+const defaultState = (): State => ({ query: '', area: 'all', tag: '', format: '', visibleCount: DEFAULT_VISIBLE_COUNT });
 
 export const initPortfolioDiscovery = () => {
-    const container = document.querySelector<HTMLElement>('#portfolio-discovery');
-    const searchInput = document.querySelector<HTMLInputElement>('#portfolio-search');
-    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#portfolio-discovery .filter-button'));
-    const moreFilter = document.querySelector<HTMLSelectElement>('#portfolio-more-filter');
-    const areaFilter = document.querySelector<HTMLSelectElement>('#portfolio-area-filter');
-    const formatFilter = document.querySelector<HTMLSelectElement>('#portfolio-format-filter');
-    const filterDetails = document.querySelector<HTMLDetailsElement>('.portfolio-filter-details');
-    const activeFilters = document.querySelector<HTMLElement>('#portfolio-active-filters');
-    const resultSummary = document.querySelector<HTMLElement>('#portfolio-result-summary');
-    const clearFiltersButton = document.querySelector<HTMLButtonElement>('#portfolio-clear-filters');
-    const showMoreButton = document.querySelector<HTMLButtonElement>('#portfolio-show-more');
-    const items = Array.from(document.querySelectorAll<HTMLElement>('#portfolio-items .portfolio-item'));
-
-    if (!container || !searchInput || !filterButtons.length || !resultSummary || !clearFiltersButton || !showMoreButton || !items.length) {
-        return;
-    }
+    const $ = <T extends Element>(s: string) => document.querySelector<T>(s);
+    const container = $<HTMLElement>('#portfolio-discovery'), searchInput = $<HTMLInputElement>('#portfolio-search');
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('#portfolio-discovery .filter-button')];
+    const moreFilter = $<HTMLSelectElement>('#portfolio-more-filter'), areaFilter = $<HTMLSelectElement>('#portfolio-area-filter');
+    const formatFilter = $<HTMLSelectElement>('#portfolio-format-filter'), filterDetails = $<HTMLDetailsElement>('.portfolio-filter-details');
+    const activeFilters = $<HTMLElement>('#portfolio-active-filters'), summary = $<HTMLElement>('#portfolio-result-summary');
+    const clearBtn = $<HTMLButtonElement>('#portfolio-clear-filters'), showMoreBtn = $<HTMLButtonElement>('#portfolio-show-more');
+    const items = [...document.querySelectorAll<HTMLElement>('#portfolio-items .portfolio-item')];
+    if (!container || !searchInput || !buttons.length || !summary || !clearBtn || !showMoreBtn || !items.length) return;
     if (container.dataset.discoveryInitialized === 'true') return;
     container.dataset.discoveryInitialized = 'true';
-    const indexedItems = items.map(indexPortfolioItem);
 
-    let state = parsePortfolioDiscoveryState();
+    const buttonValues = new Set(buttons.map((b) => b.dataset.filter || ''));
+    const indexed = items.map((el) => ({
+        el, placeholder: el.classList.contains('portfolio-item-placeholder'),
+        categories: new Set(String(el.dataset.category || '').split(/\s+/).map(cleanToken).filter(Boolean)),
+        searchText: String(el.dataset.searchText || el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase(),
+        format: el.dataset.format
+    }));
+
+    const initParams = new URLSearchParams(window.location.search || '');
+    let state: State = {
+        query: cleanText(initParams.get('q')), area: cleanToken(initParams.get('area')) || 'all',
+        tag: cleanToken(initParams.get('tag')), format: normalizeFormat(initParams.get('format')),
+        visibleCount: cleanCount(initParams.get('show'))
+    };
     if (filterDetails) {
         const desktop = window.matchMedia('(min-width: 768px)');
         filterDetails.open = desktop.matches;
-        desktop.addEventListener('change', (event) => { filterDetails.open = event.matches; });
+        desktop.addEventListener('change', (e) => { filterDetails.open = e.matches; });
     }
 
-    const writeUrl = () => {
-        const query = serializePortfolioDiscoveryState(state);
-        window.history.replaceState(null, '', `${window.location.pathname}${query}${window.location.hash || ''}`);
-    };
-
-    const render = ({ updateUrl = false }: { updateUrl?: boolean } = {}) => {
+    const render = (updateUrl = false) => {
         searchInput.value = state.query;
-        // A primary area shows as a pressed button; any other area shows in the menu.
-        const areaHasButton = filterButtons.some((button) => button.dataset.filter === state.area);
-        const areaMenuValue = areaHasButton ? '' : state.area;
-        // Keep older or externally linked topic values visible, including area=worksheet.
-        for (const [select, value] of [[areaFilter, areaMenuValue], [moreFilter, state.tag]] as const) {
-            if (!select) continue;
-            if (value && !Array.from(select.options).some((option) => option.value === value)) {
-                const option = document.createElement('option');
-                option.value = value;
-                option.textContent = labelForFilter(value);
-                select.append(option);
+        const areaMenuVal = buttonValues.has(state.area) ? '' : state.area;
+        for (const [sel, val] of [[areaFilter, areaMenuVal], [moreFilter, state.tag]] as const) {
+            if (!sel) continue;
+            if (val && ![...sel.options].some((o) => o.value === val)) {
+                const o = document.createElement('option'); o.value = val; o.textContent = labelFor(val); sel.append(o);
             }
-            select.value = value;
+            sel.value = val;
         }
         if (formatFilter) formatFilter.value = state.format;
-        filterButtons.forEach((button) => {
-            const selected = button.dataset.filter === state.area;
-            button.classList.toggle('active', selected);
-            button.setAttribute('aria-pressed', String(selected));
-        });
+        for (const b of buttons) {
+            const on = b.dataset.filter === state.area;
+            b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on));
+        }
         if (activeFilters) {
             activeFilters.textContent = [
-                state.area !== 'all' ? labelForFilter(state.area) : '',
-                state.tag ? `Topic: ${labelForFilter(state.tag)}` : '',
+                state.area !== 'all' ? labelFor(state.area) : '',
+                state.tag ? `Topic: ${labelFor(state.tag)}` : '',
                 state.format ? formatFilter?.selectedOptions[0]?.textContent : ''
             ].filter(Boolean).join(' · ');
         }
 
-        const queryTokens = state.query.toLowerCase().split(/\s+/).filter(Boolean);
-        const matchingItems = indexedItems.filter((item) =>
-            !item.placeholder
-            && queryTokens.every((token) => item.searchText.includes(token))
-            && (state.area === 'all' || item.categories.has(state.area))
-            && (!state.tag || item.categories.has(state.tag))
-            && (!state.format || item.format === state.format)
-        );
-        const visibleLimit = Math.min(state.visibleCount, matchingItems.length);
-        const matchingSet = new Set(matchingItems.slice(0, visibleLimit).map((item) => item.element));
-        items.forEach((item) => {
-            const hidden = !matchingSet.has(item);
-            if (item.hidden !== hidden) item.hidden = hidden;
-        });
-
-        const allVisible = matchingItems.length <= visibleLimit;
-        resultSummary.textContent = matchingItems.length === 0
-            ? 'No matching work samples. Try another search or clear the filters.'
-            : allVisible
-                ? `Showing all ${matchingItems.length} matching work samples`
-                : `Showing ${visibleLimit} of ${matchingItems.length} matching work samples`;
-        clearFiltersButton.hidden = !state.query && state.area === 'all' && !state.tag && !state.format;
-        showMoreButton.hidden = allVisible;
-        if (!allVisible) {
-            showMoreButton.textContent = `Show ${Math.min(DEFAULT_VISIBLE_COUNT, matchingItems.length - visibleLimit)} more`;
+        const tokens = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+        let matched = 0;
+        for (const item of indexed) {
+            const ok = !item.placeholder
+                && (state.area === 'all' || item.categories.has(state.area))
+                && (!state.tag || item.categories.has(state.tag))
+                && (!state.format || item.format === state.format)
+                && tokens.every((t) => item.searchText.includes(t));
+            const hidden = !ok || matched >= state.visibleCount;
+            if (ok) matched++;
+            if (item.el.hidden !== hidden) item.el.hidden = hidden;
         }
-        if (updateUrl) writeUrl();
+        const visible = Math.min(state.visibleCount, matched);
+        const allVisible = matched <= visible;
+        summary.textContent = matched === 0
+            ? 'No matching work samples. Try another search or clear the filters.'
+            : allVisible ? `Showing all ${matched} matching work samples` : `Showing ${visible} of ${matched} matching work samples`;
+        clearBtn.hidden = !state.query && state.area === 'all' && !state.tag && !state.format;
+        showMoreBtn.hidden = allVisible;
+        if (!allVisible) showMoreBtn.textContent = `Show ${Math.min(DEFAULT_VISIBLE_COUNT, matched - visible)} more`;
+        if (updateUrl) {
+            const p = new URLSearchParams();
+            const q = cleanText(state.query), a = cleanToken(state.area), t = cleanToken(state.tag), f = normalizeFormat(state.format), n = cleanCount(state.visibleCount);
+            if (q) p.set('q', q); if (a && a !== 'all') p.set('area', a); if (t) p.set('tag', t); if (f) p.set('format', f);
+            if (n !== DEFAULT_VISIBLE_COUNT) p.set('show', String(n));
+            const qs = p.toString();
+            window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash || ''}`);
+        }
     };
 
-    searchInput.addEventListener('input', () => {
-        state = {
-            ...state,
-            query: normalizeText(searchInput.value),
-            visibleCount: DEFAULT_VISIBLE_COUNT
-        };
-        render({ updateUrl: true });
-    });
-    filterButtons.forEach((button) => {
-        button.addEventListener('click', () => {
-            state = {
-                ...state,
-                area: normalizeToken(button.dataset.filter) || 'all',
-                visibleCount: DEFAULT_VISIBLE_COUNT
-            };
-            render({ updateUrl: true });
-        });
-    });
-    moreFilter?.addEventListener('change', () => {
-        state = {
-            ...state,
-            tag: normalizeToken(moreFilter.value),
-            visibleCount: DEFAULT_VISIBLE_COUNT
-        };
-        render({ updateUrl: true });
-    });
-    areaFilter?.addEventListener('change', () => {
-        state = { ...state, area: normalizeToken(areaFilter.value) || 'all', visibleCount: DEFAULT_VISIBLE_COUNT };
-        render({ updateUrl: true });
-    });
-    formatFilter?.addEventListener('change', () => {
-        state = { ...state, format: normalizeFormat(formatFilter.value), visibleCount: DEFAULT_VISIBLE_COUNT };
-        render({ updateUrl: true });
-    });
-    showMoreButton.addEventListener('click', () => {
-        state = {
-            ...state,
-            visibleCount: state.visibleCount + DEFAULT_VISIBLE_COUNT
-        };
-        render({ updateUrl: true });
-    });
-    clearFiltersButton.addEventListener('click', () => {
-        state = createDefaultPortfolioDiscoveryState();
-        render({ updateUrl: true });
-        searchInput.focus();
-    });
-
+    const set = (patch: Partial<State>) => { state = { ...state, visibleCount: DEFAULT_VISIBLE_COUNT, ...patch }; render(true); };
+    searchInput.addEventListener('input', () => set({ query: cleanText(searchInput.value) }));
+    buttons.forEach((b) => b.addEventListener('click', () => set({ area: cleanToken(b.dataset.filter) || 'all' })));
+    moreFilter?.addEventListener('change', () => set({ tag: cleanToken(moreFilter.value) }));
+    areaFilter?.addEventListener('change', () => set({ area: cleanToken(areaFilter.value) || 'all' }));
+    formatFilter?.addEventListener('change', () => set({ format: normalizeFormat(formatFilter.value) }));
+    showMoreBtn.addEventListener('click', () => set({ visibleCount: state.visibleCount + DEFAULT_VISIBLE_COUNT }));
+    clearBtn.addEventListener('click', () => { state = defaultState(); render(true); searchInput.focus(); });
     render();
 };

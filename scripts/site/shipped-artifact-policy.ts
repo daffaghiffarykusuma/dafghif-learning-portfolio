@@ -2,57 +2,32 @@ import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync,
 import path from 'node:path';
 import { createCaseStudyPublication } from '../portfolio/case-study-publication.ts';
 import type { PortfolioItemSourceInput } from '../portfolio/portfolio-item-source-validator.ts';
+import { toPosixPath } from './site-inventory.ts';
 
 type ShippedArtifactPolicy = Readonly<{
-  shippedDirectoryTrees: readonly string[];
-  shippedFiles: readonly string[];
-  rootFiles: Readonly<{ extensions: readonly string[] }>;
-  platformFiles: readonly string[];
-  excludedFiles: readonly string[];
-  productionProbes: readonly string[];
+  shippedDirectoryTrees: readonly string[]; shippedFiles: readonly string[];
+  rootFiles: Readonly<{ extensions: readonly string[] }>; platformFiles: readonly string[];
+  excludedFiles: readonly string[]; productionProbes: readonly string[];
   denyRules: Readonly<{ editableOfficeExtensions: readonly string[] }>;
 }>;
-
 export type ShippingManifest = Readonly<{
-  directoryTrees: readonly string[];
-  files: readonly string[];
-  routablePages: readonly string[];
-  platformFiles: readonly string[];
+  directoryTrees: readonly string[]; files: readonly string[];
+  routablePages: readonly string[]; platformFiles: readonly string[];
 }>;
-
-type ProductionProbeFact = {
-  path: string;
-  requestPath: string;
-  existsInSource: boolean;
+export type CreatedShippedArtifactPolicy = {
+  shippingManifest: ShippingManifest;
+  productionProbeFacts: () => { path: string; requestPath: string; existsInSource: boolean }[];
+  copyStaticArtifacts: (options: { outDir: string }) => void;
+  isDeniedPath: (relativePath: string) => boolean;
+  isExcludedPath: (relativePath: string) => boolean;
+  isPublicPath: (relativePath: string) => boolean;
 };
 
-type PortfolioSourceOptions = {
-  rootDir?: string;
-  portfolioSource?: PortfolioItemSourceInput;
-  routableCaseStudyPages?: readonly string[];
-};
-
-type CreatePolicyOptions = PortfolioSourceOptions & {
-  policy?: ShippedArtifactPolicy;
-};
-
-const shippedArtifactPolicy: ShippedArtifactPolicy = Object.freeze({
-  shippedDirectoryTrees: Object.freeze([
-    'assets/data',
-    'assets/pdf',
-    'assets/portfolio-viewers',
-  ]),
-  shippedFiles: Object.freeze([
-    'assets/blog.json',
-    'assets/images/portfolio/course_2.webp',
-    'cv/Profile.pdf',
-  ]),
-  rootFiles: Object.freeze({
-    extensions: Object.freeze(['.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.pdf']),
-  }),
-  platformFiles: Object.freeze([
-    '_headers',
-  ]),
+const defaultPolicy: ShippedArtifactPolicy = Object.freeze({
+  shippedDirectoryTrees: Object.freeze(['assets/data', 'assets/pdf', 'assets/portfolio-viewers']),
+  shippedFiles: Object.freeze(['assets/blog.json', 'assets/images/portfolio/course_2.webp', 'cv/Profile.pdf']),
+  rootFiles: Object.freeze({ extensions: Object.freeze(['.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.pdf']) }),
+  platformFiles: Object.freeze(['_headers']),
   excludedFiles: Object.freeze([
     'assets/pdf/portfolio/7_habits.pdf',
     'assets/pdf/portfolio/[SUT] Jualan Mulainya Darimana.pdf',
@@ -63,175 +38,90 @@ const shippedArtifactPolicy: ShippedArtifactPolicy = Object.freeze({
     'assets/pdf/portfolio/[ToT] Salesmanship.pdf',
     'assets/pdf/portfolio/[ToT] Evaluasi Segmen Pasar & Strategi Penjualan.pdf',
     'assets/pdf/portfolio/PPT Webinar Facing Loneliness.pdf',
-    'assets/pdf/publication/treat-kindness-like-capital',
+    'assets/pdf/publication/treat-kindness-like-capital'
   ]),
   productionProbes: Object.freeze([
-    'assets/blog.json',
-    'assets/data/portfolio-ai-context.json',
-    'assets/data/portfolio-items.json',
-    'assets/pdf/portfolio/adaptive_communication_1.pdf',
-    'assets/pdf/portfolio/employee_assessment_individual_report_redacted.pdf',
-    'case-studies.html',
-    'cv/Profile.pdf',
-    '_headers',
+    'assets/blog.json', 'assets/data/portfolio-ai-context.json', 'assets/data/portfolio-items.json',
+    'assets/pdf/portfolio/adaptive_communication_1.pdf', 'assets/pdf/portfolio/employee_assessment_individual_report_redacted.pdf',
+    'case-studies.html', 'cv/Profile.pdf', '_headers'
   ]),
-  denyRules: Object.freeze({
-    editableOfficeExtensions: Object.freeze(['.docx', '.pptx', '.xlsx']),
-  }),
+  denyRules: Object.freeze({ editableOfficeExtensions: Object.freeze(['.docx', '.pptx', '.xlsx']) })
 });
 
-function toPosixPath(value: string) {
-  return value.split(path.sep).join('/');
-}
+// Canonicalizes relative paths and rejects escapes, absolute paths, and control/query smuggling.
+const canonicalRel = (relativePath: string): string | null => {
+  if (!relativePath || /[\u0000-\u001f\u007f?#]/.test(relativePath)) return null;
+  const posix = toPosixPath(relativePath).replace(/\\/g, '/');
+  if (posix.startsWith('/') || /^[a-z]:/i.test(posix)) return null;
+  const normalized = path.posix.normalize(posix).replace(/\/+$/, '');
+  return !normalized || normalized === '.' || normalized === '..' || normalized.startsWith('../') ? null : normalized;
+};
 
-function toRequestPath(relativePath: string) {
-  return `/${toPosixPath(relativePath)}`;
-}
-
-const readPortfolioSource = (rootDir: string): PortfolioItemSourceInput => {
+const readSource = (rootDir: string): PortfolioItemSourceInput => {
   try {
-    const source: unknown = JSON.parse(
-      readFileSync(path.resolve(rootDir, 'assets/data/portfolio-source.json'), 'utf8'),
-    );
-    return source !== null && typeof source === 'object' && !Array.isArray(source)
-      ? source as PortfolioItemSourceInput
-      : {};
-  } catch {
-    return {};
-  }
-};
-
-const getRoutableCaseStudyPagePaths = ({
-  rootDir = process.cwd(),
-  portfolioSource = readPortfolioSource(rootDir)
-}: PortfolioSourceOptions = {}): string[] => createCaseStudyPublication(portfolioSource)
-  .pageIdentities
-  .map((identity: { pagePath: string }) => identity.pagePath);
-
-const createShippingManifest = ({
-  rootDir,
-  policy,
-  portfolioSource,
-  routableCaseStudyPages,
-}: {
-  rootDir: string;
-  policy: ShippedArtifactPolicy;
-  portfolioSource?: PortfolioItemSourceInput;
-  routableCaseStudyPages?: readonly string[];
-}): ShippingManifest => {
-  const routablePages = Object.freeze(
-    routableCaseStudyPages
-      ? [...routableCaseStudyPages]
-      : getRoutableCaseStudyPagePaths({ rootDir, portfolioSource })
-  );
-
-  return Object.freeze({
-    directoryTrees: policy.shippedDirectoryTrees,
-    files: policy.shippedFiles,
-    routablePages,
-    platformFiles: policy.platformFiles,
-  });
-};
-
-export type CreatedShippedArtifactPolicy = {
-  shippingManifest: ShippingManifest;
-  productionProbeFacts: () => ProductionProbeFact[];
-  copyStaticArtifacts: (options: { outDir: string }) => void;
-  isDeniedPath: (relativePath: string) => boolean;
-  isExcludedPath: (relativePath: string) => boolean;
-  isPublicPath: (relativePath: string) => boolean;
+    const raw: unknown = JSON.parse(readFileSync(path.resolve(rootDir, 'assets/data/portfolio-source.json'), 'utf8'));
+    return raw && typeof raw === 'object' && !Array.isArray(raw) ? raw as PortfolioItemSourceInput : {};
+  } catch { return {}; }
 };
 
 export function createShippedArtifactPolicy({
-  rootDir = process.cwd(),
-  policy = shippedArtifactPolicy,
-  portfolioSource,
-  routableCaseStudyPages
-}: CreatePolicyOptions = {}): CreatedShippedArtifactPolicy {
-  const manifest = createShippingManifest({ rootDir, policy, portfolioSource, routableCaseStudyPages });
-  const productionProbePaths = [...new Set([
-    ...policy.productionProbes,
-    ...manifest.routablePages
-  ])];
-  const normalize = (relativePath: string) => toPosixPath(relativePath);
-  const isDeniedPath = (relativePath: string) => {
-    const extension = path.extname(relativePath).toLowerCase();
-    return policy.denyRules.editableOfficeExtensions.includes(extension);
-  };
-  const isExcludedPath = (relativePath: string) => {
-    const normalizedPath = normalize(relativePath);
-    return policy.excludedFiles.some(
-      (excluded) => normalizedPath === excluded || normalizedPath.startsWith(`${excluded}/`)
-    );
-  };
-  const isPublicPath = (relativePath: string) => {
-    const normalizedPath = normalize(relativePath);
-    if (isDeniedPath(normalizedPath) || isExcludedPath(normalizedPath)) return false;
-    if (policy.shippedFiles.includes(normalizedPath)) return true;
-    if (manifest.routablePages.includes(normalizedPath)) return true;
-    if (policy.platformFiles.includes(normalizedPath)) return true;
+  rootDir = process.cwd(), policy = defaultPolicy, portfolioSource, routableCaseStudyPages
+}: {
+  rootDir?: string; policy?: ShippedArtifactPolicy;
+  portfolioSource?: PortfolioItemSourceInput; routableCaseStudyPages?: readonly string[];
+} = {}): CreatedShippedArtifactPolicy {
+  const routablePages = Object.freeze(
+    routableCaseStudyPages ? [...routableCaseStudyPages]
+      : createCaseStudyPublication(portfolioSource ?? readSource(rootDir)).pageIdentities.map((id) => id.pagePath)
+  );
+  const shippingManifest: ShippingManifest = Object.freeze({
+    directoryTrees: policy.shippedDirectoryTrees, files: policy.shippedFiles,
+    routablePages, platformFiles: policy.platformFiles
+  });
+  const deniedExts = new Set(policy.denyRules.editableOfficeExtensions);
+  const rootExts = new Set(policy.rootFiles.extensions);
+  const directPublic = new Set([...policy.shippedFiles, ...routablePages, ...policy.platformFiles]);
+  const probePaths = [...new Set([...policy.productionProbes, ...routablePages])];
 
-    return policy.shippedDirectoryTrees.some(
-      (directory) => normalizedPath === directory || normalizedPath.startsWith(`${directory}/`)
-    );
+  const isDeniedPath = (p: string) => {
+    const clean = canonicalRel(p);
+    return deniedExts.has(path.posix.extname((clean ?? p.replace(/[?#].*$/, '')).replace(/\/+$/, '')).toLowerCase());
   };
-  const rootShippedFiles = () => {
-    const extensions = new Set(policy.rootFiles.extensions);
-    return readdirSync(rootDir)
-      .filter((file) => {
-        const source = path.resolve(rootDir, file);
-        return statSync(source).isFile() && extensions.has(path.extname(file).toLowerCase());
-      });
+  const isExcludedPath = (p: string) => {
+    const clean = canonicalRel(p);
+    return clean !== null && policy.excludedFiles.some((ex) => clean === ex || clean.startsWith(`${ex}/`));
   };
-  const productionProbeFacts = (): ProductionProbeFact[] => productionProbePaths.map((relativePath) => ({
-    path: relativePath,
-    requestPath: toRequestPath(relativePath),
-    existsInSource: existsSync(path.resolve(rootDir, relativePath)),
+  const isPublicPath = (p: string) => {
+    const clean = canonicalRel(p);
+    if (!clean || isDeniedPath(clean) || isExcludedPath(clean)) return false;
+    return directPublic.has(clean) || policy.shippedDirectoryTrees.some((dir) => clean === dir || clean.startsWith(`${dir}/`));
+  };
+  const productionProbeFacts = () => probePaths.map((rel) => ({
+    path: rel, requestPath: `/${toPosixPath(rel)}`, existsInSource: existsSync(path.resolve(rootDir, rel))
   }));
   const copyStaticArtifacts = ({ outDir }: { outDir: string }) => {
     mkdirSync(outDir, { recursive: true });
-
-    for (const directory of manifest.directoryTrees) {
-      const source = path.resolve(rootDir, directory);
-      if (existsSync(source)) {
-        cpSync(source, path.resolve(outDir, directory), {
-          recursive: true,
-          force: true,
-          filter: (sourcePath) => {
-            const relativePath = path.relative(rootDir, sourcePath);
-            return !isDeniedPath(relativePath) && !isExcludedPath(relativePath);
-          },
+    for (const dir of shippingManifest.directoryTrees) {
+      const src = path.resolve(rootDir, dir);
+      if (existsSync(src)) {
+        cpSync(src, path.resolve(outDir, dir), {
+          recursive: true, force: true,
+          filter: (srcPath) => { const rel = path.relative(rootDir, srcPath); return !isDeniedPath(rel) && !isExcludedPath(rel); }
         });
       }
     }
-
-    for (const file of manifest.files) {
-      const source = path.resolve(rootDir, file);
-      if (existsSync(source)) {
-        const target = path.resolve(outDir, file);
-        mkdirSync(path.dirname(target), { recursive: true });
-        copyFileSync(source, target);
+    for (const file of [...shippingManifest.files, ...shippingManifest.platformFiles]) {
+      const src = path.resolve(rootDir, file);
+      if (existsSync(src)) {
+        const dst = path.resolve(outDir, file);
+        mkdirSync(path.dirname(dst), { recursive: true });
+        copyFileSync(src, dst);
       }
     }
-
-    for (const file of rootShippedFiles()) {
-      copyFileSync(path.resolve(rootDir, file), path.resolve(outDir, file));
-    }
-
-    for (const file of manifest.platformFiles) {
-      const source = path.resolve(rootDir, file);
-      if (existsSync(source)) {
-        copyFileSync(source, path.resolve(outDir, file));
-      }
+    for (const file of readdirSync(rootDir)) {
+      const src = path.resolve(rootDir, file);
+      if (statSync(src).isFile() && rootExts.has(path.extname(file).toLowerCase())) copyFileSync(src, path.resolve(outDir, file));
     }
   };
-
-  return {
-    shippingManifest: manifest,
-    productionProbeFacts,
-    copyStaticArtifacts,
-    isDeniedPath,
-    isExcludedPath,
-    isPublicPath,
-  };
+  return { shippingManifest, productionProbeFacts, copyStaticArtifacts, isDeniedPath, isExcludedPath, isPublicPath };
 }
