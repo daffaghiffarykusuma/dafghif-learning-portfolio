@@ -1,5 +1,5 @@
 import { describe, expect, setDefaultTimeout, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { safeArtifactPreviewPath } from '../../src/site/artifact-preview-policy.ts';
 import { createPublicationSourceFacts } from '../../src/site/publication-source-facts.ts';
 import { validatePortfolioItemSource } from '../../scripts/portfolio/portfolio-item-source-validator.ts';
