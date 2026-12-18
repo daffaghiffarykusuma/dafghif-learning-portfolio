@@ -38,7 +38,8 @@ const defaultPolicy: ShippedArtifactPolicy = Object.freeze({
     'assets/pdf/portfolio/[ToT] Salesmanship.pdf',
     'assets/pdf/portfolio/[ToT] Evaluasi Segmen Pasar & Strategi Penjualan.pdf',
     'assets/pdf/portfolio/PPT Webinar Facing Loneliness.pdf',
-    'assets/pdf/publication/treat-kindness-like-capital'
+    'assets/pdf/publication/treat-kindness-like-capital',
+    'assets/pdf/personal_data'
   ]),
   productionProbes: Object.freeze([
     'assets/blog.json', 'assets/data/portfolio-ai-context.json', 'assets/data/portfolio-items.json',
